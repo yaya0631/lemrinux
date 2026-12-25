@@ -1,0 +1,12 @@
+[package]
+name = "lemrinux-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Lemrinux sound output: the v2.2.31 jitter buffer and a PulseAudio/PipeWire backend."
+
+[dependencies]
+log = { workspace = true }
+libpulse-binding = "2"
+libpulse-simple-binding = "2"

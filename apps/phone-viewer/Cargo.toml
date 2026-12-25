@@ -1,0 +1,22 @@
+[package]
+name = "lemrinux-phone-viewer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Stage 2 Linux viewer: Android video through FFmpeg, shown by Slint."
+
+[[bin]]
+name = "lemrinux-phone-viewer"
+path = "src/main.rs"
+
+[dependencies]
+lemrinux-core = { path = "../../LemrinuxDev/crates/lemrinux-core" }
+lemrinux-video = { path = "../../LemrinuxDev/crates/lemrinux-video" }
+lemrinux-android = { path = "../../LemrinuxDev/crates/lemrinux-android" }
+log = { workspace = true }
+# Linux Mint XFCE is X11: the winit backend only gets X11 support when asked.
+slint = { version = "1.18", default-features = false, features = ["std", "compat-1-2", "backend-winit", "backend-winit-x11", "renderer-femtovg"] }
+
+[build-dependencies]
+slint-build = "1.18"

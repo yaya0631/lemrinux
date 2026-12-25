@@ -1,0 +1,190 @@
+# Lemrinux
+
+Lemrinux is a native Linux desktop application for mirroring and controlling Android, iPhone and iPad screens over USB or Wi-Fi, created by [yaya0631](https://github.com/yaya0631). It focuses on Linux packaging, X11 desktop integration and real compositor-based backdrop blur.
+
+The application is written in Rust with a Slint interface. Video is decoded with FFmpeg and VAAPI hardware acceleration when available, audio goes through PulseAudio or PipeWire, and the release builds ship as an AppImage and a Debian package.
+
+## Status
+
+| Area | Linux status |
+| --- | --- |
+| Android USB and Wi-Fi mirroring | Working. Validated on a physical Samsung SM-M145F over both USB and Wi-Fi, including input, audio, app windows, files and wireless pairing with the bundled official `adb` 37.0.1. |
+| AirPlay receiver | Working. Tested end to end with the AirPlay simulator on Linux with VAAPI H.264 decode, audio, rotation and reconnect. No physical iPhone or iPad was available for hardware verification. |
+| Apple Driver mode and USB screen capture | Experimental. Exercised against mocked `usbmuxd`, `libusb` and CoreDevice services; not verified on physical Apple hardware. |
+| Compositor backdrop blur | Working on X11 with picom 10+ (`dual_kawase`) and on KDE Plasma through the KWin blur property. Covered by automated Xvfb + xfwm4 + picom regressions and a live X11 check. |
+
+Apple hardware paths are clearly marked as simulated or unit-tested in the technical notes. Linux Android paths and packaging are tested against the real device and automated fixtures.
+
+## Features
+
+- **Android mirroring** over USB or Wi-Fi (Android 5.0+ for USB, Android 11+ for wireless debugging and audio). Uses the bundled official Google `adb` platform-tools and scrcpy server v5.0.1; nothing needs to be installed on the phone.
+- **AirPlay receiver** for iPhone and iPad over the local network, including H.264/HEVC streams, audio, rotation and automatic recovery.
+- **Apple Driver mode** via `usbmuxd` and `libimobiledevice`, with supported iOS 17+ Developer Mode workflows (experimental on Linux).
+- **Video pipeline** based on FFmpeg, with VAAPI hardware decode for H.264 and H.265 when the driver exposes the profile, automatic software fallback and frame-threaded CPU decoding.
+- **Audio** through PulseAudio or PipeWire with an adaptive jitter buffer, lip-sync handling, output routing (This PC, Device, Both) and reconnect when the sound server restarts.
+- **Native desktop UI** built with Rust and Slint: light/dark/system themes, bundling icon font, X11 Ghost mode, StatusNotifier tray, single-instance socket, XDG autostart and close-to-tray behaviour.
+- **Liquid Glass backdrop blur** on X11 through picom, including rounded corners, square blur when maximised, solid full screen and off/clear glass states matching the Windows DWM/Acrylic behaviour.
+- **Desktop integration**: Tesseract OCR (`Alt+C`), X11 clipboard through `xclip` or `xsel`, zenity/kdialog file pickers, drag-and-drop uploads and a file drawer for Android internal storage.
+- **Android files**: recursive folder uploads, collision-safe file naming, copy to `~/Downloads/phonescreen` and progress/cancel handling.
+- **Updates**: GitHub release checks with size and SHA-256 verification; AppImage builds replace themselves atomically. Installed Debian packages open the Releases page so the updated `.deb` can be installed with `apt`.
+- **Translations**: English, Bahasa Indonesia, Simplified Chinese and Japanese built in, with additional `.po` language files loaded from the user data directory.
+
+## Installation
+
+Download the latest release from the [Releases](https://github.com/yaya0631/lemrinux/releases/latest) page.
+
+### AppImage
+
+```sh
+chmod +x Lemrinux-v2.5.17-Linux.AppImage
+./Lemrinux-v2.5.17-Linux.AppImage
+```
+
+The AppImage is compatible with Gear Lever and other AppImage launchers. It bundles the application, `libplayfair.so`, the phone viewer, the official `adb` platform-tools, icons, desktop entry and license notices. Install the runtime libraries listed below first.
+
+### Debian package
+
+Built for Ubuntu 24.04 / Linux Mint 22.x (amd64, FFmpeg 6 libraries):
+
+```sh
+sudo apt update
+sudo apt install ./Lemrinux-v2.5.17-Linux.deb
+```
+
+The package installs a **Lemrinux** application-menu entry, icon, desktop integration, the blur setup helper and documentation. Runtime dependencies are resolved by `apt`; recommended packages cover the optional features such as OCR, Apple device support, file pickers and the X11 blur compositor.
+
+### Runtime packages
+
+The AppImage expects the distribution libraries and helper tools to be present. On Ubuntu 24.04 or Linux Mint 22.x:
+
+```sh
+sudo apt install libpulse0 libavcodec60 libavutil58 libswscale7 libswresample4 \
+  libfontconfig1 libusb-1.0-0 libgl1 libegl1 \
+  libx11-6 libxext6 libxfixes3 libxrender1 libxcursor1 libxi6 libxrandr2 \
+  libxkbcommon0 libxkbcommon-x11-0 \
+  curl xclip xsel zenity tesseract-ocr tesseract-ocr-eng \
+  libsecret-tools usbmuxd libimobiledevice-utils \
+  intel-media-va-driver i965-va-driver mesa-va-drivers
+```
+
+For real backdrop blur on X11 install picom 10 or newer (`sudo apt install picom`). KDE Plasma uses KWin's own Blur effect; enable it in Desktop Effects.
+
+### Enable X11 backdrop blur
+
+After installing the Debian package, run once in your X11 session:
+
+```sh
+lemrinux-setup-blur
+```
+
+For the AppImage:
+
+```sh
+./Lemrinux-v2.5.17-Linux.AppImage --setup-blur
+```
+
+The helper copies the picom configuration to `~/.config/Lemrinux-Next/picom.conf`, installs an XDG autostart entry, turns off xfwm4's built-in compositor on XFCE so picom can own the compositor selection, and starts picom. Log out and back in for autostart to take effect.
+
+## Device setup
+
+### Android
+
+1. Enable **Developer options** and **USB debugging** on the phone.
+2. Connect the USB cable and accept the **Allow USB debugging** prompt.
+3. Start mirroring from Lemrinux. No app is installed on the phone.
+
+For Wi-Fi on Android 11+, use wireless debugging with a QR code or pairing code. The bundled official `adb` provides the mDNS discovery needed for wireless pairing on Linux Mint/Ubuntu, where the distribution `adb` may be older.
+
+If the device is not listed, check `adb devices` using the bundled `adb` in the AppImage or package, and confirm the phone is unlocked and the debugging prompt was accepted.
+
+### iPhone and iPad
+
+- **AirPlay receiver**: connect the PC and device to the same network, open **Control Center → Screen Mirroring** on the device, and select the receiver shown in Lemrinux. If a firewall is active, allow UDP 5353 and TCP 7000.
+- **USB / Apple Driver**: install `usbmuxd` and `libimobiledevice-utils`, add a udev rule for Apple USB devices, and pair the device with `idevicepair pair`. Apple Driver mode on iOS 17+ requires Developer Mode.
+- **USB capture** uses `libusb-1.0` directly; this path is experimental on Linux and has only been verified with simulated hardware.
+
+Example udev rule for Apple USB access:
+
+```sh
+sudo tee /etc/udev/rules.d/39-lemrinux-apple.rules >/dev/null <<'EOF'
+SUBSYSTEM=="usb", ATTR{idVendor}=="05ac", TAG+="uaccess"
+EOF
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+## Build from source
+
+Install the build dependencies by running the build script once:
+
+```sh
+git clone https://github.com/yaya0631/lemrinux.git
+cd lemrinux
+./build-linux.sh
+./target/debug/Lemrinux
+```
+
+`build-linux.sh` installs the Rust toolchain, C/C++ compiler, FFmpeg and PulseAudio development libraries, X11/Slint dependencies, Tesseract, USB and imobiledevice packages, Xvfb, and downloads the pinned official Linux `adb` platform-tools. It builds `libplayfair.so`, runs the Linux test suites, builds the application and runs the headless Android fixture smoke test.
+
+Release packages can be built with:
+
+```sh
+bash scripts/build-appimage.sh    # dist/Lemrinux-vX.Y.Z-Linux.AppImage
+bash scripts/build-deb.sh         # dist/Lemrinux-vX.Y.Z-Linux.deb
+```
+
+Both scripts compile release binaries and build `libplayfair.so` from the bundled C sources. Neither script requires root; the Debian package is assembled with `dpkg-deb --root-owner-group`.
+
+### Tests
+
+```sh
+cargo check --workspace
+cargo test --workspace
+```
+
+Headless Android fixture run:
+
+```sh
+LEMRINUX_ANDROID_FIXTURE=apps/desktop/tests/fixtures/android/synthetic-h264-360x640.scrcpy \
+  target/debug/Lemrinux
+```
+
+Real compositor blur and window-manager regressions (require picom 10+, xfwm4, xdotool, ImageMagick and the X11 development headers used by the workflow):
+
+```sh
+bash scripts/x11-wm-click-test.sh
+bash scripts/x11-app-blur-test.sh
+```
+
+AirPlay receiver end-to-end test with the replay simulator:
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+pip install av pycryptodome cryptography
+python3 LemrinuxDev/tooling/dev/airplay_sim.py --host 127.0.0.1 --port 7100 \
+  --seconds 20 --fps 60 --replay clip.h264 --audio
+```
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `apps/desktop/` | Desktop application: Slint UI, X11 integration, Android/Apple/AirPlay orchestration, tray, OCR, files and updates. |
+| `apps/phone-viewer/` | Standalone Android viewer binary used for fixture and stage checks. |
+| `LemrinuxDev/crates/` | Shared Rust crates: core API and XDG paths, Android ADB/scrcpy client, Apple usbmuxd/libusb layer, AirPlay receiver, FFmpeg/VAAPI video and PulseAudio audio. |
+| `LemrinuxDev/resources/` | Icons, native C helpers and playfair sources, scrcpy server, translations and third-party notices. |
+| `LemrinuxDev/tooling/` | AirPlay replay simulator, Android fixture tools and translation extraction. |
+| `docs/` | Linux port notes, file handling notes and the privacy policy. |
+| `scripts/` | Build, AppImage, Debian packaging and X11 compositor test scripts. |
+
+## Privacy
+
+Lemrinux does not require an account and includes no telemetry, analytics or advertising. Video, audio, OCR results and keystrokes stay on the PC and the connected device. Settings live in XDG config directories, logs and downloaded helpers in XDG data directories, and the optional passcode is sealed with ChaCha20-Poly1305 using the desktop Secret Service keyring. See [docs/privacy.html](docs/privacy.html) for the full policy.
+
+## Credits and license
+
+Lemrinux is developed by [yaya0631](https://github.com/yaya0631) and contributors and is released under the **GNU General Public License v3.0** ([LICENSE](LICENSE)).
+
+Third-party components include scrcpy (Apache-2.0), Google Android platform-tools `adb` (Apache-2.0, notice included), FFmpeg (LGPL/GPL depending on the distribution build), PulseAudio client libraries (LGPL), Slint (GPL-3.0), libusb (LGPL-2.1+), usbmuxd/libimobiledevice, Tesseract (Apache-2.0), Rust crates and the Material Design Icons font (Apache-2.0). Full notices are included in the source tree and in the release packages.
+
+Android is a trademark of Google LLC. iPhone, iPad, iOS and AirPlay are trademarks of Apple Inc. Lemrinux is not affiliated with Apple or Google.

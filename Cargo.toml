@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/desktop",
+    "apps/phone-viewer",
+    "LemrinuxDev/crates/lemrinux-core",
+    "LemrinuxDev/crates/lemrinux-video",
+    "LemrinuxDev/crates/lemrinux-android",
+    "LemrinuxDev/crates/lemrinux-audio",
+    "LemrinuxDev/crates/lemrinux-apple",
+    "LemrinuxDev/crates/lemrinux-airplay",
+]
+
+[workspace.package]
+version = "2.5.17"
+edition = "2021"
+license = "GPL-3.0-only"
+authors = ["yaya0631"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+log = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Fast local builds: all cores, thin LTO. Release stays strict.
+[profile.fast]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+incremental = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

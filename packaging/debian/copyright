@@ -1,0 +1,29 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Lemrinux
+Upstream-Contact: Bouhali Lyes <matoub3100@gmail.com>
+Source: https://github.com/yaya0631/lemrinux
+Comment: Lemrinux is a native Linux screen-mirroring application.
+
+Files: *
+Copyright: 2026 yaya0631 and Lemrinux contributors
+           2026 Bouhali Lyes
+License: GPL-3.0-only
+ Lemrinux is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free
+ Software Foundation, version 3 of the License.
+ .
+ The complete license text is included in
+ /usr/share/doc/lemrinux/LICENSE and on Debian systems in
+ /usr/share/common-licenses/GPL-3.
+
+Files: usr/lib/lemrinux/platform-tools/*
+       usr/share/doc/lemrinux/adb-NOTICE.txt
+Copyright: Google LLC
+License: Apache-2.0
+ The complete Apache License 2.0 text is included in
+ /usr/share/doc/lemrinux/adb-NOTICE.txt.
+
+Files: usr/share/doc/lemrinux/scrcpy-LICENSE
+Copyright: Genymobile and scrcpy contributors
+License: Apache-2.0
+ The complete Apache License 2.0 text is included in this file.

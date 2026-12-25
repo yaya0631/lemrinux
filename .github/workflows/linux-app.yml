@@ -1,0 +1,239 @@
+name: Linux app check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage3]
+
+jobs:
+  app:
+    name: Check the desktop app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc pkg-config libpulse-dev \
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+            clang libclang-dev \
+            libfontconfig1-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libgl1-mesa-dev libgl1-mesa-dri libx11-dev libx11-xcb-dev libxcb1-dev \
+            libxcomposite-dev libxext-dev libxcursor-dev libxrandr-dev libxi-dev \
+            xvfb imagemagick ffmpeg python3-venv \
+            xfwm4 picom xdotool x11-utils x11-xserver-utils \
+            tesseract-ocr tesseract-ocr-eng xclip xsel zenity \
+            libsecret-tools usbmuxd libimobiledevice-utils libusb-1.0-0-dev
+
+      # Mint's apt adb 34 has no mDNS. Bundle Google's official platform-tools
+      # (pinned size and SHA-256) so QR pairing can use host:mdns:*; check it
+      # actually answers mDNS here.
+      - name: Official adb (platform-tools 37.0.1)
+        run: |
+          set -euo pipefail
+          mkdir -p .cache platform-tools
+          curl -fL --retry 3 -o .cache/platform-tools_r37.0.1-linux.zip \
+            https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip
+          test "$(stat -c %s .cache/platform-tools_r37.0.1-linux.zip)" = 9054187
+          echo "d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1  .cache/platform-tools_r37.0.1-linux.zip" | sha256sum -c -
+          unzip -o -q .cache/platform-tools_r37.0.1-linux.zip platform-tools/adb platform-tools/NOTICE.txt -d .
+          chmod +x platform-tools/adb
+          ./platform-tools/adb version
+          ./platform-tools/adb -P 5038 start-server
+          out=$(./platform-tools/adb -P 5038 mdns check)
+          echo "$out"
+          case "$out" in *"mdns daemon version"*) ;; *) echo "adb mDNS is not available"; exit 1 ;; esac
+          ./platform-tools/adb -P 5038 mdns services
+          ./platform-tools/adb -P 5038 kill-server
+
+      # Slint's femtovg build is the slow part; keep it between runs.
+      - name: Cargo cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Check the desktop app
+        run: cargo check -p lemrinux-app
+
+      - name: Build the desktop app
+        run: cargo build -p lemrinux-app
+
+      # Android crate: ADB/mDNS packet parsing, wireless helpers.
+      - name: Android crate tests
+        run: cargo test -p lemrinux-android
+
+      # AirPlay needs the playfair C library (loaded at run time), built from
+      # the pinned sources by build-linux.sh.
+      - name: Playfair library
+        run: |
+          P=LemrinuxDev/resources/native/playfair
+          gcc -O2 -fPIC -shared -w -D'__declspec(x)=' -o $P/libplayfair.so \
+            $P/{export,playfair,omg_hax,hand_garble,modified_md5,sap_hash}.c
+
+      # Portable crates, the Rust AirPlay receiver and the Apple side (DDI curl,
+      # keyring passcode, usbmuxd lockdown probe against a fake usbmuxd, usbmuxd
+      # socket env). lemrinux-apple needs libusb-1.0-0-dev from above; the built
+      # app only needs the runtime library libusb-1.0-0 (a dependency of it).
+      - name: Apple and AirPlay crate tests
+        run: |
+          python3 -m py_compile LemrinuxDev/tooling/dev/airplay_sim.py
+          cargo test -p lemrinux-core -p lemrinux-airplay -p lemrinux-apple
+
+      # Pointer and picture geometry: letterbox bars, crop, quarter turns.
+      # lemrinux-video: FFmpeg/VAAPI format selection and fallback rules
+      # (runs without a GPU on CI; VAAPI simply reports unavailable).
+      - name: Unit tests
+        run: |
+          cargo test -p lemrinux-video
+          cargo test -p lemrinux-app
+
+      # A recorded scrcpy stream drives the app's own path (FFmpeg decode ->
+      # Slint picture) without a phone. The log must show the first picture.
+      - name: Picture smoke test under Xvfb
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/.smoke/data"
+          export XDG_CONFIG_HOME="$PWD/.smoke/config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+          printf '%s\n' '{"platform":"android","rememberPlatform":true,"lang":"en","theme":"dark"}' > .smoke/prefs.json
+          export LEMRINUX_PREFS="$PWD/.smoke/prefs.json"
+          export LEMRINUX_ANDROID_FIXTURE="$PWD/apps/desktop/tests/fixtures/android/synthetic-h264-360x640.scrcpy"
+          xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" bash -c '
+            LIBGL_ALWAYS_SOFTWARE=1 target/debug/Lemrinux > .smoke/stdout.log 2>&1 &
+            app=$!
+            sleep 12
+            import -window root .smoke/screen.png 2>/dev/null || true
+            sleep 8
+            kill "$app" 2>/dev/null || true
+            wait "$app" 2>/dev/null || true
+          '
+          echo "--- stdout ---"
+          tail -n 40 .smoke/stdout.log
+          log="$XDG_DATA_HOME/Lemrinux-Next/logs/lemrinux-next-v25.log"
+          echo "--- app log ---"
+          cat "$log"
+          grep -q "video: first picture" "$log"
+          ! grep -q "crash:" "$log"
+
+      - name: Keep the smoke screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshot
+          path: .smoke/screen.png
+          if-no-files-found: ignore
+
+      # The same stream with an edge crop and a quarter turn: the picture
+      # must come out cropped first, then turned (270x510 -> 510x270).
+      - name: Picture crop and turn smoke test
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/.smoke/crop-data"
+          export XDG_CONFIG_HOME="$PWD/.smoke/crop-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+          printf '%s\n' '{"platform":"android","rememberPlatform":true,"lang":"en","theme":"dark","rotation":"90","cropL":40,"cropT":60,"cropR":50,"cropB":70}' > .smoke/crop-prefs.json
+          export LEMRINUX_PREFS="$PWD/.smoke/crop-prefs.json"
+          export LEMRINUX_ANDROID_FIXTURE="$PWD/apps/desktop/tests/fixtures/android/synthetic-h264-360x640.scrcpy"
+          xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" \
+            timeout 25s env LIBGL_ALWAYS_SOFTWARE=1 \
+            target/debug/Lemrinux > .smoke/crop-stdout.log 2>&1 || true
+          log="$XDG_DATA_HOME/Lemrinux-Next/logs/lemrinux-next-v25.log"
+          echo "--- app log ---"
+          cat "$log"
+          grep -q "video: first picture 510x270" "$log"
+          ! grep -q "crash:" "$log"
+
+      # AirPlay with no iPhone/iPad: airplay_sim.py replays a real H.264 clip
+      # (Annex B) through pair-verify, FairPlay and the encrypted mirror stream.
+      # Studio Wi-Fi is remembered in settings.json, so the receiver starts with
+      # the app. The log must show frames arriving, the decoded picture and the
+      # decode stats (LEMRINUX_STATS_LOG). The clip runs 8 s: the receiver logs its
+      # "received" rate every 5 s.
+      - name: AirPlay simulator replay smoke test
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/.smoke/airplay-data"
+          export XDG_CONFIG_HOME="$PWD/.smoke/airplay-config"
+          export LEMRINUX_DATA_DIR="$PWD/.smoke/airplay-backend"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$LEMRINUX_DATA_DIR"
+          printf '%s\n' '{"platform":"apple","rememberPlatform":true,"lang":"en","theme":"dark"}' > .smoke/airplay-prefs.json
+          export LEMRINUX_PREFS="$PWD/.smoke/airplay-prefs.json"
+          printf '%s\n' '{"connectionMode":"usbdirect","rememberConnectionMode":true,"appleLink":"wireless"}' > "$LEMRINUX_DATA_DIR/settings.json"
+          # 8 s at 30 fps, 640x360, one keyframe at the start like iOS mirroring.
+          ffmpeg -y -loglevel error -f lavfi -i testsrc2=size=640x360:rate=30 -t 8 \
+            -c:v libx264 -preset ultrafast -tune zerolatency -profile:v high -pix_fmt yuv420p \
+            -g 300 -bf 0 -f h264 .smoke/airplay-replay.h264
+          python3 -m venv .smoke/airplay-venv
+          .smoke/airplay-venv/bin/pip install -q --disable-pip-version-check av pycryptodome cryptography
+          export LEMRINUX_STATS_LOG=1
+          xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" bash -c '
+            LIBGL_ALWAYS_SOFTWARE=1 target/debug/Lemrinux > .smoke/airplay-stdout.log 2>&1 &
+            app=$!
+            sleep 10
+            .smoke/airplay-venv/bin/python LemrinuxDev/tooling/dev/airplay_sim.py \
+              --host 127.0.0.1 --port 7100 --fps 30 --replay .smoke/airplay-replay.h264 --audio \
+              > .smoke/airplay-sim.log 2>&1
+            echo $? > .smoke/airplay-sim.status
+            sleep 3
+            kill "$app" 2>/dev/null || true
+            wait "$app" 2>/dev/null || true
+          '
+          echo "--- simulator ---"
+          cat .smoke/airplay-sim.log
+          log="$XDG_DATA_HOME/Lemrinux-Next/logs/lemrinux-next-v25.log"
+          echo "--- app log ---"
+          cat "$log"
+          test "$(cat .smoke/airplay-sim.status)" = 0
+          grep -q "airplay: received" "$log"
+          grep -q "video: first picture 640x360" "$log"
+          grep -q "stats decoded" "$log"
+          ! grep -q "crash:" "$log"
+
+      # Real window manager (xfwm4, compositor off) and picom v10+ as the real
+      # compositor under Xvfb: the Liquid Glass window must show compositor-
+      # blurred backdrop in rounded corners, blur with square corners when
+      # maximised, solid full screen (F11), and no blur when Liquid Glass is
+      # off / clear / solid. Settings and buttons must still work after a
+      # header drag / edge resize (X11 loses the mouse release after the
+      # window manager takes over the drag).
+      - name: Window manager click test under Xvfb
+        run: SHOT_DIR="$PWD/.smoke" bash scripts/x11-wm-click-test.sh target/debug/Lemrinux
+
+      - name: Keep the window manager test screens and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm-test
+          path: .smoke/wm-*
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+      # The separate Android app window is its own process (`--android-app`)
+      # with its own Slint picture: check real blur in all Liquid Glass states
+      # and that the picture follows a resize/move.
+      - name: App window real blur test under Xvfb
+        run: bash scripts/x11-app-blur-test.sh target/debug/Lemrinux
+
+      - name: Keep the app window blur test screens and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-blur-test
+          path: .smoke/app-blur
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+      # There is no Rust toolchain on the development PC; keep the resolved
+      # lockfile so it can be committed after a green run.
+      - name: Upload the resolved Cargo.lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cargo.lock
+          path: Cargo.lock

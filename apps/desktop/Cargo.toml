@@ -1,0 +1,39 @@
+[package]
+name = "lemrinux-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "Lemrinux"
+path = "src/main.rs"
+
+[dependencies]
+lemrinux-core = { path = "../../LemrinuxDev/crates/lemrinux-core" }
+lemrinux-video = { path = "../../LemrinuxDev/crates/lemrinux-video" }
+lemrinux-android = { path = "../../LemrinuxDev/crates/lemrinux-android" }
+lemrinux-audio = { path = "../../LemrinuxDev/crates/lemrinux-audio" }
+lemrinux-apple = { path = "../../LemrinuxDev/crates/lemrinux-apple" }
+lemrinux-airplay = { path = "../../LemrinuxDev/crates/lemrinux-airplay" }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros", "sync"] }
+serde_json = { workspace = true }
+# Unzips the adb download (already in the tree through Slint's png).
+miniz_oxide = "0.9"
+sha2 = "0.10"
+log = { workspace = true }
+# Linux Mint XFCE is X11: the winit backend only gets X11 support when asked.
+slint = { version = "1.18", default-features = false, features = ["std", "compat-1-2", "backend-winit", "backend-winit-x11", "renderer-femtovg", "unstable-winit-030", "raw-window-handle-06", "unstable-fontique-011"] }
+qrcodegen = "1.8"
+# Decodes the base64-sealed passcode (already in the tree through lemrinux-apple).
+base64 = "0.22"
+# Ghost mode (X11 shape/opacity/hotkey), tray (StatusNotifier icon + autostart +
+# one window per user), AAC through system FFmpeg, and the passcode keyring
+# sealing (Secret Service through secret-tool).
+x11rb = { version = "0.13", default-features = false, features = ["shape", "xfixes"] }
+ksni = { version = "0.3", features = ["blocking"] }
+ffmpeg-next = { version = "9.1", default-features = false, features = ["codec", "format", "software-resampling"] }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+
+[build-dependencies]
+slint-build = "1.18"

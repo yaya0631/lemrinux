@@ -1,0 +1,21 @@
+[package]
+name = "lemrinux-video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Linux video path: FFmpeg decode with VAAPI hardware acceleration and RGBA frames."
+
+[dependencies]
+lemrinux-core = { path = "../lemrinux-core" }
+log = { workspace = true }
+libc = "0.2"
+
+# System FFmpeg on Linux Mint 22 / Ubuntu 24.04:
+# apt install libavcodec-dev libavformat-dev libavutil-dev libswscale-dev.
+# ffmpeg-next 9.1's codec modules import `crate::format` unconditionally, so
+# the `format` feature (and libavformat) is required even for decode-only use.
+#
+# libc is used to dlopen libva.so.2 and ask the VAAPI driver which decode
+# profiles it has (no libva-dev needed at build time).
+ffmpeg-next = { version = "9.1", default-features = false, features = ["codec", "format", "software-scaling"] }

@@ -1,0 +1,8 @@
+lemrinux (2.5.17-1) unstable; urgency=medium
+
+  * Initial Debian/Ubuntu package of Lemrinux 2.5.17.
+  * Ships the desktop application, phone viewer, libplayfair helper,
+    bundled official adb platform-tools, X11 blur setup helper, icons,
+    desktop entry, documentation and license notices.
+
+ -- Bouhali Lyes <matoub3100@gmail.com>  Fri, 25 Dec 2026 12:00:00 +0000

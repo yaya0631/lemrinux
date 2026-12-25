@@ -1,0 +1,67 @@
+name: Linux build and tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  linux:
+    name: Portable crates, audio, video, viewer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc pkg-config libpulse-dev \
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+            clang libclang-dev \
+            libfontconfig1-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libgl1-mesa-dev libgl1-mesa-dri libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+            xvfb \
+            libsecret-tools usbmuxd libimobiledevice-utils libusb-1.0-0-dev
+
+      - name: playfair
+        run: |
+          P=LemrinuxDev/resources/native/playfair
+          gcc -O2 -fPIC -shared -w -D'__declspec(x)=' -o $P/libplayfair.so \
+            $P/{export,playfair,omg_hax,hand_garble,modified_md5,sap_hash}.c
+
+      - name: Test portable crates
+        run: |
+          cargo test -p lemrinux-core -p lemrinux-android -p lemrinux-audio \
+            -p lemrinux-airplay -p lemrinux-apple
+
+      - name: Check video crate
+        run: cargo check -p lemrinux-video
+
+      - name: Test the viewer (fixture decode)
+        run: cargo test -p lemrinux-phone-viewer
+
+      - name: Build the viewer
+        run: cargo build -p lemrinux-phone-viewer
+
+      - name: Window smoke test under Xvfb
+        run: |
+          set -o pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1024x900x24 +extension GLX" \
+            target/debug/lemrinux-phone-viewer \
+            --fixture apps/desktop/tests/fixtures/android/synthetic-h264-360x640.scrcpy \
+            --seconds 3 2>&1 | tee viewer-window.log
+          grep -q "first picture 360" viewer-window.log
+
+      # There is no Rust toolchain on the development PC; keep the resolved
+      # lockfile so it can be committed after a green run.
+      - name: Upload the resolved Cargo.lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cargo.lock
+          path: Cargo.lock

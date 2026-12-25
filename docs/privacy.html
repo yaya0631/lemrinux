@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemrinux Privacy Policy</title>
+<meta name="description" content="Privacy policy for Lemrinux, the iPhone, iPad and Android screen mirroring app for Linux.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="logo.png">
+<style>
+  :root { color-scheme: dark; --bg: #06060a; --card: #12121a; --line: #26263a; --text: #ecebf5; --muted: #a9a7bd; --accent: #ff80c4; }
+  @media (prefers-color-scheme: light) {
+    :root { color-scheme: light; --bg: #f6f5fb; --card: #ffffff; --line: #e2e0ee; --text: #17161f; --muted: #55536a; --accent: #c2186f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Noto Sans", system-ui, -apple-system, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  header img { width: 40px; height: 40px; }
+  header a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 20px; }
+  h1 { font-size: 30px; margin: 24px 0 4px; }
+  h2 { font-size: 19px; margin: 28px 0 6px; }
+  p, li { color: var(--muted); }
+  b, strong { color: var(--text); }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 24px 20px; margin-top: 24px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  nav.lang { font-size: 14px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="">
+    <a href="../">Lemrinux</a>
+  </header>
+  <nav class="lang"><a href="#en">English</a> · <a href="#id">Bahasa Indonesia</a></nav>
+
+  <section class="card" id="en" lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: 25 December 2026 · Applies to Lemrinux for Linux (AppImage, Debian package, tarball and source editions).</p>
+
+    <h2>Summary</h2>
+    <p><b>Lemrinux collects no personal data.</b> It has no account, no analytics, no advertising and no tracking. The developer receives nothing from the app.</p>
+
+    <h2>What stays on your PC</h2>
+    <ul>
+      <li>The picture, sound, text and keystrokes of your phone or tablet travel only between the device and your PC, over the USB cable or your local Wi-Fi network. They are not sent to the internet.</li>
+      <li>Settings and the list of your devices are stored in your XDG config folder (under <code>~/.config</code>). Logs, downloaded Developer Disk Images, language files and a downloaded <code>adb</code> live in your XDG data folder (under <code>~/.local/share</code>).</li>
+      <li>The device passcode (optional, for the Alt+U unlock shortcut) is encrypted with ChaCha20-Poly1305. Its key is kept in your desktop keyring through the Secret Service API (<code>secret-tool</code>), so only your desktop account can open it.</li>
+      <li>Text recognition (OCR) runs on your PC with Tesseract, offline. Clipboard actions use your X11 clipboard tools (<code>xclip</code> or <code>xsel</code>).</li>
+      <li>Log files are written under your XDG data directory for troubleshooting. They stay there unless you choose to share them.</li>
+    </ul>
+
+    <h2>Network connections</h2>
+    <ul>
+      <li><b>Local network:</b> to find and connect to your own devices (AirPlay, Wi-Fi screen capture and Android over Wi-Fi via adb).</li>
+      <li><b>Updates:</b> Lemrinux asks GitHub (api.github.com) for the latest release when you check for updates. GitHub sees your IP address, as with any web request; Lemrinux sends no personal data. A Linux release download is fetched over HTTPS from GitHub and checked against its published size and SHA-256 before installation.</li>
+      <li><b>Android and Apple tools:</b> when no system <code>adb</code> is found and you choose to install it, Lemrinux downloads Google's official Android platform-tools from dl.google.com. Apple Developer Disk Images are downloaded from the doronz88/DeveloperDiskImage repository when needed.</li>
+    </ul>
+
+    <h2>Third parties</h2>
+    <p>Android mirroring uses the open-source scrcpy server by Genymobile and Google's adb, both running locally. Apple mirroring uses usbmuxd and libusb-1.0 from your distribution. No purchase or account data is processed by Lemrinux.</p>
+
+    <h2>Children</h2>
+    <p>Lemrinux does not collect data from anyone, including children.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: open an issue at <a href="https://github.com/yaya0631/lemrinux/issues" target="_blank" rel="noopener">github.com/yaya0631/lemrinux</a>. The source code is licensed under GPL-3.0, so these statements can be checked against it.</p>
+  </section>
+
+  <section class="card" id="id" lang="id">
+    <h1>Kebijakan Privasi</h1>
+    <p class="meta">Terakhir diperbarui: 25 Desember 2026 · Berlaku untuk Lemrinux untuk Linux (edisi AppImage, paket Debian, tarball dan source).</p>
+
+    <h2>Ringkasan</h2>
+    <p><b>Lemrinux tidak mengumpulkan data pribadi.</b> Tanpa akun, tanpa analitik, tanpa iklan dan tanpa pelacakan. Pengembang tidak menerima apa pun dari aplikasi.</p>
+
+    <h2>Yang tetap di PC kamu</h2>
+    <ul>
+      <li>Gambar, suara, teks dan ketikan HP atau tablet kamu hanya lewat antara perangkat dan PC, melalui kabel USB atau Wi-Fi lokal. Tidak dikirim ke internet.</li>
+      <li>Pengaturan dan daftar perangkat disimpan di folder config XDG (di bawah <code>~/.config</code>). Log, Developer Disk Image yang diunduh, file bahasa dan <code>adb</code> hasil unduhan aplikasi tersimpan di folder data XDG (di bawah <code>~/.local/share</code>).</li>
+      <li>Passcode perangkat (opsional, untuk Alt+U) dienkripsi dengan ChaCha20-Poly1305. Kuncinya disimpan di keyring desktop lewat API Secret Service (<code>secret-tool</code>), jadi hanya akun desktop kamu yang bisa membukanya.</li>
+      <li>OCR berjalan di PC dengan Tesseract, tanpa internet. Clipboard memakai alat clipboard X11 (<code>xclip</code> atau <code>xsel</code>).</li>
+      <li>File log ditulis di bawah folder data XDG untuk pemecahan masalah, dan tetap di sana kecuali kamu sendiri membagikannya.</li>
+    </ul>
+
+    <h2>Koneksi jaringan</h2>
+    <ul>
+      <li><b>Jaringan lokal:</b> untuk menemukan dan menyambung ke perangkatmu sendiri (AirPlay, tangkapan layar lewat Wi-Fi dan Android lewat Wi-Fi dengan adb).</li>
+      <li><b>Update:</b> Lemrinux bertanya ke GitHub (api.github.com) soal rilis terbaru saat cek update. GitHub melihat alamat IP kamu seperti permintaan web biasa; Lemrinux tidak mengirim data pribadi. Unduhan rilis Linux diambil lewat HTTPS dari GitHub dan dicek ukuran serta SHA-256-nya sebelum dipasang.</li>
+      <li><b>Alat Android dan Apple:</b> kalau <code>adb</code> sistem tidak ditemukan dan kamu memilih memasangnya, Lemrinux mengunduh platform-tools Android resmi Google dari dl.google.com. Developer Disk Image Apple diunduh dari repositori doronz88/DeveloperDiskImage saat dibutuhkan.</li>
+    </ul>
+
+    <h2>Pihak ketiga</h2>
+    <p>Mirror Android memakai server scrcpy open source dari Genymobile dan adb dari Google, keduanya berjalan lokal. Mirror Apple memakai usbmuxd dan libusb-1.0 dari distribusi kamu. Lemrinux tidak memproses data pembelian atau akun.</p>
+
+    <h2>Anak-anak</h2>
+    <p>Lemrinux tidak mengumpulkan data dari siapa pun, termasuk anak-anak.</p>
+
+    <h2>Kontak</h2>
+    <p>Pertanyaan: buka issue di <a href="https://github.com/yaya0631/lemrinux/issues" target="_blank" rel="noopener">github.com/yaya0631/lemrinux</a>. Kode sumbernya berlisensi GPL-3.0, jadi pernyataan ini bisa diperiksa terhadap kode sumbernya.</p>
+  </section>
+</main>
+</body>
+</html>

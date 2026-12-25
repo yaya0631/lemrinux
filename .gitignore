@@ -1,0 +1,18 @@
+/target/
+**/*.rs.bk
+/platform-tools/
+/.cache/
+/dist/
+/.smoke/
+/.venv/
+/clip.*
+/*.xwd
+/png.png
+/xwd.png
+/LemrinuxDev/resources/native/playfair/libplayfair.so
+
+# Local verification notes and logs
+/docs/test-logs/
+/docs/linux-mint-verification-report.md
+/docs/linux-port-checklist.md
+/docs/linux-test-handoff.md

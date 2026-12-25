@@ -1,0 +1,93 @@
+// Stage 2: the Linux picture test window. The Rust side decodes with FFmpeg
+// and hands each newest RGBA picture over as an image; this window only shows
+// it and reports what the decoder is doing.
+
+import { Button } from "std-widgets.slint";
+
+export component ViewerWindow inherits Window {
+    title: "Lemrinux phone viewer";
+    preferred-width: 420px;
+    preferred-height: 820px;
+    background: #101216;
+
+    in property <image> picture;
+    in property <bool> has-picture;
+    in property <string> device-text;
+    in property <string> status-text;
+    in property <string> stats-text;
+    in property <bool> controls-on;
+
+    callback go-back();
+    callback go-home();
+    callback request-keyframe();
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+
+        Rectangle {
+            vertical-stretch: 1;
+            background: black;
+            border-radius: 8px;
+            clip: true;
+
+            Image {
+                source: root.picture;
+                width: parent.width;
+                height: parent.height;
+                image-fit: contain;
+            }
+
+            Text {
+                visible: !root.has-picture;
+                text: "Waiting for the first picture…";
+                color: #8b929c;
+                width: parent.width;
+                height: parent.height;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        Text {
+            text: root.device-text;
+            color: #f2f2f2;
+            font-size: 15px;
+        }
+
+        Text {
+            text: root.status-text;
+            color: #b9bec7;
+            font-size: 13px;
+            wrap: word-wrap;
+        }
+
+        HorizontalLayout {
+            spacing: 10px;
+            alignment: center;
+
+            Button {
+                text: "Back";
+                enabled: root.controls-on;
+                clicked => { root.go-back(); }
+            }
+            Button {
+                text: "Home";
+                enabled: root.controls-on;
+                clicked => { root.go-home(); }
+            }
+            Button {
+                text: "Keyframe";
+                enabled: root.controls-on;
+                clicked => { root.request-keyframe(); }
+            }
+        }
+
+        Text {
+            text: root.stats-text;
+            color: #8b929c;
+            font-size: 12px;
+            wrap: word-wrap;
+        }
+    }
+}

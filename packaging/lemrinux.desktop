@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lemrinux
+GenericName=Screen Mirroring
+Comment=Mirror Android, iPhone and iPad screens on Linux
+Exec=lemrinux
+Icon=lemrinux
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=phone;screen;mirror;android;iphone;ipad;airplay;scrcpy;
+StartupWMClass=Lemrinux
