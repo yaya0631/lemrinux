@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemrinux APT repository</title>
+<style>
+  body { max-width: 760px; margin: 40px auto; padding: 0 18px; font: 16px/1.6 system-ui, sans-serif; color: #17161f; background: #f6f5fb; }
+  code, pre { background: #fff; border: 1px solid #e2e0ee; border-radius: 8px; }
+  code { padding: 1px 5px; }
+  pre { padding: 12px 14px; overflow-x: auto; }
+  a { color: #0f766e; }
+  .muted { color: #55536a; }
+</style>
+</head>
+<body>
+<h1>Lemrinux APT repository</h1>
+<p class="muted">Signed Debian package repository for Lemrinux on Ubuntu 24.04 / Linux Mint 22.x (amd64).</p>
+<p>The official Lemrinux <code>.deb</code> package installs this repository and its keyring automatically. Updates are then installed from the app with administrator authorization, or with standard APT.</p>
+<h2>Repository details</h2>
+<pre>Types: deb
+URIs: https://yaya0631.github.io/lemrinux/apt
+Suites: stable beta
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/lemrinux-archive-keyring.gpg</pre>
+<p>The public signing key is <a href="lemrinux-archive-keyring.gpg">lemrinux-archive-keyring.gpg</a> (fingerprint <code>038E5A343C434A8AA7AD911EC7A0FDD8F0DADA1F</code>). The <code>stable</code> suite carries final releases; <code>beta</code> carries prereleases and is marked <code>NotAutomatic</code> so stable installs do not switch channel by accident.</p>
+<p>Every repository index is signed (<code>InRelease</code> and <code>Release.gpg</code>) and every package is verified by APT against the shipped keyring.</p>
+<p><a href="https://github.com/yaya0631/lemrinux">Source code and release notes</a> · GPL-3.0-only</p>
+</body>
+</html>
