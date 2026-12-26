@@ -4,36 +4,36 @@ Hash: SHA256
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Sat, 26 Dec 2026 04:12:05 +0000
+Date: Sat, 26 Dec 2026 05:33:35 +0000
 Description: Lemrinux APT repository (stable channel)
 Label: Lemrinux
 Origin: Lemrinux
 Suite: stable
 MD5Sum:
- 12527ccf52a608fdefc2ec87a90441a6             1650 main/binary-amd64/Packages
- 565fd389e7634251b2b3545ee2377787              992 main/binary-amd64/Packages.gz
+ 7ee7782f49608dea230862e1780ca538             3300 main/binary-amd64/Packages
+ 16cc246a1c82a255a6d5d23b372ba619             1137 main/binary-amd64/Packages.gz
 SHA1:
- f2fae2bc974378e98ddf35053c829b861e8895da             1650 main/binary-amd64/Packages
- 80730f44654d0c692a9233348266d6a332565115              992 main/binary-amd64/Packages.gz
+ c8dff7700abac43d9c5b5369fa7d6771791de204             3300 main/binary-amd64/Packages
+ 0952e5796227680f91870624bd54508a7fd9f41a             1137 main/binary-amd64/Packages.gz
 SHA256:
- 1e280d253282882ac384110dc8b96add340f4dba3bb5f2f8b265fafbc5a10eb1             1650 main/binary-amd64/Packages
- 102ea529528e140bc64c4ded7cf34280b5ad1809ab94a9ef824aada03de93c32              992 main/binary-amd64/Packages.gz
+ 7251506c7b9843ad5c0f0d11dcc9f782eccd80921c3b36f4992a05f9a648265c             3300 main/binary-amd64/Packages
+ 5dce9fa4e5597f8f6c504d71d15569d7c4d8e42ca334113bf5d6b161880d5f25             1137 main/binary-amd64/Packages.gz
 SHA512:
- 6c07c0fef2e12569478c23785a72e9d211332b4fdd4c510647c790a61b656b7d0a709dce79cc35860a8a20667177a2b33cda3109672a9a35a0f2ae47f5dea6d3             1650 main/binary-amd64/Packages
- edc5476cef4820e37f5917e3e00d5d2082cc9422a43772d32dcad3367ecb52f6b65883d9388ef2ba9c44ee71e4d63a39e76fa14af8d2dc80a4812974f71bbcbf              992 main/binary-amd64/Packages.gz
+ 126e66e8f64c487928b281494fc31549699b82e0c36f33c82794a2fc74102a687deaea2393add286b258151c33c86c47f1657c64c93ee058a6fcf6f29b44bb56             3300 main/binary-amd64/Packages
+ 998a3046ce6e299db2356ef204d75104de7576ce5686a18cfd5e508dd735b339cc73920c584e0666c1887dc3e64b9092fce41e115cd385e8fc613f98e813c3a0             1137 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCAAdFiEEA45aNDxDSoqnrZEex6D92PDa2h8FAmsvPpUACgkQx6D92PDa
-2h8q/RAAm7o2gU38UXjKgnsZf5ANGi8EQ+C8cbcZjF5Jr1rt/ggjWUoZesimnpVy
-9tAWGd5ZQm6BhgTkrxH8335RP9mp4yGC5BAnjs7tb3vH+nm54DR6Bv65vyYEPR1e
-DKTvFruOoHnNjESLaNUP5svRXSzVCbXMKEr2piboHHr6jr+C45RcYCYzJ1dA0DGF
-PIcqpjgV2+aJ/Pwn+x+LTNSnv0AE0WRT5YXPWbmjG+Q9m9wEXswK+JMiaeXobQEj
-94yeDLabUP7NleOPUYwCQ9LC1NdnIOUzHXEeqUxdSqTiinnfRsXf/h5d1pIBRoa0
-nrsmV9S6RGyRgQmfJgdQWTqMb2e3pKmK2bjgxGXHrNbgj8mPSZ6F3qfFXb0yokkQ
-oPwbEywNFSQkW84nlyuYrTijvXr+D9jOYlfi59/0gqO9INwRdbi1cNTuh8agSMzJ
-unUInvmSGTDrbqKRrDFotGlTQ2+JAJScdR3vbcMVho3v3ckhCP4nTFt6tzbaXaSJ
-vTJKKXPlTfPbzfYqUEAZVxS4qy8v4gSlhUT9EqiibNao5YwaDIeMo4qUzA6NEZO3
-DnUqJ2I81Y1I0Pi4t96AiCg7ilm28l/S+EmgPFXsID1DeUNcGdu/PE6TsnC0Oq7H
-EECI6pEHQh3gYBBm3YpKpvJ/uJJ1C/FXWtLaWYBjDPP/g5gjJeU=
-=9ufh
+iQIzBAEBCAAdFiEEA45aNDxDSoqnrZEex6D92PDa2h8FAmsvUa8ACgkQx6D92PDa
+2h/aIA/8CeC2FTqjqiGSjnets6bnm5oI+P3lMRKmrniu8HcZymyRhS7/mMItzM6y
+Uq1uUXQ9xShrgw9qr2qCCL5OaUSNONe4pDOGDs6GsT19WflCERkBT6YNoDRAPiGH
+RfGRdD2XllAaefUQuVIaf6geAn4cO8BvGdBmWpFDVlN6jQLBn8LzNAVHnuHwv/hN
+wlCq82TxOWUr/bVtlCju5N5/ZJJW7QQQzg9IvvCqCna8pGBFdF1/Fk4j3iKiF/Z0
+jFoPfCjti0135NNsyyQ42401oAOVgtGECmqjjSFZKmiJSvPJ2XtzoKgbpQTHtBu5
+KDczDZubDVHhW0hZpAcjzn3iXTlJRXvScjQb1AYOJjSQ+cmEoCf8WSlwNZJ9D/WQ
+hOo7cvEhpgXQqddgBf8RHLMx0Mnb/5CCIyttGZE5wcEDFY1aR8QDT04ckUVMqhR7
+KCa40mFfpCc2mdIPRf9LFVBE7pnD54bgKizCc9xpGOjMBfL5Y0HbO89Il71lqo3b
+LeQzWtWssq8k2raBC39AzNmgQhswnOlcaza6Y/GJIwzFPrG9G8IE6iLA5hrO4eDx
+WOSApyHWeq3l2JYF6foiL84S4e6mlGm+waWFGkTE/Skf+69V0Ul778hBp0DM+sat
+Pr1CuV+R4Qtbl6fFa1fb36Z6yfV5DbV8ppCVzFyjzyLaj4WAs44=
+=oejr
 -----END PGP SIGNATURE-----
