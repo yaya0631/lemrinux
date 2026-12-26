@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            gcc pkg-config curl ca-certificates \
+            gcc pkg-config curl ca-certificates unzip \
             libpulse-dev \
             libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
             clang libclang-dev \
@@ -46,6 +46,9 @@ jobs:
             libxcomposite-dev libxext-dev libxcursor-dev libxrandr-dev libxi-dev \
             desktop-file-utils squashfs-tools dpkg-dev apt-utils gnupg gpgv \
             libsecret-tools usbmuxd libimobiledevice-utils libusb-1.0-0-dev
+
+      - name: Fetch pinned Android platform-tools
+        run: bash scripts/fetch-platform-tools.sh
 
       - name: Validate release metadata and tag
         run: bash scripts/check-release-metadata.sh "$RELEASE_TAG"

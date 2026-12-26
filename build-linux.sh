@@ -29,22 +29,7 @@ F=scrcpy-server-v5.0.1
 # stubs, so QR pairing needs this adb for host:mdns:* discovery. The bytes
 # are pinned by size and SHA-256; it lives next to the checkout's binary so
 # find_adb() picks it before the apt one.
-PT_ZIP=.cache/platform-tools_r37.0.1-linux.zip
-PT_URL=https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip
-PT_SIZE=9054187
-PT_SHA256=d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1
-mkdir -p .cache
-if [ ! -f "$PT_ZIP" ] || [ "$(stat -c %s "$PT_ZIP")" != "$PT_SIZE" ]; then
-  curl -fL --retry 3 -o "$PT_ZIP.part" "$PT_URL"
-  mv "$PT_ZIP.part" "$PT_ZIP"
-fi
-[ "$(stat -c %s "$PT_ZIP")" = "$PT_SIZE" ] || { echo "platform-tools zip: wrong size" >&2; exit 1; }
-echo "$PT_SHA256  $PT_ZIP" | sha256sum -c -
-if [ ! -x platform-tools/adb ]; then
-  unzip -o -q "$PT_ZIP" platform-tools/adb platform-tools/NOTICE.txt -d .
-  chmod +x platform-tools/adb
-fi
-./platform-tools/adb version
+bash scripts/fetch-platform-tools.sh
 
 cargo test -p lemrinux-core -p lemrinux-video -p lemrinux-android -p lemrinux-audio -p lemrinux-airplay -p lemrinux-apple
 cargo test -p lemrinux-phone-viewer

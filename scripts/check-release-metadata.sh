@@ -60,9 +60,12 @@ sh -n packaging/debian/lemrinux-apt-update
 sh -n packaging/debian/postinst
 sh -n packaging/debian/postrm
 for script in scripts/build-deb.sh scripts/build-appimage.sh scripts/build-tarball.sh \
-  scripts/build-apt-repo.sh scripts/changelog-notes.sh scripts/check-release-metadata.sh; do
+  scripts/fetch-platform-tools.sh scripts/build-apt-repo.sh \
+  scripts/changelog-notes.sh scripts/check-release-metadata.sh; do
   bash -n "$script"
 done
+[ -x scripts/fetch-platform-tools.sh ] ||
+  { echo "scripts/fetch-platform-tools.sh: not executable" >&2; exit 1; }
 
 if [ "${1:-}" != "" ] && [ "$1" != "v$VERSION" ]; then
   echo "release tag '$1' does not match Cargo version v$VERSION" >&2

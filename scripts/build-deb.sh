@@ -34,6 +34,8 @@ if [[ "$VERSION" == *-* ]]; then
 fi
 PACKAGE_VERSION="${PACKAGE_VERSION:-${DEBIAN_UPSTREAM}-1}"
 
+bash "$ROOT/scripts/fetch-platform-tools.sh"
+
 OUT_DIR="${OUT_DIR:-$ROOT/dist}"
 mkdir -p "$OUT_DIR"
 case "$OUT_DIR" in

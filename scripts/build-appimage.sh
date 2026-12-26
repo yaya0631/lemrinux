@@ -22,6 +22,8 @@ cd "$ROOT"
 VERSION=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -n 1)
 [ -n "$VERSION" ] || { echo "could not read version from Cargo.toml" >&2; exit 1; }
 
+bash "$ROOT/scripts/fetch-platform-tools.sh"
+
 OUT_DIR="${OUT_DIR:-$ROOT/dist}"
 mkdir -p "$OUT_DIR"
 case "$OUT_DIR" in

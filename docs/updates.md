@@ -120,6 +120,7 @@ The current archive signing key is an RSA-4096 signing key valid until
    (`python3 LemrinuxDev/tooling/dev/extract_texts.py`).
 6. Run the full checks:
    ```sh
+   bash scripts/fetch-platform-tools.sh
    bash scripts/check-release-metadata.sh
    cargo test --workspace
    bash scripts/build-deb.sh
@@ -132,7 +133,8 @@ The current archive signing key is an RSA-4096 signing key valid until
    git tag -a v<version> -m "Lemrinux <version>"
    git push origin main v<version>
    ```
-8. The `Release packages and APT repository` workflow builds and verifies all
+8. The `Release packages and APT repository` workflow fetches the pinned
+   official Android platform-tools, builds and verifies all
    assets, creates the GitHub Release, and publishes the signed APT repository
    to `gh-pages`. Check the workflow log and the public release/Pages URLs.
 9. Install the new `.deb` or AppImage on a clean XDG home and exercise the

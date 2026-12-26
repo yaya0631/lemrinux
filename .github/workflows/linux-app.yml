@@ -37,14 +37,7 @@ jobs:
       - name: Official adb (platform-tools 37.0.1)
         run: |
           set -euo pipefail
-          mkdir -p .cache platform-tools
-          curl -fL --retry 3 -o .cache/platform-tools_r37.0.1-linux.zip \
-            https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip
-          test "$(stat -c %s .cache/platform-tools_r37.0.1-linux.zip)" = 9054187
-          echo "d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1  .cache/platform-tools_r37.0.1-linux.zip" | sha256sum -c -
-          unzip -o -q .cache/platform-tools_r37.0.1-linux.zip platform-tools/adb platform-tools/NOTICE.txt -d .
-          chmod +x platform-tools/adb
-          ./platform-tools/adb version
+          bash scripts/fetch-platform-tools.sh
           ./platform-tools/adb -P 5038 start-server
           out=$(./platform-tools/adb -P 5038 mdns check)
           echo "$out"

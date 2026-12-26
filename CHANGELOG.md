@@ -29,9 +29,15 @@ and published by CI with release notes checked against this file.
   desktop entry, icon, documentation and notices. The updater unpacks and
   runs it in the XDG data folder like the existing tarball update path.
 - **Release automation**: `.github/workflows/release.yml` validates the
-  version/tag/changelog metadata, builds the AppImage, `.deb` and tarball,
-  writes `Lemrinux-vX.Y.Z-SHA256SUMS`, publishes a GitHub Release with notes
-  from `CHANGELOG.md`, and deploys the signed APT repository to `gh-pages`.
+  version/tag/changelog metadata, fetches the pinned official Google `adb`
+  platform-tools 37.0.1 on the clean runner, builds the AppImage, `.deb` and
+  tarball, writes `Lemrinux-vX.Y.Z-SHA256SUMS`, publishes a GitHub Release with
+  notes from `CHANGELOG.md`, and deploys the signed APT repository to
+  `gh-pages`.
+- **Pinned platform-tools fetch**: `scripts/fetch-platform-tools.sh` verifies
+  the official platform-tools archive and extracted `adb`/`NOTICE.txt` by size
+  and SHA-256 before packaging; all three release builders and the Linux app
+  workflow use it.
 - **Version and update policy**: `scripts/check-release-metadata.sh` enforces
   version, Debian changelog, release notes, APT source and signing key
   consistency in CI; `docs/updates.md` records the checklist every future
@@ -59,7 +65,9 @@ and published by CI with release notes checked against this file.
   mapping.
 - `bash scripts/check-release-metadata.sh v2.6.0` passed.
 - `scripts/build-deb.sh`, `scripts/build-appimage.sh` and
-  `scripts/build-tarball.sh` built and self-verified their release assets.
+  `scripts/build-tarball.sh` built and self-verified their release assets
+  after fetching pinned `adb` platform-tools via
+  `scripts/fetch-platform-tools.sh`.
 - `scripts/build-apt-repo.sh` generated signed `stable`/`beta` metadata that
   passed `gpgv` against the shipped public keyring.
 
