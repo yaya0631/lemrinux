@@ -6,7 +6,7 @@ the bottom is mandatory for every future change.
 
 ## Channels and release feed
 
-- **Stable** follows final GitHub releases (`v2.6.0`).
+- **Stable** follows final GitHub releases (`v2.6.1` and later tags).
 - **Beta** follows prereleases (`v2.6.1-beta.1`). Prereleases are marked as
   GitHub pre-releases and tagged with a SemVer prerelease suffix.
 - The app reads `https://api.github.com/repos/yaya0631/lemrinux/releases`
@@ -58,6 +58,33 @@ tells Debian builds that the release is complete and installable through APT.
   and the public keyring in `packaging/apt/lemrinux-archive-keyring.gpg`.
   The private key is never committed.
 
+### Public landing page and one-command installer
+
+GitHub Pages serves the Lemrinux site from the `gh-pages` branch root:
+
+- `/` — public landing page (`packaging/pages/index.html`) with the install
+  command, supported systems and links to releases/source.
+- `/install.sh` — official installer (`scripts/install.sh`).
+- `/apt/` — signed APT repository and `index.html` instructions.
+
+`scripts/build-site.sh <site-root>` runs `scripts/build-apt-repo.sh` and
+publishes the landing page and installer into the same `gh-pages` checkout.
+The installer:
+
+1. requires root and checks for Ubuntu 24.04 / Linux Mint 22.x (`noble`)
+   amd64; other systems are directed to the AppImage/tarball releases,
+2. installs missing `curl`, `gnupg` or `ca-certificates` prerequisites,
+3. downloads `lemrinux-archive-keyring.gpg` over HTTPS and verifies its
+   fingerprint against the hard-coded current fingerprint,
+4. writes `/usr/share/keyrings/lemrinux-archive-keyring.gpg` and the same
+   `/etc/apt/sources.list.d/lemrinux.sources` shipped by the `.deb`,
+5. runs `apt-get update` and installs `lemrinux`.
+
+It is idempotent and supports `--dry-run` (verifies the key and prints the
+planned actions without changing the system) and `--help`. The metadata check
+enforces that the installer fingerprint, repository URL, paths, embedded APT
+source and landing-page install command stay in sync with the repository.
+
 ### APT key generation and rotation
 
 The current archive signing key is an RSA-4096 signing key valid until
@@ -97,8 +124,10 @@ The current archive signing key is an RSA-4096 signing key valid until
      -f 'source[branch]=gh-pages' -f 'source[path]=/'
    ```
    The first release workflow run creates the `gh-pages` branch and publishes
-   the signed repository under `/apt/`.
-4. Confirm the Pages URL serves
+   the public landing page, `/install.sh` and the signed repository under
+   `/apt/`.
+4. Confirm the Pages URL serves `https://yaya0631.github.io/lemrinux/`,
+   `https://yaya0631.github.io/lemrinux/install.sh`,
    `https://yaya0631.github.io/lemrinux/apt/dists/stable/InRelease` and
    `https://yaya0631.github.io/lemrinux/apt/dists/beta/InRelease`.
 
@@ -134,9 +163,11 @@ The current archive signing key is an RSA-4096 signing key valid until
    git push origin main v<version>
    ```
 8. The `Release packages and APT repository` workflow fetches the pinned
-   official Android platform-tools, builds and verifies all
-   assets, creates the GitHub Release, and publishes the signed APT repository
-   to `gh-pages`. Check the workflow log and the public release/Pages URLs.
+   official Android platform-tools, builds and verifies all assets, creates
+   the GitHub Release, and publishes the landing page, installer and signed
+   APT repository to `gh-pages` through `scripts/build-site.sh`. Check the
+   workflow log and the public release/Pages URLs, including
+   `https://yaya0631.github.io/lemrinux/install.sh`.
 9. Install the new `.deb` or AppImage on a clean XDG home and exercise the
    update card (source/AppImage/tarball/Debian as applicable) before
    announcing the release.
@@ -157,6 +188,9 @@ Any change that ships to users must keep the update pipeline professional:
       exact package version and keeps stable/beta channel semantics.
 - [ ] UI texts and translations updated; privacy policy updated for any new
       network endpoint or data flow.
+- [ ] Public landing page and one-command installer kept in sync with the APT
+      repository URL, keyring path, fingerprint and source-list content;
+      `scripts/build-site.sh` and `gh-pages` publication remain green.
 - [ ] `scripts/check-release-metadata.sh`, `cargo test --workspace`, package
       builds and self-checks pass.
 - [ ] GPL-3.0-only license and third-party notices preserved.

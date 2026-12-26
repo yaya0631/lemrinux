@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to publish (for example v2.6.0)"
+        description: "Release tag to publish (for example v2.6.1)"
         required: true
         type: string
 
@@ -113,7 +113,7 @@ jobs:
               --notes-file release-notes.md "${flags[@]}" "${assets[@]}"
           fi
 
-      - name: Publish signed APT repository
+      - name: Publish public site and signed APT repository
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
           APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
@@ -144,7 +144,7 @@ jobs:
           mkdir -p "$pages/apt/pool/main/l/lemrinux"
           cp "dist/Lemrinux-v${VERSION}-Linux.deb" \
             "$pages/apt/pool/main/l/lemrinux/"
-          bash scripts/build-apt-repo.sh "$pages/apt"
+          bash scripts/build-site.sh "$pages"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

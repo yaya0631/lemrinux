@@ -4,6 +4,22 @@ Lemrinux is a native Linux desktop application for mirroring and controlling And
 
 The application is written in Rust with a Slint interface. Video is decoded with FFmpeg and VAAPI hardware acceleration when available, audio goes through PulseAudio or PipeWire, and the release builds ship as an AppImage, a Debian package and a portable tarball.
 
+## Quick install (Ubuntu 24.04 / Linux Mint 22.x, amd64)
+
+```sh
+curl -fsSL https://yaya0631.github.io/lemrinux/install.sh | sudo bash
+```
+
+This verifies the signing key, adds the official signed APT repository and installs Lemrinux in one command. After that, standard APT manages the app:
+
+```sh
+sudo apt update
+sudo apt install lemrinux
+sudo apt upgrade lemrinux
+```
+
+See [Installation](#installation) for AppImage, tarball and manual `.deb` options.
+
 ## Status
 
 | Area | Linux status |
@@ -31,33 +47,60 @@ Apple hardware paths are clearly marked as simulated or unit-tested in the techn
 
 ## Installation
 
+### APT (recommended — Ubuntu 24.04 / Linux Mint 22.x, amd64)
+
+Install Lemrinux and configure its signed APT repository in one command:
+
+```sh
+curl -fsSL https://yaya0631.github.io/lemrinux/install.sh | sudo bash
+```
+
+To inspect the installer before running it:
+
+```sh
+curl -fsSL https://yaya0631.github.io/lemrinux/install.sh -o /tmp/lemrinux-install.sh
+less /tmp/lemrinux-install.sh
+sudo bash /tmp/lemrinux-install.sh
+```
+
+The installer checks OS/architecture support, verifies the archive keyring fingerprint, writes `/usr/share/keyrings/lemrinux-archive-keyring.gpg` and `/etc/apt/sources.list.d/lemrinux.sources`, then runs `apt-get update` and installs `lemrinux`. From then on the app is managed like any other APT package:
+
+```sh
+sudo apt update
+sudo apt install lemrinux
+sudo apt upgrade lemrinux
+```
+
+The signed APT repository and landing page are published at [yaya0631.github.io/lemrinux](https://yaya0631.github.io/lemrinux/). Stable releases use the `stable` suite; prereleases live in `beta`, marked `NotAutomatic` so stable installs do not silently switch channels.
+
+### Release downloads
+
 Download the latest release from the [Releases](https://github.com/yaya0631/lemrinux/releases/latest) page.
 
 ### AppImage
 
 ```sh
-chmod +x Lemrinux-v2.6.0-Linux.AppImage
-./Lemrinux-v2.6.0-Linux.AppImage
+chmod +x Lemrinux-v2.6.1-Linux.AppImage
+./Lemrinux-v2.6.1-Linux.AppImage
 ```
 
 The AppImage is compatible with Gear Lever and other AppImage launchers. It bundles the application, `libplayfair.so`, the phone viewer, the official `adb` platform-tools, icons, desktop entry and license notices. Install the runtime libraries listed below first.
 
 ### Debian package
 
-Built for Ubuntu 24.04 / Linux Mint 22.x (amd64, FFmpeg 6 libraries):
+Also built for Ubuntu 24.04 / Linux Mint 22.x (amd64, FFmpeg 6 libraries). The one-command APT installer above is recommended; a downloaded `.deb` can also be installed directly:
 
 ```sh
-sudo apt update
-sudo apt install ./Lemrinux-v2.6.0-Linux.deb
+sudo apt install ./Lemrinux-v2.6.1-Linux.deb
 ```
 
-The package installs a **Lemrinux** application-menu entry, icon, desktop integration, the blur setup helper, documentation, the signed APT repository source/keyring and the in-app APT update helper. Runtime dependencies are resolved by `apt`; recommended packages cover the optional features such as OCR, Apple device support, file pickers and the X11 blur compositor. Future updates install from the app through the signed repository: stable releases by default, and beta prereleases only when you choose the Beta channel.
+The package installs a **Lemrinux** application-menu entry, icon, desktop integration, the blur setup helper, documentation, the signed APT repository source/keyring and the in-app APT update helper. Runtime dependencies are resolved by `apt`; recommended packages cover the optional features such as OCR, Apple device support, file pickers and the X11 blur compositor. Future updates install from the app through the signed repository: stable releases by default, and beta prereleases only when you choose the Beta channel. Once installed, `sudo apt update && sudo apt install lemrinux` and `sudo apt upgrade lemrinux` work with standard APT.
 
 ### Portable tarball
 
 ```sh
-tar -xzf Lemrinux-v2.6.0-Linux.tar.gz
-./lemrinux-v2.6.0/usr/bin/Lemrinux
+tar -xzf Lemrinux-v2.6.1-Linux.tar.gz
+./lemrinux-v2.6.1/usr/bin/Lemrinux
 ```
 
 The tarball is portable: it includes the application, phone viewer, `libplayfair.so`, official `adb`, blur helper, icon, desktop entry, documentation and license notices. Install the runtime packages below first.
@@ -89,7 +132,7 @@ lemrinux-setup-blur
 For the AppImage:
 
 ```sh
-./Lemrinux-v2.6.0-Linux.AppImage --setup-blur
+./Lemrinux-v2.6.1-Linux.AppImage --setup-blur
 ```
 
 The helper copies the picom configuration to `~/.config/Lemrinux-Next/picom.conf`, installs an XDG autostart entry, turns off xfwm4's built-in compositor on XFCE so picom can own the compositor selection, and starts picom. Log out and back in for autostart to take effect.

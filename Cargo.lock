@@ -2758,7 +2758,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-airplay"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "aes",
  "ctr",
@@ -2778,14 +2778,14 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-android"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "log",
 ]
 
 [[package]]
 name = "lemrinux-app"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "base64 0.22.1",
  "chacha20poly1305",
@@ -2810,7 +2810,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-apple"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "base64 0.22.1",
  "gethostname",
@@ -2826,7 +2826,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-audio"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "libpulse-binding",
  "libpulse-simple-binding",
@@ -2835,7 +2835,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-core"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "base64 0.22.1",
  "libc",
@@ -2846,7 +2846,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-phone-viewer"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "lemrinux-android",
  "lemrinux-core",
@@ -2858,7 +2858,7 @@ dependencies = [
 
 [[package]]
 name = "lemrinux-video"
-version = "2.6.0"
+version = "2.6.1"
 dependencies = [
  "ffmpeg-next",
  "lemrinux-core",

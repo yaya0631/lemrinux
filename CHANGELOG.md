@@ -4,6 +4,45 @@ Release notes for Lemrinux on Linux are published on the
 [Releases](https://github.com/yaya0631/lemrinux/releases) page. Every release
 follows the [update and release checklist](docs/updates.md).
 
+## 2.6.1 (Linux release — 26 December 2026)
+
+Lemrinux 2.6.1 makes the signed APT repository available through an official
+one-command installer and public landing page, while keeping the 2.6.0 update
+pipeline intact.
+
+### Added
+
+- **One-command APT installer**: `https://yaya0631.github.io/lemrinux/install.sh`
+  is published with every release. It checks Ubuntu 24.04 / Linux Mint 22.x
+  amd64 support, installs missing `curl`/`gnupg`/`ca-certificates`
+  prerequisites, downloads and verifies the archive keyring fingerprint
+  (`038E5A343C434A8AA7AD911EC7A0FDD8F0DADA1F`), writes the signed APT source
+  and keyring, refreshes APT and installs `lemrinux` in one command. Supports
+  `--dry-run` and `--help`.
+- **Public landing page**: `https://yaya0631.github.io/lemrinux/` documents the
+  one-line install, the standard `sudo apt update && sudo apt install lemrinux`
+  workflow, portable release alternatives and repository links.
+- **Site publication script**: `scripts/build-site.sh` publishes the landing
+  page, installer and signed APT repository together into `gh-pages` during
+  tagged releases.
+
+### Changed
+
+- The release workflow now publishes the public site root alongside `/apt/`;
+  `scripts/check-release-metadata.sh` validates the installer fingerprint,
+  repository URL, APT source consistency and landing page install command.
+- README and `docs/updates.md` document the one-command installation and the
+  public-site maintenance checklist.
+
+### Verification
+
+- `cargo test --workspace`, `bash scripts/check-release-metadata.sh v2.6.1`,
+  release package builds and local site publication with `gpgv` verification
+  passed.
+- A fresh public `apt-get update` against the signed repository resolves
+  `lemrinux` `2.6.1-1`, and `install.sh --dry-run` verifies the live keyring
+  fingerprint.
+
 ## 2.6.0 (Linux release — 26 December 2026)
 
 Lemrinux 2.6.0 turns updates into a complete, signed Linux update pipeline:

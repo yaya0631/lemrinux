@@ -56,16 +56,34 @@ KEY_FPR=$(gpg --batch --with-colons --show-keys packaging/apt/lemrinux-archive-k
 [ "$KEY_FPR" = "$FINGERPRINT" ] ||
   { echo "packaging/apt/lemrinux-archive-keyring.gpg does not match fingerprint.txt" >&2; exit 1; }
 
+grep -Fq 'APT_URL="https://yaya0631.github.io/lemrinux/apt"' scripts/install.sh &&
+  grep -Fq "EXPECTED_FINGERPRINT=\"$FINGERPRINT\"" scripts/install.sh &&
+  grep -Fq 'KEYRING_PATH="/usr/share/keyrings/lemrinux-archive-keyring.gpg"' scripts/install.sh &&
+  grep -Fq 'SOURCES_PATH="/etc/apt/sources.list.d/lemrinux.sources"' scripts/install.sh &&
+  grep -Fq 'curl -fsSL https://yaya0631.github.io/lemrinux/install.sh | sudo bash' scripts/install.sh ||
+  { echo "scripts/install.sh: repository URL, fingerprint, paths or install command mismatch" >&2; exit 1; }
+
+INSTALLER_SOURCES=$(awk '/<<.LEMRINUX_SOURCES./{f=1;next} f && /^LEMRINUX_SOURCES$/{exit} f' scripts/install.sh)
+SOURCES_FILE=$(< packaging/apt/lemrinux.sources)
+[ "$INSTALLER_SOURCES" = "$SOURCES_FILE" ] ||
+  { echo "scripts/install.sh: embedded APT source does not match packaging/apt/lemrinux.sources" >&2; exit 1; }
+
+[ -s packaging/pages/index.html ] &&
+  grep -Fq 'curl -fsSL https://yaya0631.github.io/lemrinux/install.sh | sudo bash' packaging/pages/index.html &&
+  grep -Fq '@FINGERPRINT@' packaging/pages/index.html ||
+  { echo "packaging/pages/index.html: missing install command or fingerprint placeholder" >&2; exit 1; }
+
 sh -n packaging/debian/lemrinux-apt-update
 sh -n packaging/debian/postinst
 sh -n packaging/debian/postrm
 for script in scripts/build-deb.sh scripts/build-appimage.sh scripts/build-tarball.sh \
-  scripts/fetch-platform-tools.sh scripts/build-apt-repo.sh \
-  scripts/changelog-notes.sh scripts/check-release-metadata.sh; do
+  scripts/fetch-platform-tools.sh scripts/build-apt-repo.sh scripts/build-site.sh \
+  scripts/install.sh scripts/changelog-notes.sh scripts/check-release-metadata.sh; do
   bash -n "$script"
 done
-[ -x scripts/fetch-platform-tools.sh ] ||
-  { echo "scripts/fetch-platform-tools.sh: not executable" >&2; exit 1; }
+for script in scripts/fetch-platform-tools.sh scripts/build-site.sh scripts/install.sh; do
+  [ -x "$script" ] || { echo "$script: not executable" >&2; exit 1; }
+done
 
 if [ "${1:-}" != "" ] && [ "$1" != "v$VERSION" ]; then
   echo "release tag '$1' does not match Cargo version v$VERSION" >&2
