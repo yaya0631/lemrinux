@@ -1,0 +1,47 @@
+#!/bin/sh
+# Install the exact Lemrinux Debian package version requested by the app from
+# the signed Lemrinux APT repository. Invoked as root via pkexec by Lemrinux;
+# never uses shell expansion on user input.
+set -eu
+
+die() {
+  echo "lemrinux-apt-update: $*" >&2
+  exit 1
+}
+
+[ "$(id -u)" -eq 0 ] || die "must run as root"
+[ "$#" -eq 1 ] || die "usage: lemrinux-apt-update <debian-version>"
+TARGET=$1
+case "$TARGET" in
+  ''|[!0-9]*|*[!0-9A-Za-z.+~-]*) die "invalid package version: $TARGET" ;;
+esac
+[ "${#TARGET}" -le 128 ] || die "package version is too long"
+
+[ -f /etc/apt/sources.list.d/lemrinux.sources ] ||
+  die "APT source /etc/apt/sources.list.d/lemrinux.sources is missing"
+[ -f /usr/share/keyrings/lemrinux-archive-keyring.gpg ] ||
+  die "APT keyring /usr/share/keyrings/lemrinux-archive-keyring.gpg is missing"
+command -v apt-get >/dev/null 2>&1 || die "apt-get is not installed"
+command -v dpkg-query >/dev/null 2>&1 || die "dpkg-query is not installed"
+
+# Prereleases use `~` in their Debian version and live in the beta suite;
+# final releases live in the stable suite.
+case "$TARGET" in
+  *~*) SUITE=beta ;;
+  *) SUITE=stable ;;
+esac
+
+export DEBIAN_FRONTEND=noninteractive
+export LC_ALL=C
+apt-get update
+apt-get install -y --allow-downgrades --no-install-recommends \
+  -t "$SUITE" \
+  -o Dpkg::Options::=--force-confdef \
+  -o Dpkg::Options::=--force-confold \
+  "lemrinux=$TARGET"
+
+INSTALLED=$(dpkg-query -W -f='${Version}' lemrinux 2>/dev/null) ||
+  die "lemrinux is not installed after APT finished"
+[ "$INSTALLED" = "$TARGET" ] ||
+  die "APT installed version $INSTALLED instead of $TARGET"
+echo "Lemrinux $INSTALLED installed"

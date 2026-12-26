@@ -1,11 +1,12 @@
 //! Linux update check and installation.
 //!
 //! Reads the GitHub releases feed (through `curl`, or a local file from
-//! `LEMRINUX_UPDATE_FEED` for tests). A source checkout offers the release page;
-//! an installed AppImage replaces itself atomically and a tarball install is
-//! unpacked under `$XDG_DATA_HOME/Lemrinux-Next/updates`, then the new binary
-//! starts once this process has exited. Every downloaded file is checked
-//! against the release's size and SHA-256 before it is used.
+//! `LEMRINUX_UPDATE_FEED` for tests). A source checkout opens the release page;
+//! an installed AppImage replaces itself atomically, a tarball install is
+//! unpacked under `$XDG_DATA_HOME/Lemrinux-Next/updates`, and a Debian package
+//! runs the fixed privileged helper through `pkexec` so APT installs the exact
+//! signed package from the Lemrinux APT repository. Every GitHub download is
+//! checked against the release's size and SHA-256 before it is used.
 
 use std::io::{Read, Write};
 use std::os::unix::fs::PermissionsExt;
@@ -28,7 +29,15 @@ pub enum Kind {
     AppImage,
     /// A binary installed from a release tarball.
     Tarball,
+    /// The official Debian package (`/usr/lib/lemrinux/Lemrinux`).
+    Debian,
 }
+
+/// Privileged helper shipped by the Debian package; APT pins the exact
+/// signed package version passed to it.
+const APT_HELPER: &str = "/usr/lib/lemrinux/lemrinux-apt-update";
+/// Installed application binary the Debian package exposes.
+const DEBIAN_EXE: &str = "/usr/lib/lemrinux/Lemrinux";
 
 pub fn kind() -> Kind {
     detect_kind(
@@ -50,8 +59,11 @@ fn detect_kind(appimage: Option<PathBuf>, exe: Option<&Path>) -> Kind {
                 .and_then(Path::file_name)
                 .is_some_and(|d| d == "target")
     });
+    let debian = exe.is_some_and(|p| p == Path::new(DEBIAN_EXE));
     if source {
         Kind::Source
+    } else if debian {
+        Kind::Debian
     } else {
         Kind::Tarball
     }
@@ -132,6 +144,7 @@ pub fn asset_for(kind: Kind, r: &Release) -> Option<&Asset> {
             .linux
             .as_ref()
             .filter(|a| a.name.ends_with("-Linux.tar.gz")),
+        Kind::Debian => r.debian.as_ref(),
     }
 }
 
@@ -362,6 +375,49 @@ fn spawn_after_exit(exe: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Installs the exact release package from the signed APT repository through
+/// the root helper (authorized with polkit) and starts the new binary after
+/// this process exits.
+pub fn install_debian(version: &Version) -> Result<(), String> {
+    let helper = Path::new(APT_HELPER);
+    if !helper.is_file() {
+        return Err(
+            "the APT update helper is missing; reinstall Lemrinux from the release page".into(),
+        );
+    }
+    let package_version = update::debian_package_version(version);
+    let out = Command::new("pkexec")
+        .arg(helper)
+        .arg(&package_version)
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|e| match e.kind() {
+            std::io::ErrorKind::NotFound => {
+                "pkexec is not installed (install the pkexec package)".into()
+            }
+            _ => format!("pkexec: {e}"),
+        })?;
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let detail = stderr
+            .lines()
+            .rev()
+            .find(|l| !l.trim().is_empty())
+            .map(str::trim)
+            .unwrap_or("");
+        return Err(if detail.is_empty() {
+            format!("APT update failed (exit {})", out.status)
+        } else {
+            format!("APT update failed: {detail}")
+        });
+    }
+    let exe = Path::new(DEBIAN_EXE);
+    if !exe.is_file() {
+        return Err("the updated Lemrinux binary was not found".into());
+    }
+    spawn_after_exit(exe)
+}
+
 /// Installs a verified download and starts it after this process exits.
 /// `kind` and `replace` are HTTP-independent; both channel editions use the
 /// same file layout on Linux.
@@ -378,6 +434,7 @@ pub fn launch(kind: Kind, file: &Path, _replace: bool) -> Result<(), String> {
             let dir = updates_dir()?.join(format!("installed-{}", file_version(file)));
             extract_tarball(file, &dir)?
         }
+        Kind::Debian => return Err("Debian packages update through APT".into()),
         Kind::Source => return Err("source checkouts update from the release page".into()),
     };
     spawn_after_exit(&exe)
@@ -416,7 +473,11 @@ mod tests {
             "tag_name": tag, "prerelease": pre, "draft": false,
             "body": "## Fixes\n- **Faster** start\n",
             "html_url": format!("https://github.com/{}/releases/tag/{tag}", update::REPO),
-            "assets": [asset_json(tag, "Linux.tar.gz"), asset_json(tag, "Linux.AppImage")],
+            "assets": [
+                asset_json(tag, "Linux.tar.gz"),
+                asset_json(tag, "Linux.AppImage"),
+                asset_json(tag, "Linux.deb"),
+            ],
         })
     }
 
@@ -502,6 +563,10 @@ mod tests {
             asset_for(Kind::AppImage, &release).unwrap().name,
             "Lemrinux-v2.5.1-Linux.AppImage"
         );
+        assert_eq!(
+            asset_for(Kind::Debian, &release).unwrap().name,
+            "Lemrinux-v2.5.1-Linux.deb"
+        );
         let no_tar = match offer_from(
             &serde_json::to_vec(&json!([{
                 "tag_name": "v2.5.1", "prerelease": false, "draft": false,
@@ -518,6 +583,7 @@ mod tests {
         };
         assert!(asset_for(Kind::Tarball, &no_tar).is_none());
         assert!(asset_for(Kind::AppImage, &no_tar).is_some());
+        assert!(asset_for(Kind::Debian, &no_tar).is_none());
     }
 
     #[test]
@@ -528,6 +594,10 @@ mod tests {
         assert_eq!(detect_kind(None, Some(&source)), Kind::Source);
         assert_eq!(detect_kind(None, Some(&installed)), Kind::Tarball);
         assert_eq!(detect_kind(None, None), Kind::Tarball);
+        assert_eq!(
+            detect_kind(None, Some(Path::new("/usr/lib/lemrinux/Lemrinux"))),
+            Kind::Debian
+        );
         let appimage = base.join("Lemrinux.AppImage");
         std::fs::create_dir_all(base.join("opt/lemrinux")).unwrap();
         std::fs::write(&appimage, b"appimage").unwrap();

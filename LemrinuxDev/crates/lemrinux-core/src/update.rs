@@ -4,6 +4,9 @@
 //! [`RELEASES_URL`], passes the JSON to [`pick`], and downloads the chosen
 //! asset only after the user clicks. Every asset must
 //! come from this repository's release downloads and carry a SHA-256 digest.
+//! Debian packages are additionally described by [`debian_version`] and
+//! [`debian_package_version`], matching the package version built by
+//! `scripts/build-deb.sh` and the signed APT repository.
 
 use std::cmp::Ordering;
 
@@ -70,6 +73,33 @@ impl Version {
     pub fn is_pre(&self) -> bool {
         !self.pre.is_empty()
     }
+}
+
+/// Debian upstream version for a SemVer release. A prerelease uses `~` so it
+/// sorts before the final release (`2.6.0~beta.1` < `2.6.0`), and hyphens in
+/// prerelease identifiers become dots because Debian reserves `-` for the
+/// package revision.
+pub fn debian_version(v: &Version) -> String {
+    let mut out = format!("{}.{}.{}", v.major, v.minor, v.patch);
+    if !v.pre.is_empty() {
+        out.push('~');
+        for (i, part) in v.pre.iter().enumerate() {
+            if i > 0 {
+                out.push('.');
+            }
+            match part {
+                Pre::Num(n) => out.push_str(&n.to_string()),
+                Pre::Text(t) => out.push_str(&t.replace('-', ".")),
+            }
+        }
+    }
+    out
+}
+
+/// The Debian package version built by `scripts/build-deb.sh` (revision `-1`)
+/// and published in the APT repository.
+pub fn debian_package_version(v: &Version) -> String {
+    format!("{}-1", debian_version(v))
 }
 
 impl Ord for Pre {
@@ -166,6 +196,8 @@ pub struct Release {
     pub linux: Option<Asset>,
     /// `-Linux.AppImage` when the release provides one.
     pub appimage: Option<Asset>,
+    /// `-Linux.deb` Debian package when the release provides one.
+    pub debian: Option<Asset>,
 }
 
 /// What the app offers.
@@ -218,6 +250,7 @@ pub fn release(v: &Value) -> Option<Release> {
     let find = |suffix: &str| assets.iter().find(|a| a.name.ends_with(suffix)).cloned();
     let tarball = find("-Linux.tar.gz");
     let appimage = find("-Linux.AppImage");
+    let debian = find("-Linux.deb");
     let linux = tarball.or_else(|| appimage.clone());
     Some(Release {
         prerelease: v
@@ -238,6 +271,7 @@ pub fn release(v: &Value) -> Option<Release> {
             .to_string(),
         linux,
         appimage,
+        debian,
         tag,
         version,
     })
@@ -336,7 +370,7 @@ mod tests {
         json!({
             "tag_name": tag, "prerelease": pre, "draft": false,
             "body": "## Fixes\n- **Faster** start\n", "html_url": format!("https://github.com/{REPO}/releases/tag/{tag}"),
-            "assets": [asset_json(tag, "Linux.tar.gz"), asset_json(tag, "Linux.AppImage"), {"name": "x.zip", "size": 1,
+            "assets": [asset_json(tag, "Linux.tar.gz"), asset_json(tag, "Linux.AppImage"), asset_json(tag, "Linux.deb"), {"name": "x.zip", "size": 1,
                 "browser_download_url": format!("{DOWNLOAD_PREFIX}{tag}/x.zip")}],
         })
     }
@@ -414,9 +448,27 @@ mod tests {
         assert_eq!(got.appimage.unwrap().name, "Lemrinux-v2.6.0-Linux.AppImage");
         let both = release(&rel("v2.6.0", false)).unwrap();
         assert_eq!(both.appimage.unwrap().name, "Lemrinux-v2.6.0-Linux.AppImage");
+        assert_eq!(both.debian.unwrap().name, "Lemrinux-v2.6.0-Linux.deb");
         let mut r = rel("v2.6.0", false);
         r["html_url"] = json!("https://evil.example/");
         assert_eq!(release(&r).unwrap().page, RELEASES_PAGE);
+        // A `.deb` from another host is dropped like any other asset.
+        let mut r = rel("v2.6.0", false);
+        r["assets"][2]["browser_download_url"] =
+            json!("https://evil.example/Lemrinux-v2.6.0-Linux.deb");
+        assert!(release(&r).unwrap().debian.is_none());
+    }
+
+    #[test]
+    fn debian_versions_follow_semver_ordering() {
+        assert_eq!(debian_version(&v("2.6.0")), "2.6.0");
+        assert_eq!(debian_package_version(&v("2.6.0")), "2.6.0-1");
+        assert_eq!(debian_version(&v("2.6.0-beta.1")), "2.6.0~beta.1");
+        assert_eq!(debian_package_version(&v("2.6.0-beta.1")), "2.6.0~beta.1-1");
+        assert_eq!(
+            debian_package_version(&v("2.6.0-beta-2")),
+            "2.6.0~beta.2-1"
+        );
     }
 
     #[test]

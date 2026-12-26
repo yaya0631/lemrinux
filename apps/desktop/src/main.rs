@@ -3547,6 +3547,40 @@ fn open_release_page(url: &str) {
 }
 
 /// "Update to vX": download, verify, replace or unpack, then restart.
+/// Debian packages run APT through the signed repository instead.
+fn update_install_debian(ui: &AppWindow, rel: &lemrinux_core::update::Release) {
+    if rel.debian.is_none() {
+        open_release_page(&rel.page);
+        return;
+    }
+    ui.set_upd_busy(true);
+    ui.set_upd_progress(-1.0);
+    let status = trf!("Installing v{v} with APT…", v = rel.version.to_string());
+    log::info!("update: installing {} with APT", rel.tag);
+    ui.set_upd_status(status.into());
+    let weak = ui.as_weak();
+    let version = rel.version.clone();
+    let tag = rel.tag.clone();
+    std::thread::spawn(move || {
+        let r = updater::install_debian(&version);
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            ui.set_upd_busy(false);
+            ui.set_upd_progress(-1.0);
+            match r {
+                Ok(()) => {
+                    log::info!("update: installed {tag} with APT, restarting");
+                    quit_app(&ui);
+                }
+                Err(e) => {
+                    log::warn!("update: APT: {e}");
+                    ui.set_upd_status(trf!("Update failed: {e}", e = e).into());
+                }
+            }
+        });
+    });
+}
+
 fn update_install(ui: &AppWindow) {
     let Some((rel, _switch)) = UPDATE_OFFER.with_borrow(|o| o.clone()) else {
         return;
@@ -3555,6 +3589,10 @@ fn update_install(ui: &AppWindow) {
         return;
     }
     let kind = updater::kind();
+    if kind == updater::Kind::Debian {
+        update_install_debian(ui, &rel);
+        return;
+    }
     let Some(asset) = updater::asset_for(kind, &rel).cloned() else {
         // A source checkout (or a release without a verified file):
         // the page, where the user downloads it.

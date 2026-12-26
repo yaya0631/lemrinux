@@ -1,7 +1,67 @@
 # Changelog
 
 Release notes for Lemrinux on Linux are published on the
-[Releases](https://github.com/yaya0631/lemrinux/releases) page.
+[Releases](https://github.com/yaya0631/lemrinux/releases) page. Every release
+follows the [update and release checklist](docs/updates.md).
+
+## 2.6.0 (Linux release — 26 December 2026)
+
+Lemrinux 2.6.0 turns updates into a complete, signed Linux update pipeline:
+Debian packages update through the official Lemrinux APT repository, portable
+tarballs ship as a release asset, and tagged releases are built, checksummed
+and published by CI with release notes checked against this file.
+
+### Added
+
+- **Signed APT repository**: `https://yaya0631.github.io/lemrinux/apt` with
+  `stable` (final releases) and `beta` (prereleases, `NotAutomatic`) suites,
+  signed `InRelease`/`Release.gpg` indexes and a dedicated RSA-4096 archive
+  signing key. The Debian package installs the repository source list and
+  public keyring into `/etc/apt/sources.list.d/lemrinux.sources` and
+  `/usr/share/keyrings/lemrinux-archive-keyring.gpg`.
+- **In-app Debian updates**: `.deb` installs detect `/usr/lib/lemrinux/Lemrinux`
+  and update through `pkexec /usr/lib/lemrinux/lemrinux-apt-update`, which
+  runs APT against the signed repository and installs the exact release package
+  version for the selected channel (including explicit downgrades when
+  switching channels) before Lemrinux restarts.
+- **Portable tarball release asset**: `Lemrinux-v2.6.0-Linux.tar.gz` with the
+  application, phone viewer, `libplayfair.so`, official `adb`, blur helper,
+  desktop entry, icon, documentation and notices. The updater unpacks and
+  runs it in the XDG data folder like the existing tarball update path.
+- **Release automation**: `.github/workflows/release.yml` validates the
+  version/tag/changelog metadata, builds the AppImage, `.deb` and tarball,
+  writes `Lemrinux-vX.Y.Z-SHA256SUMS`, publishes a GitHub Release with notes
+  from `CHANGELOG.md`, and deploys the signed APT repository to `gh-pages`.
+- **Version and update policy**: `scripts/check-release-metadata.sh` enforces
+  version, Debian changelog, release notes, APT source and signing key
+  consistency in CI; `docs/updates.md` records the checklist every future
+  change must follow.
+- **Tarball builder**: `scripts/build-tarball.sh` produces the portable
+  release archive; `scripts/build-apt-repo.sh` builds and signs the APT
+  repository from published `.deb` files.
+
+### Changed
+
+- Release parsing in `lemrinux-core` recognizes `-Linux.deb` assets and maps
+  SemVer versions to Debian versions (`2.6.0-beta.1` → `2.6.0~beta.1-1`).
+- The Debian package now depends on `pkexec` and `ca-certificates`, ships the
+  APT update helper/keyring/sources, and cleans its APT lists on purge.
+- The Updates settings card explains SHA-256 verification for AppImage/tarball
+  downloads and authorized signed-repository updates for Debian packages;
+  translated in English, Bahasa Indonesia, Simplified Chinese and Japanese.
+- The app-check workflow now runs on `main` instead of the retired `stage3`
+  branch; both Linux workflows validate release metadata.
+
+### Verification
+
+- `cargo test --workspace` passed, including new tests for Debian install
+  detection, `.deb` asset selection/trust rules and SemVer-to-Debian version
+  mapping.
+- `bash scripts/check-release-metadata.sh v2.6.0` passed.
+- `scripts/build-deb.sh`, `scripts/build-appimage.sh` and
+  `scripts/build-tarball.sh` built and self-verified their release assets.
+- `scripts/build-apt-repo.sh` generated signed `stable`/`beta` metadata that
+  passed `gpgv` against the shipped public keyring.
 
 ## 2.5.17 (Linux release — 25 December 2026)
 

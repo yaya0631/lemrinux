@@ -3,16 +3,19 @@
 # 22.x (amd64, FFmpeg 6 libraries). Produces dist/Lemrinux-v<version>-Linux.deb.
 #
 # Layout:
-#   /usr/lib/lemrinux/             application, viewer, libplayfair.so, adb
+#   /usr/lib/lemrinux/             application, viewer, libplayfair.so, adb,
+#                                  lemrinux-apt-update helper
 #   /usr/bin/lemrinux              launcher symlink
 #   /usr/bin/lemrinux-setup-blur   X11 picom blur setup helper
 #   /usr/share/lemrinux/           picom configuration
+#   /usr/share/keyrings/           APT archive signing keyring
+#   /etc/apt/sources.list.d/       signed Lemrinux APT repository source
 #   /usr/share/{applications,icons,doc}/...
 #
 # Run: bash scripts/build-deb.sh
 # Environment overrides:
 #   OUT_DIR=/path       output folder (default: <repo>/dist)
-#   PACKAGE_VERSION=x   Debian version (default: <Cargo version>-1)
+#   PACKAGE_VERSION=x   Debian version (default: <Debian version of Cargo version>-1)
 set -Eeuo pipefail
 umask 022
 
@@ -22,7 +25,14 @@ cd "$ROOT"
 
 VERSION=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -n 1)
 [ -n "$VERSION" ] || { echo "could not read version from Cargo.toml" >&2; exit 1; }
-PACKAGE_VERSION="${PACKAGE_VERSION:-${VERSION}-1}"
+# SemVer prereleases use `~` in Debian versions so 2.6.0~beta.1 sorts before
+# 2.6.0; hyphens in prerelease identifiers become dots.
+DEBIAN_UPSTREAM="${VERSION%%-*}"
+if [[ "$VERSION" == *-* ]]; then
+  PRERELEASE="${VERSION#*-}"
+  DEBIAN_UPSTREAM="${DEBIAN_UPSTREAM}~${PRERELEASE//-/.}"
+fi
+PACKAGE_VERSION="${PACKAGE_VERSION:-${DEBIAN_UPSTREAM}-1}"
 
 OUT_DIR="${OUT_DIR:-$ROOT/dist}"
 mkdir -p "$OUT_DIR"
@@ -47,10 +57,13 @@ for f in \
   scripts/setup-x11-blur.sh \
   scripts/lemrinux-picom.conf \
   packaging/lemrinux.desktop \
+  packaging/apt/lemrinux.sources \
+  packaging/apt/lemrinux-archive-keyring.gpg \
   packaging/debian/copyright \
   packaging/debian/changelog \
   packaging/debian/postinst \
   packaging/debian/postrm \
+  packaging/debian/lemrinux-apt-update \
   docs/privacy.html \
   README.md \
   LICENSE; do
@@ -70,8 +83,10 @@ PKG="$WORK/lemrinux"
 mkdir -p "$PKG/DEBIAN" \
          "$PKG/usr/bin" \
          "$PKG/usr/lib/lemrinux/platform-tools" \
+         "$PKG/etc/apt/sources.list.d" \
          "$PKG/usr/share/applications" \
          "$PKG/usr/share/icons/hicolor/256x256/apps" \
+         "$PKG/usr/share/keyrings" \
          "$PKG/usr/share/lemrinux" \
          "$PKG/usr/share/doc/lemrinux"
 
@@ -82,6 +97,15 @@ install -m 0755 target/release/lemrinux-phone-viewer \
 install -m 0755 platform-tools/adb "$PKG/usr/lib/lemrinux/platform-tools/adb"
 install -m 0644 platform-tools/NOTICE.txt \
   "$PKG/usr/lib/lemrinux/platform-tools/NOTICE.txt"
+install -m 0755 packaging/debian/lemrinux-apt-update \
+  "$PKG/usr/lib/lemrinux/lemrinux-apt-update"
+sh -n "$PKG/usr/lib/lemrinux/lemrinux-apt-update"
+install -m 0644 packaging/apt/lemrinux-archive-keyring.gpg \
+  "$PKG/usr/share/keyrings/lemrinux-archive-keyring.gpg"
+install -m 0644 packaging/apt/lemrinux.sources \
+  "$PKG/etc/apt/sources.list.d/lemrinux.sources"
+printf '%s\n' /etc/apt/sources.list.d/lemrinux.sources > "$PKG/DEBIAN/conffiles"
+chmod 0644 "$PKG/DEBIAN/conffiles"
 
 # FairPlay helper loaded at runtime via find_native() next to the executable.
 P=LemrinuxDev/resources/native/playfair
@@ -119,7 +143,7 @@ install -m 0755 packaging/debian/postinst "$PKG/DEBIAN/postinst"
 install -m 0755 packaging/debian/postrm "$PKG/DEBIAN/postrm"
 
 INSTALLED_SIZE=$(du -sk --exclude=DEBIAN "$PKG" | cut -f1)
-DEPENDS="libc6 (>= 2.39), libgcc-s1, libpulse0, libfontconfig1, libusb-1.0-0, libavutil58, libavcodec60, libswscale7, libswresample4, curl, libgl1, libegl1, libx11-6, libxext6, libxfixes3, libxrender1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0"
+DEPENDS="libc6 (>= 2.39), libgcc-s1, libpulse0, libfontconfig1, libusb-1.0-0, libavutil58, libavcodec60, libswscale7, libswresample4, curl, ca-certificates, pkexec, libgl1, libegl1, libx11-6, libxext6, libxfixes3, libxrender1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0"
 RECOMMENDS="xclip | xsel, zenity | kdialog, tesseract-ocr, tesseract-ocr-eng, libsecret-tools, usbmuxd, libimobiledevice-utils, picom, intel-media-va-driver | i965-va-driver | mesa-va-drivers"
 
 cat > "$PKG/DEBIAN/control" <<EOF
@@ -143,7 +167,8 @@ Description: phone screen mirroring and control for Linux
  Lemrinux is a native Linux screen-mirroring application. This package bundles the
  official Google adb platform-tools, the FairPlay helper library, the
  X11 picom blur setup helper, icons, desktop entry, documentation and
- license notices.
+ license notices. It configures the signed Lemrinux APT repository so
+ updates can be installed from the app with administrator authorization.
 EOF
 chmod 0644 "$PKG/DEBIAN/control"
 
@@ -170,6 +195,12 @@ dpkg-deb -x "$OUT" "$WORK/extract"
 [ -x "$WORK/extract/usr/lib/lemrinux/lemrinux-phone-viewer" ]
 [ -x "$WORK/extract/usr/lib/lemrinux/platform-tools/adb" ]
 [ -f "$WORK/extract/usr/lib/lemrinux/libplayfair.so" ]
+[ -x "$WORK/extract/usr/lib/lemrinux/lemrinux-apt-update" ]
+[ -f "$WORK/extract/usr/share/keyrings/lemrinux-archive-keyring.gpg" ]
+[ -f "$WORK/extract/etc/apt/sources.list.d/lemrinux.sources" ]
+mkdir -p "$WORK/control"
+dpkg-deb -e "$OUT" "$WORK/control"
+grep -qx /etc/apt/sources.list.d/lemrinux.sources "$WORK/control/conffiles"
 [ -x "$WORK/extract/usr/bin/lemrinux-setup-blur" ]
 [ "$(readlink "$WORK/extract/usr/bin/lemrinux")" = "../lib/lemrinux/Lemrinux" ]
 [ -f "$WORK/extract/usr/share/applications/lemrinux.desktop" ]

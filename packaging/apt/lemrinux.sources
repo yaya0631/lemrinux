@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://yaya0631.github.io/lemrinux/apt
+Suites: stable beta
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/lemrinux-archive-keyring.gpg

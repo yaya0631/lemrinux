@@ -1180,7 +1180,7 @@ msgid "Updates"
 msgstr ""
 
 #: apps/desktop/ui/app.slint:2461
-msgid "Lemrinux downloads only after you press Update, straight from the official GitHub release, and checks the file's SHA-256 before installing it. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
+msgid "Lemrinux checks releases only when you ask. AppImage and tarball updates download from the official GitHub release and are verified by size and SHA-256 before use. Debian packages update through the signed Lemrinux APT repository with administrator authorization. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
 msgstr ""
 
 #: apps/desktop/ui/app.slint:2463
@@ -2187,98 +2187,102 @@ msgstr ""
 msgid "Could not check: {e}"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3567
-msgid "Failed: {e}"
+#: apps/desktop/src/main.rs:3558
+msgid "Installing v{v} with APT…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3573
-msgid "Downloading {_0}…"
-msgstr ""
-
-#: apps/desktop/src/main.rs:3609
+#: apps/desktop/src/main.rs:3577
 msgid "Update failed: {e}"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3765
+#: apps/desktop/src/main.rs:3605
+msgid "Failed: {e}"
+msgstr ""
+
+#: apps/desktop/src/main.rs:3611
+msgid "Downloading {_0}…"
+msgstr ""
+
+#: apps/desktop/src/main.rs:3803
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3800
+#: apps/desktop/src/main.rs:3838
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3872
+#: apps/desktop/src/main.rs:3910
 msgid "Restarting the Lemrinux service…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3890
+#: apps/desktop/src/main.rs:3928
 msgid "Restarting the connection…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3969
+#: apps/desktop/src/main.rs:4007
 msgid "Applying the Android settings…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:4162
+#: apps/desktop/src/main.rs:4200
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4462
+#: apps/desktop/src/main.rs:4500
 msgid "The mode was not saved, try again."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4483
+#: apps/desktop/src/main.rs:4521
 msgid "Switching to Wi-Fi…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:4485
+#: apps/desktop/src/main.rs:4523
 msgid "Switching to the cable…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:4499
+#: apps/desktop/src/main.rs:4537
 msgid "The connection could not be changed, try again."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4586
+#: apps/desktop/src/main.rs:4624
 msgid "Setting up Wi-Fi…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:4588
+#: apps/desktop/src/main.rs:4626
 msgid "Checking drivers…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:4603
+#: apps/desktop/src/main.rs:4641
 msgid "The backend did not answer."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4614
+#: apps/desktop/src/main.rs:4652
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4616
+#: apps/desktop/src/main.rs:4654
 msgid "Wi-Fi could not be set up."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4623
+#: apps/desktop/src/main.rs:4661
 msgid "Drivers checked."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4755
+#: apps/desktop/src/main.rs:4793
 msgid "Nothing was copied on the phone."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4757
+#: apps/desktop/src/main.rs:4795
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4881
+#: apps/desktop/src/main.rs:4919
 msgid "Unlocking the device…"
 msgstr ""
 
-#: apps/desktop/src/main.rs:5219
+#: apps/desktop/src/main.rs:5257
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr ""
 
-#: apps/desktop/src/main.rs:5233
+#: apps/desktop/src/main.rs:5271
 msgid "sound"
 msgstr ""

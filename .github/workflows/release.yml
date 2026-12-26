@@ -1,0 +1,165 @@
+name: Release packages and APT repository
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v2.6.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, release and publish signed APT repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc pkg-config curl ca-certificates \
+            libpulse-dev \
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+            clang libclang-dev \
+            libfontconfig1-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libgl1-mesa-dev libgl1-mesa-dri libx11-dev libx11-xcb-dev libxcb1-dev \
+            libxcomposite-dev libxext-dev libxcursor-dev libxrandr-dev libxi-dev \
+            desktop-file-utils squashfs-tools dpkg-dev apt-utils gnupg gpgv \
+            libsecret-tools usbmuxd libimobiledevice-utils libusb-1.0-0-dev
+
+      - name: Validate release metadata and tag
+        run: bash scripts/check-release-metadata.sh "$RELEASE_TAG"
+
+      - name: Read release version
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml | head -n 1)
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [[ "$version" == *-* ]]; then
+            echo "PRERELEASE=true" >> "$GITHUB_ENV"
+          else
+            echo "PRERELEASE=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build release packages
+        run: |
+          set -euo pipefail
+          bash scripts/build-appimage.sh
+          bash scripts/build-deb.sh
+          bash scripts/build-tarball.sh
+
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum \
+            "Lemrinux-v${VERSION}-Linux.AppImage" \
+            "Lemrinux-v${VERSION}-Linux.deb" \
+            "Lemrinux-v${VERSION}-Linux.tar.gz" \
+            > "Lemrinux-v${VERSION}-SHA256SUMS"
+          sha256sum -c "Lemrinux-v${VERSION}-SHA256SUMS"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          bash scripts/changelog-notes.sh "$VERSION" > release-notes.md
+          assets=(
+            "dist/Lemrinux-v${VERSION}-Linux.AppImage"
+            "dist/Lemrinux-v${VERSION}-Linux.deb"
+            "dist/Lemrinux-v${VERSION}-Linux.tar.gz"
+            "dist/Lemrinux-v${VERSION}-SHA256SUMS"
+          )
+          flags=()
+          if [ "$PRERELEASE" = true ]; then
+            flags+=(--prerelease)
+          else
+            flags+=(--prerelease=false)
+          fi
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" \
+              --title "Lemrinux $VERSION" \
+              --notes-file release-notes.md "${flags[@]}"
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" \
+              --verify-tag \
+              --title "Lemrinux $VERSION" \
+              --notes-file release-notes.md "${flags[@]}" "${assets[@]}"
+          fi
+
+      - name: Publish signed APT repository
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APT_GPG_PRIVATE_KEY:-}" ]; then
+            echo "::error::Repository secret APT_GPG_PRIVATE_KEY is not set. See docs/updates.md."
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          rm -rf "$GNUPGHOME"
+          mkdir -m 700 -p "$GNUPGHOME"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          key=$(tr -d '[:space:]' < packaging/apt/fingerprint.txt)
+          gpg --batch --with-colons --list-secret-keys "$key" | grep -q '^sec'
+
+          pages="$RUNNER_TEMP/apt-pages"
+          rm -rf "$pages"
+          pages_ref=$(git fetch origin gh-pages >/dev/null 2>&1 && git rev-parse FETCH_HEAD || true)
+          if [ -n "$pages_ref" ]; then
+            git worktree add --detach "$pages" "$pages_ref"
+          else
+            git worktree add --detach "$pages" HEAD
+            git -C "$pages" checkout --quiet --orphan gh-pages
+            git -C "$pages" rm -rfq --ignore-unmatch .
+          fi
+
+          mkdir -p "$pages/apt/pool/main/l/lemrinux"
+          cp "dist/Lemrinux-v${VERSION}-Linux.deb" \
+            "$pages/apt/pool/main/l/lemrinux/"
+          bash scripts/build-apt-repo.sh "$pages/apt"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$pages" add -A
+          if git -C "$pages" diff --cached --quiet; then
+            echo "APT repository unchanged"
+          else
+            git -C "$pages" commit -m "Publish Lemrinux $VERSION APT repository"
+            git -C "$pages" push origin HEAD:gh-pages
+          fi
+          git worktree remove --force "$pages"
+
+      - name: Upload release notes for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-metadata
+          path: |
+            release-notes.md
+            dist/Lemrinux-v*-SHA256SUMS
+          if-no-files-found: ignore

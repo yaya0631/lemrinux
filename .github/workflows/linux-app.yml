@@ -3,7 +3,7 @@ name: Linux app check
 on:
   workflow_dispatch:
   push:
-    branches: [stage3]
+    branches: [main]
 
 jobs:
   app:

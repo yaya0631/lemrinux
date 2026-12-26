@@ -1,3 +1,14 @@
+lemrinux (2.6.0-1) unstable; urgency=medium
+
+  * Release Lemrinux 2.6.0.
+  * Install the signed Lemrinux APT repository source list and public
+    keyring, plus the pkexec APT update helper used by in-app updates.
+  * Add pkexec and ca-certificates runtime dependencies and clean APT
+    repository lists on purge.
+  * Add portable tarball, release metadata validation and release notes.
+
+ -- Bouhali Lyes <matoub3100@gmail.com>  Sat, 26 Dec 2026 12:00:00 +0000
+
 lemrinux (2.5.17-1) unstable; urgency=medium
 
   * Initial Debian/Ubuntu package of Lemrinux 2.5.17.

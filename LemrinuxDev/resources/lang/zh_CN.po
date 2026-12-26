@@ -1182,8 +1182,8 @@ msgid "Updates"
 msgstr "更新"
 
 #: apps/desktop/ui/app.slint:2461
-msgid "Lemrinux downloads only after you press Update, straight from the official GitHub release, and checks the file's SHA-256 before installing it. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
-msgstr ""
+msgid "Lemrinux checks releases only when you ask. AppImage and tarball updates download from the official GitHub release and are verified by size and SHA-256 before use. Debian packages update through the signed Lemrinux APT repository with administrator authorization. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
+msgstr "Lemrinux 仅在你主动检查时查询版本。AppImage 和 tarball 更新从 GitHub 官方发布下载，并在使用前校验大小和 SHA-256。Debian 软件包通过已签名的 Lemrinux APT 仓库并经由管理员授权更新。你的设置会保留。Beta 与 Stable 是独立通道：切换通道会安装另一个版本。"
 
 #: apps/desktop/ui/app.slint:2463
 msgid "Check at start"
@@ -2175,7 +2175,7 @@ msgstr "Lemrinux 已是最新版本。"
 
 #: apps/desktop/src/main.rs:3507
 msgid "Channel switch: v{v}"
-msgstr ""
+msgstr "切换通道：v{v}"
 
 #: apps/desktop/src/main.rs:3509
 msgid "New version available: v{v}"
@@ -2189,98 +2189,102 @@ msgstr "Lemrinux v{v} 现已发布，请打开“设置 › 更新”进行查�
 msgid "Could not check: {e}"
 msgstr "检查更新失败：{e}"
 
-#: apps/desktop/src/main.rs:3567
-msgid "Failed: {e}"
-msgstr "失败：{e}"
+#: apps/desktop/src/main.rs:3558
+msgid "Installing v{v} with APT…"
+msgstr "正在通过 APT 安装 v{v}…"
 
-#: apps/desktop/src/main.rs:3573
-msgid "Downloading {_0}…"
-msgstr "正在下载 {_0}…"
-
-#: apps/desktop/src/main.rs:3609
+#: apps/desktop/src/main.rs:3577
 msgid "Update failed: {e}"
 msgstr "更新失败：{e}"
 
-#: apps/desktop/src/main.rs:3765
+#: apps/desktop/src/main.rs:3605
+msgid "Failed: {e}"
+msgstr "失败：{e}"
+
+#: apps/desktop/src/main.rs:3611
+msgid "Downloading {_0}…"
+msgstr "正在下载 {_0}…"
+
+#: apps/desktop/src/main.rs:3803
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr "请先选择一台 iPhone 或 iPad。使用数据线连接并解锁设备，它即会出现在列表中。"
 
-#: apps/desktop/src/main.rs:3800
+#: apps/desktop/src/main.rs:3838
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr "{name} 未连接。请插入数据线（或连接至同一 Wi-Fi），解锁设备后点击“开始”。"
 
-#: apps/desktop/src/main.rs:3872
+#: apps/desktop/src/main.rs:3910
 msgid "Restarting the Lemrinux service…"
 msgstr "正在重启 Lemrinux 服务…"
 
-#: apps/desktop/src/main.rs:3890
+#: apps/desktop/src/main.rs:3928
 msgid "Restarting the connection…"
 msgstr "正在重新建立连接…"
 
-#: apps/desktop/src/main.rs:3969
+#: apps/desktop/src/main.rs:4007
 msgid "Applying the Android settings…"
 msgstr "正在应用 Android 设置…"
 
-#: apps/desktop/src/main.rs:4162
+#: apps/desktop/src/main.rs:4200
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr "无法安装 adb，请检查网络连接后重试。"
 
-#: apps/desktop/src/main.rs:4462
+#: apps/desktop/src/main.rs:4500
 msgid "The mode was not saved, try again."
 msgstr "模式未能保存，请重试。"
 
-#: apps/desktop/src/main.rs:4483
+#: apps/desktop/src/main.rs:4521
 msgid "Switching to Wi-Fi…"
 msgstr "正在切换至 Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4485
+#: apps/desktop/src/main.rs:4523
 msgid "Switching to the cable…"
 msgstr "正在切换至有线连接…"
 
-#: apps/desktop/src/main.rs:4499
+#: apps/desktop/src/main.rs:4537
 msgid "The connection could not be changed, try again."
 msgstr "无法更改连接方式，请重试。"
 
-#: apps/desktop/src/main.rs:4586
+#: apps/desktop/src/main.rs:4624
 msgid "Setting up Wi-Fi…"
 msgstr "正在设置 Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4588
+#: apps/desktop/src/main.rs:4626
 msgid "Checking drivers…"
 msgstr "正在检查驱动…"
 
-#: apps/desktop/src/main.rs:4603
+#: apps/desktop/src/main.rs:4641
 msgid "The backend did not answer."
 msgstr "后台服务未响应。"
 
-#: apps/desktop/src/main.rs:4614
+#: apps/desktop/src/main.rs:4652
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr "Wi-Fi 已就绪，您现在可以拔掉数据线。"
 
-#: apps/desktop/src/main.rs:4616
+#: apps/desktop/src/main.rs:4654
 msgid "Wi-Fi could not be set up."
 msgstr "无法设置 Wi-Fi。"
 
-#: apps/desktop/src/main.rs:4623
+#: apps/desktop/src/main.rs:4661
 msgid "Drivers checked."
 msgstr "驱动检查完成。"
 
-#: apps/desktop/src/main.rs:4755
+#: apps/desktop/src/main.rs:4793
 msgid "Nothing was copied on the phone."
 msgstr "手机上未复制任何内容。"
 
-#: apps/desktop/src/main.rs:4757
+#: apps/desktop/src/main.rs:4795
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr "已从手机复制，可在 PC 上按 Ctrl+V 粘贴。"
 
-#: apps/desktop/src/main.rs:4881
+#: apps/desktop/src/main.rs:4919
 msgid "Unlocking the device…"
 msgstr "正在解锁设备…"
 
-#: apps/desktop/src/main.rs:5219
+#: apps/desktop/src/main.rs:5257
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr "尚未收到来自 iPhone/iPad 的画面。请解锁设备并点击“重启”。如果画面依然为空，请发送日志（设置 › 关于 › 打开日志文件夹）。"
 
-#: apps/desktop/src/main.rs:5233
+#: apps/desktop/src/main.rs:5271
 msgid "sound"
 msgstr "声音"

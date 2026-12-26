@@ -1182,8 +1182,8 @@ msgid "Updates"
 msgstr "アップデート"
 
 #: apps/desktop/ui/app.slint:2461
-msgid "Lemrinux downloads only after you press Update, straight from the official GitHub release, and checks the file's SHA-256 before installing it. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
-msgstr ""
+msgid "Lemrinux checks releases only when you ask. AppImage and tarball updates download from the official GitHub release and are verified by size and SHA-256 before use. Debian packages update through the signed Lemrinux APT repository with administrator authorization. Your settings stay. Beta and Stable are separate channels: switching channel installs the other edition."
+msgstr "Lemrinux は確認を求めたときだけリリースを調べます。AppImage と tarball の更新は公式 GitHub リリースからダウンロードし、使用前にサイズと SHA-256 を検証します。Debian パッケージは署名付き Lemrinux APT リポジトリから管理者の承認を得て更新します。設定は保持されます。Beta と Stable は別チャンネルで、切り替えると別エディションをインストールします。"
 
 #: apps/desktop/ui/app.slint:2463
 msgid "Check at start"
@@ -2175,7 +2175,7 @@ msgstr "Lemrinux は最新です。"
 
 #: apps/desktop/src/main.rs:3507
 msgid "Channel switch: v{v}"
-msgstr ""
+msgstr "チャンネル切替: v{v}"
 
 #: apps/desktop/src/main.rs:3509
 msgid "New version available: v{v}"
@@ -2189,98 +2189,102 @@ msgstr "Lemrinux v{v} があります。設定 › アップデート を開い�
 msgid "Could not check: {e}"
 msgstr "確認できませんでした: {e}"
 
-#: apps/desktop/src/main.rs:3567
-msgid "Failed: {e}"
-msgstr "失敗: {e}"
+#: apps/desktop/src/main.rs:3558
+msgid "Installing v{v} with APT…"
+msgstr "APT で v{v} をインストール中…"
 
-#: apps/desktop/src/main.rs:3573
-msgid "Downloading {_0}…"
-msgstr "{_0} をダウンロード中…"
-
-#: apps/desktop/src/main.rs:3609
+#: apps/desktop/src/main.rs:3577
 msgid "Update failed: {e}"
 msgstr "アップデートに失敗しました: {e}"
 
-#: apps/desktop/src/main.rs:3765
+#: apps/desktop/src/main.rs:3605
+msgid "Failed: {e}"
+msgstr "失敗: {e}"
+
+#: apps/desktop/src/main.rs:3611
+msgid "Downloading {_0}…"
+msgstr "{_0} をダウンロード中…"
+
+#: apps/desktop/src/main.rs:3803
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr "先に iPhone または iPad を選んでください。ケーブルで接続してロックを解除すると、一覧に表示されます。"
 
-#: apps/desktop/src/main.rs:3800
+#: apps/desktop/src/main.rs:3838
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr "{name} が接続されていません。ケーブルを接続するか（または同じ Wi-Fi に参加し）、ロックを解除してから「開始」を押してください。"
 
-#: apps/desktop/src/main.rs:3872
+#: apps/desktop/src/main.rs:3910
 msgid "Restarting the Lemrinux service…"
 msgstr "Lemrinux サービスを再起動中…"
 
-#: apps/desktop/src/main.rs:3890
+#: apps/desktop/src/main.rs:3928
 msgid "Restarting the connection…"
 msgstr "接続を再起動中…"
 
-#: apps/desktop/src/main.rs:3969
+#: apps/desktop/src/main.rs:4007
 msgid "Applying the Android settings…"
 msgstr "Android の設定を適用中…"
 
-#: apps/desktop/src/main.rs:4162
+#: apps/desktop/src/main.rs:4200
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr "adb をインストールできませんでした。インターネット接続を確認して、もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4462
+#: apps/desktop/src/main.rs:4500
 msgid "The mode was not saved, try again."
 msgstr "モードが保存されませんでした。もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4483
+#: apps/desktop/src/main.rs:4521
 msgid "Switching to Wi-Fi…"
 msgstr "Wi-Fi に切り替え中…"
 
-#: apps/desktop/src/main.rs:4485
+#: apps/desktop/src/main.rs:4523
 msgid "Switching to the cable…"
 msgstr "ケーブル接続に切り替え中…"
 
-#: apps/desktop/src/main.rs:4499
+#: apps/desktop/src/main.rs:4537
 msgid "The connection could not be changed, try again."
 msgstr "接続を変更できませんでした。もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4586
+#: apps/desktop/src/main.rs:4624
 msgid "Setting up Wi-Fi…"
 msgstr "Wi-Fi をセットアップ中…"
 
-#: apps/desktop/src/main.rs:4588
+#: apps/desktop/src/main.rs:4626
 msgid "Checking drivers…"
 msgstr "ドライバを確認中…"
 
-#: apps/desktop/src/main.rs:4603
+#: apps/desktop/src/main.rs:4641
 msgid "The backend did not answer."
 msgstr "バックエンドが応答しませんでした。"
 
-#: apps/desktop/src/main.rs:4614
+#: apps/desktop/src/main.rs:4652
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr "Wi-Fi の準備ができました。ケーブルを抜けます。"
 
-#: apps/desktop/src/main.rs:4616
+#: apps/desktop/src/main.rs:4654
 msgid "Wi-Fi could not be set up."
 msgstr "Wi-Fi をセットアップできませんでした。"
 
-#: apps/desktop/src/main.rs:4623
+#: apps/desktop/src/main.rs:4661
 msgid "Drivers checked."
 msgstr "ドライバを確認しました。"
 
-#: apps/desktop/src/main.rs:4755
+#: apps/desktop/src/main.rs:4793
 msgid "Nothing was copied on the phone."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4757
+#: apps/desktop/src/main.rs:4795
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4881
+#: apps/desktop/src/main.rs:4919
 msgid "Unlocking the device…"
 msgstr "デバイスのロックを解除中…"
 
-#: apps/desktop/src/main.rs:5219
+#: apps/desktop/src/main.rs:5257
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr "iPhone/iPad からまだ映像が来ていません。デバイスのロックを解除して「再起動」を押してください。それでも空のままなら、ログを送ってください（設定 › Lemrinux について › ログフォルダを開く）。"
 
-#: apps/desktop/src/main.rs:5233
+#: apps/desktop/src/main.rs:5271
 msgid "sound"
 msgstr "サウンド"
