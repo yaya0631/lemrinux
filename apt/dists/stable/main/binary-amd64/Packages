@@ -54,3 +54,31 @@ Description: phone screen mirroring and control for Linux
  license notices. It configures the signed Lemrinux APT repository so
  updates can be installed from the app with administrator authorization.
 
+Package: lemrinux
+Version: 2.7.0-1
+Architecture: amd64
+Maintainer: Bouhali Lyes <matoub3100@gmail.com>
+Installed-Size: 49352
+Depends: libc6 (>= 2.39), libgcc-s1, libpulse0, libfontconfig1, libusb-1.0-0, libavutil58, libavcodec60, libswscale7, libswresample4, curl, ca-certificates, pkexec, libgl1, libegl1, libx11-6, libxext6, libxfixes3, libxrender1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0
+Recommends: xclip | xsel, zenity | kdialog, tesseract-ocr, tesseract-ocr-eng, libsecret-tools, usbmuxd, libimobiledevice-utils, picom, intel-media-va-driver | i965-va-driver | mesa-va-drivers
+Filename: pool/main/l/lemrinux/Lemrinux-v2.7.0-Linux.deb
+Size: 17488528
+MD5sum: 4ebb2229d0f821b5a1d831d431855302
+SHA1: 75d0b7ccdec635d7c2b2478e4fc62347f11884cb
+SHA256: e71ece0f64094d7b23464ba99411c271e59adca3a35733a6004ce96ab9cda935
+Section: utils
+Priority: optional
+Homepage: https://github.com/yaya0631/lemrinux
+Description: phone screen mirroring and control for Linux
+ Lemrinux mirrors Android, iPhone and iPad screens from a Linux desktop
+ over USB or Wi-Fi. It provides a Rust and Slint desktop interface with
+ FFmpeg/VAAPI video decoding, PulseAudio audio, Android control through
+ adb and scrcpy, AirPlay receiver support and experimental Apple USB
+ workflows.
+ .
+ Lemrinux is a native Linux screen-mirroring application. This package bundles the
+ official Google adb platform-tools, the FairPlay helper library, the
+ X11 picom blur setup helper, icons, desktop entry, documentation and
+ license notices. It configures the signed Lemrinux APT repository so
+ updates can be installed from the app with administrator authorization.
+
