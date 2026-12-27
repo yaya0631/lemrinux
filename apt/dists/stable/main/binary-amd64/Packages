@@ -34,10 +34,10 @@ Installed-Size: 49228
 Depends: libc6 (>= 2.39), libgcc-s1, libpulse0, libfontconfig1, libusb-1.0-0, libavutil58, libavcodec60, libswscale7, libswresample4, curl, ca-certificates, pkexec, libgl1, libegl1, libx11-6, libxext6, libxfixes3, libxrender1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0
 Recommends: xclip | xsel, zenity | kdialog, tesseract-ocr, tesseract-ocr-eng, libsecret-tools, usbmuxd, libimobiledevice-utils, picom, intel-media-va-driver | i965-va-driver | mesa-va-drivers
 Filename: pool/main/l/lemrinux/Lemrinux-v2.6.1-Linux.deb
-Size: 17448084
-MD5sum: 537a8d6b76754d1d9760b84788665052
-SHA1: 1dc7f52dd9df0f9be9c6b0f5b0b36218b67f47dd
-SHA256: 56b3f32071762b8332fd9527d6100746e72ff68dd8f683c3d37d11bfb1396423
+Size: 17443748
+MD5sum: d7e5cfb5e1e29fb8462bba3ea253542e
+SHA1: 0b2ef348d72740adb53a1238a2df8e6924d3a845
+SHA256: 2df818a80aa6a1314c843bfe64b3721d843d977589e431c4b1e87dd5efe6073a
 Section: utils
 Priority: optional
 Homepage: https://github.com/yaya0631/lemrinux
