@@ -42,25 +42,7 @@ pub const QUICK_DIRS: &[(&str, &str)] = &[
     ("Music", "/sdcard/Music"),
 ];
 
-/// One entry of a folder listing.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Entry {
-    pub name: String,
-    /// Unix mode bits (`0o040000` folder, `0o100000` file, `0o120000` link).
-    pub mode: u32,
-    pub size: u64,
-    /// Seconds since 1970.
-    pub mtime: u32,
-}
-
-impl Entry {
-    pub fn is_dir(&self) -> bool {
-        self.mode & 0o170000 == 0o040000
-    }
-    pub fn is_link(&self) -> bool {
-        self.mode & 0o170000 == 0o120000
-    }
-}
+pub use lemrinux_core::files::{Entry, UploadFailure, UploadProgress, UploadSummary};
 
 /// Why a copy ended early.
 #[derive(Debug)]
@@ -87,78 +69,6 @@ impl From<AdbError> for CopyError {
 impl From<io::Error> for CopyError {
     fn from(e: io::Error) -> Self {
         Self::Adb(AdbError::Io(e))
-    }
-}
-
-/// Progress of an upload of several files and folders (`push_items`),
-/// reported after every chunk and whenever a file or folder starts or ends.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct UploadProgress {
-    /// Bytes sent so far, and the total size found by the first walk.
-    pub bytes_done: u64,
-    pub bytes_total: u64,
-    pub files_done: u64,
-    pub files_total: u64,
-    pub dirs_done: u64,
-    pub dirs_total: u64,
-    /// Local path being sent, relative to the dropped items ("" when idle).
-    pub current: String,
-}
-
-impl UploadProgress {
-    /// Share done, 0..1; `None` while there is nothing to measure yet.
-    /// Bytes are used when there are any, else files, else folders (a tree
-    /// of empty folders still shows a moving bar).
-    pub fn fraction(&self) -> Option<f32> {
-        let ratio = |done: u64, total: u64| (done as f64 / total as f64).min(1.0) as f32;
-        if self.bytes_total > 0 {
-            Some(ratio(self.bytes_done, self.bytes_total))
-        } else if self.files_total > 0 {
-            Some(ratio(self.files_done, self.files_total))
-        } else if self.dirs_total > 0 {
-            Some(ratio(self.dirs_done, self.dirs_total))
-        } else {
-            None
-        }
-    }
-}
-
-/// One file or folder that could not be sent.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct UploadFailure {
-    /// Local path relative to the dropped item (or the item's name).
-    pub name: String,
-    pub error: String,
-}
-
-/// Outcome of [`push_items`]. Never an `Err`: an upload can partly succeed,
-/// be cancelled, or stop on a fatal error, and the caller shows all three.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct UploadSummary {
-    /// Files sent completely.
-    pub files: u64,
-    /// Folders created on the phone (existing ones are merged).
-    pub dirs: u64,
-    /// Bytes of the files sent completely.
-    pub bytes: u64,
-    /// Symlinks, special files and folder cycles left out.
-    pub skipped: u64,
-    /// Files or folders that failed while the rest went on.
-    pub failed: Vec<UploadFailure>,
-    /// Cancelled between chunks; files finished before stay on the phone,
-    /// the half-sent one is removed.
-    pub cancelled: bool,
-    /// Set when the upload stopped for a reason that affects all of it
-    /// (destination not writable, phone gone, protocol error).
-    pub fatal: Option<String>,
-    /// Remote paths of top-level items that got something new (for the
-    /// media scanner).
-    pub top: Vec<String>,
-}
-
-impl UploadSummary {
-    pub fn ok(&self) -> bool {
-        !self.cancelled && self.fatal.is_none() && self.failed.is_empty()
     }
 }
 

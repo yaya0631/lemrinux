@@ -1314,16 +1314,16 @@ msgid "Drop to send files and folders"
 msgstr ""
 
 #: apps/desktop/ui/app.slint:3454
-msgid "Sending files needs Apple Driver mode"
-msgstr "发送文件需要 Apple 驱动模式"
+msgid "Sending files and folders needs Apple Driver mode"
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3454
 msgid "No Android phone is being mirrored"
 msgstr "当前没有正在投屏的 Android 手机"
 
 #: apps/desktop/ui/app.slint:3463
-msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The file also shows in Files › On My iPhone."
-msgstr "随后在 iPhone/iPad 上选择接收应用（例如 VLC、Documents）。文件也会显示在“文件 › 我的 iPhone”中。"
+msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The files and folders go to its folder and show in Files › On My iPhone."
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3464
 msgid "Lemrinux Studio replaces Apple's USB driver, so it cannot send files. Switch to Apple Driver in Settings."
@@ -1405,83 +1405,99 @@ msgstr "文件 · 即将推出"
 msgid "Connect a device"
 msgstr "连接设备"
 
-#: apps/desktop/ui/filewin.slint:120
+#: apps/desktop/ui/filewin.slint:129
 msgid "Up one folder"
 msgstr "返回上一级"
 
-#: apps/desktop/ui/filewin.slint:121
+#: apps/desktop/ui/filewin.slint:130
 msgid "Refresh"
 msgstr "刷新"
 
-#: apps/desktop/ui/filewin.slint:138
+#: apps/desktop/ui/filewin.slint:147
 msgid "Close files"
 msgstr "关闭文件管理"
 
-#: apps/desktop/ui/filewin.slint:151
+#: apps/desktop/ui/filewin.slint:160
 msgid "Upload"
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:154
+#: apps/desktop/ui/filewin.slint:164
 msgid "New folder"
 msgstr "新建文件夹"
 
-#: apps/desktop/ui/filewin.slint:157
+#: apps/desktop/ui/filewin.slint:167
 msgid "Copy to PC"
 msgstr "复制到 PC"
 
-#: apps/desktop/ui/filewin.slint:163
+#: apps/desktop/ui/filewin.slint:173
 msgid "Delete"
 msgstr "删除"
 
-#: apps/desktop/ui/filewin.slint:222
+#: apps/desktop/ui/filewin.slint:232
 msgid "Hidden files"
 msgstr "显示隐藏文件"
 
-#: apps/desktop/ui/filewin.slint:225
+#: apps/desktop/ui/filewin.slint:235
 msgid "PC download folder"
 msgstr "PC 下载文件夹"
 
-#: apps/desktop/ui/filewin.slint:251
+#: apps/desktop/ui/filewin.slint:261
 msgid "Reading the folderâ€¦"
 msgstr "正在读取文件夹…"
 
-#: apps/desktop/ui/filewin.slint:253
+#: apps/desktop/ui/filewin.slint:264
+msgid "No app shares files yet. Install an app with File Sharing (like VLC or Documents), then Refresh."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:266
+msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:267
 msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the phone."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:273
+#: apps/desktop/ui/filewin.slint:287
 msgid "Double-click a folder to open it, a file to copy it to the PC. Use Upload or drag files and folders here to send them into this folder."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:335
+#: apps/desktop/ui/filewin.slint:349
 msgid "Delete \""
 msgstr "确定要从手机中删除“"
 
-#: apps/desktop/ui/filewin.slint:336
+#: apps/desktop/ui/filewin.slint:350
+msgid "\" from the iPhone/iPad? This cannot be undone."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:351
 msgid "\" from the phone? This cannot be undone."
 msgstr "”吗？此操作无法撤销。"
 
-#: apps/desktop/ui/filewin.slint:342
+#: apps/desktop/ui/filewin.slint:357
 msgid "New folder name"
 msgstr "新建文件夹名称"
 
-#: apps/desktop/ui/filewin.slint:347
+#: apps/desktop/ui/filewin.slint:362
+msgid "Upload into this folder on the iPhone/iPad:"
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:363
 msgid "Upload into this folder on the phone:"
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:359
+#: apps/desktop/ui/filewin.slint:375
 msgid "Folders are sent with everything inside them. Existing folders are merged; existing files are kept and the new copy gets \" (1)\" in its name."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:386
+#: apps/desktop/ui/filewin.slint:402
 msgid "Files..."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:392
+#: apps/desktop/ui/filewin.slint:408
 msgid "Folder..."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:403
+#: apps/desktop/ui/filewin.slint:419
 msgid "Create"
 msgstr "创建"
 
@@ -1513,200 +1529,272 @@ msgstr "无法显示手机屏幕：{e}"
 msgid "The app could not open on a virtual display (Android 10+): {e}"
 msgstr "无法在虚拟显示器上打开该应用（需 Android 10+）：{e}"
 
-#: apps/desktop/src/filedrop.rs:91
+#: apps/desktop/src/filedrop.rs:94
 msgid "Sending {name} ({done}/{total})…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:98
+#: apps/desktop/src/filedrop.rs:101
 msgid "Sending {name}…"
 msgstr "正在发送 {name}…"
 
-#: apps/desktop/src/filedrop.rs:115
-msgid "Could not send {name}: {why}"
+#: apps/desktop/src/filedrop.rs:113
+msgid "Sending to {app} ({done}/{total})…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:118
-msgid "Upload cancelled."
+#: apps/desktop/src/filedrop.rs:120
+msgid "Sending to {app}…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:126
-msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:136
-msgid "Could not send {name}: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:144
-msgid "Nothing to upload: {n} item(s) skipped."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:146
-msgid "Nothing to upload: the folder already exists on the phone."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:165
-msgid "Saved on {device} › {folder}: {saved}"
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:172
-msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:183
+#: apps/desktop/src/filedrop.rs:131
 msgid "{n} item(s) skipped."
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:261
-msgid "Installing {name}…"
-msgstr "正在安装 {name}…"
-
-#: apps/desktop/src/filedrop.rs:282
-msgid "{name} is installed on {device}."
-msgstr "{name} 已安装到 {device}。"
-
-#: apps/desktop/src/filedrop.rs:293
-msgid "{name} was not installed: {why}"
-msgstr "未能安装 {name}：{why}"
-
-#: apps/desktop/src/filedrop.rs:300
-msgid "{name} was not installed: {e}"
-msgstr "未能安装 {name}：{e}"
-
-#: apps/desktop/src/filedrop.rs:403
-msgid "Start mirroring an Android phone first, then drop files and folders here."
+#: apps/desktop/src/filedrop.rs:139
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {app})."
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:500
-msgid "Send {n} file(s) to an app on the iPhone/iPad"
-msgstr "将 {n} 个文件发送至 iPhone/iPad 上的应用"
-
-#: apps/desktop/src/filedrop.rs:508
-msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
-msgstr "无法读取 iPhone/iPad 应用列表。请确认设备已处于 Apple 驱动模式并已信任此电脑。"
-
-#: apps/desktop/src/filedrop.rs:515
-msgid "Sending files to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
-msgstr "向 iPhone/iPad 发送文件需要 Apple 驱动模式（Lemrinux Studio 不支持此功能）。"
-
-#: apps/desktop/src/filedrop.rs:520
-msgid "Folders cannot be sent yet: drop the files."
-msgstr "暂不支持发送文件夹：请直接拖放文件。"
-
-#: apps/desktop/src/filedrop.rs:534
-msgid "Reading the iPhone/iPad apps…"
-msgstr "正在读取 iPhone/iPad 应用列表…"
-
-#: apps/desktop/src/filedrop.rs:559
-msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
-msgstr "未找到支持文件共享的应用。请从 App Store 安装如 VLC 或 Documents 等应用。"
-
-#: apps/desktop/src/filedrop.rs:561
-msgid "Pick an app: the files go to its folder and show in Files › On My iPhone."
-msgstr "选择一个应用：文件将发送至其文件夹，并显示在“文件 › 我的 iPhone”中。"
-
-#: apps/desktop/src/filedrop.rs:595
-msgid "Sending {name} to {app} ({k}/{total})…"
-msgstr "正在将 {name} 发送至 {app} ({k}/{total})…"
-
-#: apps/desktop/src/filedrop.rs:610
-msgid "{sent} file(s) sent to {app}. Open {app} or Files › On My iPhone."
-msgstr "已将 {sent} 个文件发送至 {app}。请打开 {app} 或“文件 › 我的 iPhone”查看。"
-
-#: apps/desktop/src/filedrop.rs:616
-msgid "{sent} of {total} file(s) sent to {app}. {last_error}"
-msgstr "已将 {sent}/{total} 个文件发送至 {app}。{last_error}"
-
-#: apps/desktop/src/filewin.rs:364
-msgid "Android does not allow opening this folder."
-msgstr "Android 系统不允许打开此文件夹。"
-
-#: apps/desktop/src/filewin.rs:366
-msgid "The phone is not connected. Connect it again, then Refresh."
-msgstr "手机未连接。请重新连接后再点击“刷新”。"
-
-#: apps/desktop/src/filewin.rs:368
-msgid "Failed"
-msgstr "失败"
-
-#: apps/desktop/src/filewin.rs:402
-msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
+#: apps/desktop/src/filedrop.rs:147
+msgid "Could not send to {app}: {why}"
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:427
-msgid "Android does not allow changing this folder."
+#: apps/desktop/src/filedrop.rs:152
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {app}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:441
-msgid "The phone does not allow writing to this folder."
+#: apps/desktop/src/filedrop.rs:159
+msgid "Upload cancelled."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:486
-msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
+#: apps/desktop/src/filedrop.rs:168
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}; {failed} failed: {detail}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:491
-msgid "Could not upload to {dir}: {why}"
+#: apps/desktop/src/filedrop.rs:177
+msgid "Could not send to {app}: {failed} item(s) failed ({detail})."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:496
-msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:517
-msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:522
-msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:531
+#: apps/desktop/src/filedrop.rs:187
 msgid "Nothing to upload."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:537
+#: apps/desktop/src/filedrop.rs:195
+msgid "{saved} sent to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:201
+msgid "Sent {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:207
+msgid "Sent {files} file(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:213
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:236
+msgid "Could not send {name}: {why}"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:247
+msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:257
+msgid "Could not send {name}: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:265
+msgid "Nothing to upload: {n} item(s) skipped."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:267
+msgid "Nothing to upload: the folder already exists on the phone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:286
+msgid "Saved on {device} › {folder}: {saved}"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:293
+msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:375
+msgid "Installing {name}…"
+msgstr "正在安装 {name}…"
+
+#: apps/desktop/src/filedrop.rs:396
+msgid "{name} is installed on {device}."
+msgstr "{name} 已安装到 {device}。"
+
+#: apps/desktop/src/filedrop.rs:407
+msgid "{name} was not installed: {why}"
+msgstr "未能安装 {name}：{why}"
+
+#: apps/desktop/src/filedrop.rs:414
+msgid "{name} was not installed: {e}"
+msgstr "未能安装 {name}：{e}"
+
+#: apps/desktop/src/filedrop.rs:515
+msgid "Start mirroring an Android phone first, then drop files and folders here."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:585
+msgid "Send {n} item(s) to an app on the iPhone/iPad"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:593
+msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
+msgstr "无法读取 iPhone/iPad 应用列表。请确认设备已处于 Apple 驱动模式并已信任此电脑。"
+
+#: apps/desktop/src/filedrop.rs:604
+msgid "Sending files and folders to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:620
+msgid "Reading the iPhone/iPad apps…"
+msgstr "正在读取 iPhone/iPad 应用列表…"
+
+#: apps/desktop/src/filedrop.rs:645
+msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
+msgstr "未找到支持文件共享的应用。请从 App Store 安装如 VLC 或 Documents 等应用。"
+
+#: apps/desktop/src/filedrop.rs:647
+msgid "Pick an app: the files and folders go to its Documents folder and show in Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:676
+msgid "The iPhone/iPad is not connected. Connect it in Apple Driver mode, unlock it and tap Trust, then try again."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:553
+msgid "Android does not allow opening this folder."
+msgstr "Android 系统不允许打开此文件夹。"
+
+#: apps/desktop/src/filewin.rs:555
+msgid "The phone is not connected. Connect it again, then Refresh."
+msgstr "手机未连接。请重新连接后再点击“刷新”。"
+
+#: apps/desktop/src/filewin.rs:557
+msgid "Failed"
+msgstr "失败"
+
+#: apps/desktop/src/filewin.rs:591
+msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:616
+msgid "Android does not allow changing this folder."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:630
+msgid "The phone does not allow writing to this folder."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:654
+msgid "iPhone and iPad keep other app containers and system folders private. Lemrinux can only open an app's shared Documents folder (File Sharing) in Apple Driver mode. Open the app folder here, or use an app that shares files, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:661
+msgid "This app does not share files with the computer. Only apps with File Sharing (like VLC or Documents) share their Documents folder; install one or pick another app, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:668
+msgid "The iPhone/iPad is not connected, is locked, or this computer is not trusted. Unlock it, tap Trust, reconnect it in Apple Driver mode, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:675
+msgid "The iPhone/iPad does not allow writing to this folder. iOS only lets Lemrinux change files inside an app's shared Documents folder (File Sharing)."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:710
+msgid "The app list is not a folder you can change. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:731
+msgid "The app list is not a folder you can upload to. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:791
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:796
+msgid "Could not upload to {dir}: {why}"
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:801
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:822
+msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:827
+msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:840
+msgid "Nothing to upload: the folder already exists on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:846
 msgid "Uploaded {name} to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:544
+#: apps/desktop/src/filewin.rs:853
 msgid "Uploaded {dirs} folder(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:546
+#: apps/desktop/src/filewin.rs:859
 msgid "Uploaded {files} file(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:548
+#: apps/desktop/src/filewin.rs:865
 msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:690
+#: apps/desktop/src/filewin.rs:997
 msgid "Copied to"
 msgstr "已复制到"
 
-#: apps/desktop/src/filewin.rs:696
+#: apps/desktop/src/filewin.rs:1007
 msgid "Cancelled."
 msgstr "已取消。"
 
-#: apps/desktop/src/filewin.rs:882
+#: apps/desktop/src/filewin.rs:1223
 msgid "Deleted."
 msgstr "已删除。"
 
-#: apps/desktop/src/filewin.rs:890
+#: apps/desktop/src/filewin.rs:1240
 msgid "That folder name cannot be used."
 msgstr "无法使用该文件夹名称。"
 
-#: apps/desktop/src/filewin.rs:921
+#: apps/desktop/src/filewin.rs:1247
+msgid "Open an app folder first. The app list is not a folder you can change."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1282
+msgid "Open an app folder first. The app list is not a folder you can upload to."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1287
 msgid "Open a folder on the phone first."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:932
+#: apps/desktop/src/filewin.rs:1298
 msgid "No file picker found. Install zenity (sudo apt install zenity), or drag and drop files and folders on the window."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:940
+#: apps/desktop/src/filewin.rs:1306
 msgid "Could not open the file picker: {e}"
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1371
+msgid "Open a File Sharing app folder first, then drop files or folders."
 msgstr ""
 
 #: apps/desktop/src/main.rs:491
@@ -2089,202 +2177,206 @@ msgstr "请先选择一个设备。开启 USB 调试并接入手机，或通过 
 msgid "The scrcpy server file is missing ({e}). Reinstall Lemrinux."
 msgstr "缺少 scrcpy server 文件 ({e})，请重新安装 Lemrinux。"
 
-#: apps/desktop/src/main.rs:3063
+#: apps/desktop/src/main.rs:3069
+msgid "Pick a ready iPhone/iPad in Apple Driver mode first."
+msgstr ""
+
+#: apps/desktop/src/main.rs:3103
 msgid "Pick a ready Android phone first."
 msgstr "请先选择一台已就绪的 Android 手机。"
 
-#: apps/desktop/src/main.rs:3103
+#: apps/desktop/src/main.rs:3143
 msgid "The window did not open: {e}"
 msgstr "未能打开窗口：{e}"
 
-#: apps/desktop/src/main.rs:3203
+#: apps/desktop/src/main.rs:3243
 msgid "Mirroring failed: {_0}. Reconnect the cable or tap Allow on the phone, then Start again."
 msgstr "投屏失败：{_0}。请重新连接数据线或在手机上轻点“允许”，然后再次点击“开始”。"
 
-#: apps/desktop/src/main.rs:3204
+#: apps/desktop/src/main.rs:3244
 msgid "Retrying… ({_0})"
 msgstr "正在重试… ({_0})"
 
-#: apps/desktop/src/main.rs:3231
+#: apps/desktop/src/main.rs:3271
 msgid "Turn on mouse control on this phone"
 msgstr "在此手机上开启鼠标控制权限"
 
-#: apps/desktop/src/main.rs:3232
+#: apps/desktop/src/main.rs:3272
 msgid "Xiaomi, Redmi and POCO phones (MIUI / HyperOS) ignore the mouse and keyboard until you allow it: on the phone open Settings › Additional settings › Developer options and turn on \"USB debugging (Security settings)\" (it may ask for a Mi account and a SIM card). Then press Stop and Start again."
 msgstr "小米、Redmi 和 POCO 手机（MIUI / HyperOS）需开启额外权限才能响应鼠标和键盘操作：请在手机上打开“设置 › 更多设置 › 开发者选项”，开启“USB 调试（安全设置）”（可能需要登录小米账号并插入 SIM 卡）。随后点击“停止”再重新“开始”。"
 
-#: apps/desktop/src/main.rs:3233
+#: apps/desktop/src/main.rs:3273
 msgid "Open Developer options on the phone"
 msgstr "在手机上打开开发者选项"
 
-#: apps/desktop/src/main.rs:3255
+#: apps/desktop/src/main.rs:3295
 msgid "Ghost mode off"
 msgstr "幽灵模式已关闭"
 
-#: apps/desktop/src/main.rs:3268
+#: apps/desktop/src/main.rs:3308
 msgid "Ghost mode could not start."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3273
+#: apps/desktop/src/main.rs:3313
 msgid "Ghost mode: clicks go to the app behind. Press {key} again (or click the tray icon) to leave."
 msgstr "幽灵模式已开启：鼠标点击将穿透至后方应用。再次按 {key}（或点击托盘图标）即可退出。"
 
-#: apps/desktop/src/main.rs:3290
+#: apps/desktop/src/main.rs:3330
 msgid "This shortcut needs Apple Driver mode while mirroring."
 msgstr "此快捷键仅在 Apple 驱动模式下投屏时可用。"
 
-#: apps/desktop/src/main.rs:3297
+#: apps/desktop/src/main.rs:3337
 msgid "Sound on the PC: off (Alt+M)"
 msgstr "PC 声音：已关闭 (Alt+M)"
 
-#: apps/desktop/src/main.rs:3299
+#: apps/desktop/src/main.rs:3339
 msgid "Sound on the PC: on (Alt+M)"
 msgstr "PC 声音：已开启 (Alt+M)"
 
-#: apps/desktop/src/main.rs:3316
+#: apps/desktop/src/main.rs:3356
 msgid "Rotation: {label}"
 msgstr "旋转：{label}"
 
-#: apps/desktop/src/main.rs:3332
+#: apps/desktop/src/main.rs:3372
 msgid "Copy history cleared. The next Alt+C starts fresh."
 msgstr "复制历史已清空，下次按 Alt+C 将重新记录。"
 
-#: apps/desktop/src/main.rs:3341
+#: apps/desktop/src/main.rs:3381
 msgid "Typing {n} characters on the device."
 msgstr "正在向设备输入 {n} 个字符。"
 
-#: apps/desktop/src/main.rs:3343
+#: apps/desktop/src/main.rs:3383
 msgid "The PC clipboard has no text."
 msgstr "PC 剪贴板中没有文本。"
 
-#: apps/desktop/src/main.rs:3381
+#: apps/desktop/src/main.rs:3421
 msgid "The chosen encoder failed; now using {using}. Your choice is kept."
 msgstr "所选编码器失败，已自动切换为 {using}，您的原选择仍已保留。"
 
-#: apps/desktop/src/main.rs:3392
+#: apps/desktop/src/main.rs:3432
 msgid "Open Lemrinux"
 msgstr "打开 Lemrinux"
 
-#: apps/desktop/src/main.rs:3486
+#: apps/desktop/src/main.rs:3526
 msgid "Checking for updates…"
 msgstr "正在检查更新…"
 
-#: apps/desktop/src/main.rs:3496
+#: apps/desktop/src/main.rs:3536
 msgid "Lemrinux is up to date."
 msgstr "Lemrinux 已是最新版本。"
 
-#: apps/desktop/src/main.rs:3507
+#: apps/desktop/src/main.rs:3547
 msgid "Channel switch: v{v}"
 msgstr "切换通道：v{v}"
 
-#: apps/desktop/src/main.rs:3509
+#: apps/desktop/src/main.rs:3549
 msgid "New version available: v{v}"
 msgstr "发现新版本：v{v}"
 
-#: apps/desktop/src/main.rs:3516
+#: apps/desktop/src/main.rs:3556
 msgid "Lemrinux v{v} is available. Open Settings › Updates."
 msgstr "Lemrinux v{v} 现已发布，请打开“设置 › 更新”进行查看。"
 
-#: apps/desktop/src/main.rs:3524
+#: apps/desktop/src/main.rs:3564
 msgid "Could not check: {e}"
 msgstr "检查更新失败：{e}"
 
-#: apps/desktop/src/main.rs:3558
+#: apps/desktop/src/main.rs:3598
 msgid "Installing v{v} with APT…"
 msgstr "正在通过 APT 安装 v{v}…"
 
-#: apps/desktop/src/main.rs:3577
+#: apps/desktop/src/main.rs:3617
 msgid "Update failed: {e}"
 msgstr "更新失败：{e}"
 
-#: apps/desktop/src/main.rs:3605
+#: apps/desktop/src/main.rs:3645
 msgid "Failed: {e}"
 msgstr "失败：{e}"
 
-#: apps/desktop/src/main.rs:3611
+#: apps/desktop/src/main.rs:3651
 msgid "Downloading {_0}…"
 msgstr "正在下载 {_0}…"
 
-#: apps/desktop/src/main.rs:3803
+#: apps/desktop/src/main.rs:3843
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr "请先选择一台 iPhone 或 iPad。使用数据线连接并解锁设备，它即会出现在列表中。"
 
-#: apps/desktop/src/main.rs:3838
+#: apps/desktop/src/main.rs:3878
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr "{name} 未连接。请插入数据线（或连接至同一 Wi-Fi），解锁设备后点击“开始”。"
 
-#: apps/desktop/src/main.rs:3910
+#: apps/desktop/src/main.rs:3950
 msgid "Restarting the Lemrinux service…"
 msgstr "正在重启 Lemrinux 服务…"
 
-#: apps/desktop/src/main.rs:3928
+#: apps/desktop/src/main.rs:3968
 msgid "Restarting the connection…"
 msgstr "正在重新建立连接…"
 
-#: apps/desktop/src/main.rs:4007
+#: apps/desktop/src/main.rs:4047
 msgid "Applying the Android settings…"
 msgstr "正在应用 Android 设置…"
 
-#: apps/desktop/src/main.rs:4200
+#: apps/desktop/src/main.rs:4240
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr "无法安装 adb，请检查网络连接后重试。"
 
-#: apps/desktop/src/main.rs:4500
+#: apps/desktop/src/main.rs:4540
 msgid "The mode was not saved, try again."
 msgstr "模式未能保存，请重试。"
 
-#: apps/desktop/src/main.rs:4521
+#: apps/desktop/src/main.rs:4561
 msgid "Switching to Wi-Fi…"
 msgstr "正在切换至 Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4523
+#: apps/desktop/src/main.rs:4563
 msgid "Switching to the cable…"
 msgstr "正在切换至有线连接…"
 
-#: apps/desktop/src/main.rs:4537
+#: apps/desktop/src/main.rs:4577
 msgid "The connection could not be changed, try again."
 msgstr "无法更改连接方式，请重试。"
 
-#: apps/desktop/src/main.rs:4624
+#: apps/desktop/src/main.rs:4664
 msgid "Setting up Wi-Fi…"
 msgstr "正在设置 Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4626
+#: apps/desktop/src/main.rs:4666
 msgid "Checking drivers…"
 msgstr "正在检查驱动…"
 
-#: apps/desktop/src/main.rs:4641
+#: apps/desktop/src/main.rs:4681
 msgid "The backend did not answer."
 msgstr "后台服务未响应。"
 
-#: apps/desktop/src/main.rs:4652
+#: apps/desktop/src/main.rs:4692
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr "Wi-Fi 已就绪，您现在可以拔掉数据线。"
 
-#: apps/desktop/src/main.rs:4654
+#: apps/desktop/src/main.rs:4694
 msgid "Wi-Fi could not be set up."
 msgstr "无法设置 Wi-Fi。"
 
-#: apps/desktop/src/main.rs:4661
+#: apps/desktop/src/main.rs:4701
 msgid "Drivers checked."
 msgstr "驱动检查完成。"
 
-#: apps/desktop/src/main.rs:4793
+#: apps/desktop/src/main.rs:4833
 msgid "Nothing was copied on the phone."
 msgstr "手机上未复制任何内容。"
 
-#: apps/desktop/src/main.rs:4795
+#: apps/desktop/src/main.rs:4835
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr "已从手机复制，可在 PC 上按 Ctrl+V 粘贴。"
 
-#: apps/desktop/src/main.rs:4919
+#: apps/desktop/src/main.rs:4959
 msgid "Unlocking the device…"
 msgstr "正在解锁设备…"
 
-#: apps/desktop/src/main.rs:5257
+#: apps/desktop/src/main.rs:5297
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr "尚未收到来自 iPhone/iPad 的画面。请解锁设备并点击“重启”。如果画面依然为空，请发送日志（设置 › 关于 › 打开日志文件夹）。"
 
-#: apps/desktop/src/main.rs:5271
+#: apps/desktop/src/main.rs:5311
 msgid "sound"
 msgstr "声音"

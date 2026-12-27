@@ -1,12 +1,15 @@
-﻿// v2.6: the selected Android phone's files, in the drawer under the
-// picture. Browse the shared storage, copy files to the PC, upload files and
-// whole folders (button or drag and drop) into the open folder. State lives
-// in the `Files` global (filewin.rs drives it).
+﻿// v2.6: the selected Android phone's or iPhone/iPad's files, in the drawer
+// under the picture. Browse the shared storage (Android) or the File Sharing
+// app folders (iPhone/iPad), copy files to the PC, upload files and whole
+// folders (button or drag and drop) into the open folder. State lives in the
+// `Files` global (filewin.rs drives it).
 import { Theme, I18n } from "theme.slint";
 import { Glass, GlassButton, Icon } from "widgets.slint";
 import { ScrollView } from "std-widgets.slint";
 
 export struct FileRow {
+    // Full device path (root app labels resolve to their virtual folder).
+    path: string,
     name: string,
     // "Folder", "12.3 MB"
     size: string,
@@ -68,6 +71,12 @@ component FileLine inherits Rectangle {
 
 export global Files {
     in property <string> device;
+    // True for an iPhone/iPad (File Sharing app list at `/`).
+    in property <bool> apple;
+    // Up is available (false at `/` and at Android's `/sdcard`).
+    in property <bool> can-up: true;
+    // Upload, New folder and Delete are available (false at the iOS app list).
+    in property <bool> can-modify: true;
     in property <[PlaceRow]> places;
     in property <string> path;
     in property <[FileRow]> rows;
@@ -117,7 +126,7 @@ export component FilePane inherits Glass {
                         padding-left: 10px;
                         padding-right: 10px;
                         spacing: 8px;
-                        GlassButton { icon: "\u{E74A}"; tip: I18n.t("Up one folder"); enabled: Files.path != "/" && Files.path != "/sdcard"; clicked => { Files.up(); } }
+                        GlassButton { icon: "\u{E74A}"; tip: I18n.t("Up one folder"); enabled: Files.can-up; clicked => { Files.up(); } }
                         GlassButton { icon: "\u{E72C}"; tip: I18n.t("Refresh"); clicked => { Files.refresh(); } }
                         Rectangle {
                             horizontal-stretch: 1;
@@ -149,9 +158,10 @@ export component FilePane inherits Glass {
                             primary: true;
                             icon: "\u{E898}";
                             label: I18n.t("Upload");
+                            enabled: Files.can-modify;
                             clicked => { root.ask-upload = true; }
                         }
-                        GlassButton { icon: "\u{E8F4}"; label: I18n.t("New folder"); clicked => { root.ask-folder = true; } }
+                        GlassButton { icon: "\u{E8F4}"; label: I18n.t("New folder"); enabled: Files.can-modify; clicked => { root.ask-folder = true; } }
                         GlassButton {
                             icon: "\u{E896}";
                             label: I18n.t("Copy to PC");
@@ -161,7 +171,7 @@ export component FilePane inherits Glass {
                         GlassButton {
                             icon: "\u{E74D}";
                             tip: I18n.t("Delete");
-                            enabled: Files.selected >= 0 && Files.selected < Files.rows.length;
+                            enabled: Files.can-modify && Files.selected >= 0 && Files.selected < Files.rows.length;
                             clicked => { root.confirm-delete = true; }
                         }
                     }
@@ -250,6 +260,10 @@ export component FilePane inherits Glass {
                     Text {
                         text: Files.phase == "loading" ? I18n.t("Reading the folderâ€¦")
                             : Files.phase == "error" ? Files.message
+                            : Files.apple && Files.path == "/"
+                                ? I18n.t("No app shares files yet. Install an app with File Sharing (like VLC or Documents), then Refresh.")
+                            : Files.apple
+                                ? I18n.t("This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the iPhone/iPad.")
                             : I18n.t("This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the phone.");
                         font-size: 12.5px;
                         color: Files.phase == "error" ? Theme.warn : Theme.text-2;
@@ -333,7 +347,8 @@ export component FilePane inherits Glass {
                 spacing: 12px;
                 if root.confirm-delete: Text {
                     text: I18n.t("Delete \"") + (Files.selected >= 0 && Files.selected < Files.rows.length ? Files.rows[Files.selected].name : "")
-                        + I18n.t("\" from the phone? This cannot be undone.");
+                        + (Files.apple ? I18n.t("\" from the iPhone/iPad? This cannot be undone.")
+                            : I18n.t("\" from the phone? This cannot be undone."));
                     font-size: 12.5px;
                     color: Theme.text;
                     wrap: word-wrap;
@@ -344,7 +359,8 @@ export component FilePane inherits Glass {
                     color: Theme.text;
                 }
                 if root.ask-upload: Text {
-                    text: I18n.t("Upload into this folder on the phone:");
+                    text: Files.apple ? I18n.t("Upload into this folder on the iPhone/iPad:")
+                        : I18n.t("Upload into this folder on the phone:");
                     font-size: 12.5px;
                     color: Theme.text;
                     wrap: word-wrap;

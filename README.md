@@ -26,7 +26,7 @@ See [Installation](#installation) for AppImage, tarball and manual `.deb` option
 | --- | --- |
 | Android USB and Wi-Fi mirroring | Working. Validated on a physical Samsung SM-M145F over both USB and Wi-Fi, including input, audio, app windows, files and wireless pairing with the bundled official `adb` 37.0.1. |
 | AirPlay receiver | Working. Tested end to end with the AirPlay simulator on Linux with VAAPI H.264 decode, audio, rotation and reconnect. No physical iPhone or iPad was available for hardware verification. |
-| Apple Driver mode and USB screen capture | Experimental. Exercised against mocked `usbmuxd`, `libusb` and CoreDevice services; not verified on physical Apple hardware. |
+| Apple Driver mode and USB screen capture | Experimental. Exercised against mocked `usbmuxd`, `libusb` and CoreDevice services; not verified on physical Apple hardware. The iPhone/iPad Files drawer and drag-and-drop uploads are tested with a deterministic fake File Sharing/AFC backend and fixtures only; no physical iPhone or iPad was available. |
 | Compositor backdrop blur | Working on X11 with picom 10+ (`dual_kawase`) and on KDE Plasma through the KWin blur property. Covered by automated Xvfb + xfwm4 + picom regressions and a live X11 check. |
 
 Apple hardware paths are clearly marked as simulated or unit-tested in the technical notes. Linux Android paths and packaging are tested against the real device and automated fixtures.
@@ -40,8 +40,9 @@ Apple hardware paths are clearly marked as simulated or unit-tested in the techn
 - **Audio** through PulseAudio or PipeWire with an adaptive jitter buffer, lip-sync handling, output routing (This PC, Device, Both) and reconnect when the sound server restarts.
 - **Native desktop UI** built with Rust and Slint: light/dark/system themes, bundling icon font, X11 Ghost mode, StatusNotifier tray, single-instance socket, XDG autostart and close-to-tray behaviour.
 - **Liquid Glass backdrop blur** on X11 through picom, including rounded corners, square blur when maximised, solid full screen and off/clear glass states matching the Windows DWM/Acrylic behaviour.
-- **Desktop integration**: Tesseract OCR (`Alt+C`), X11 clipboard through `xclip` or `xsel`, zenity/kdialog file pickers, drag-and-drop uploads and a file drawer for Android internal storage.
+- **Desktop integration**: Tesseract OCR (`Alt+C`), X11 clipboard through `xclip` or `xsel`, zenity/kdialog file pickers, drag-and-drop uploads and a file drawer for Android internal storage and iPhone/iPad File Sharing app folders.
 - **Android files**: recursive folder uploads, collision-safe file naming, copy to `~/Downloads/phonescreen` and progress/cancel handling.
+- **iPhone/iPad files (Apple Driver mode, experimental)**: browse File Sharing apps over `house_arrest`/AFC, copy to `~/Downloads/phonescreen`, recursive folder uploads and batched drops with the same progress, collision-safe naming and cancellation behavior as Android, plus clear iOS explanations for private app containers and apps that do not share files. Verified with fake-backend/unit tests only; no physical iPhone/iPad was available.
 - **Updates**: GitHub release checks with size and SHA-256 verification; AppImage builds replace themselves atomically, tarballs unpack into the XDG data folder, and Debian packages update through the signed Lemrinux APT repository with administrator authorization. Stable and Beta are separate channels, with release notes from `CHANGELOG.md` shown in the app. See [docs/updates.md](docs/updates.md) for the full update and release process.
 - **Translations**: English, Bahasa Indonesia, Simplified Chinese and Japanese built in, with additional `.po` language files loaded from the user data directory.
 
@@ -80,8 +81,8 @@ Download the latest release from the [Releases](https://github.com/yaya0631/lemr
 ### AppImage
 
 ```sh
-chmod +x Lemrinux-v2.6.1-Linux.AppImage
-./Lemrinux-v2.6.1-Linux.AppImage
+chmod +x Lemrinux-v2.7.0-Linux.AppImage
+./Lemrinux-v2.7.0-Linux.AppImage
 ```
 
 The AppImage embeds GitHub release update information (`gh-releases-zsync`) so Gear Lever, AppImageUpdate and similar update clients can discover new releases. Every release also publishes a matching `.AppImage.zsync` asset that Gear Lever and AppImageUpdate use to detect updates and perform delta downloads. The AppImage bundles the application, `libplayfair.so`, the phone viewer, the official `adb` platform-tools, icons, desktop entry and license notices. Install the runtime libraries listed below first.
@@ -91,7 +92,7 @@ The AppImage embeds GitHub release update information (`gh-releases-zsync`) so G
 Also built for Ubuntu 24.04 / Linux Mint 22.x (amd64, FFmpeg 6 libraries). The one-command APT installer above is recommended; a downloaded `.deb` can also be installed directly:
 
 ```sh
-sudo apt install ./Lemrinux-v2.6.1-Linux.deb
+sudo apt install ./Lemrinux-v2.7.0-Linux.deb
 ```
 
 The package installs a **Lemrinux** application-menu entry, icon, desktop integration, the blur setup helper, documentation, the signed APT repository source/keyring and the in-app APT update helper. Runtime dependencies are resolved by `apt`; recommended packages cover the optional features such as OCR, Apple device support, file pickers and the X11 blur compositor. Future updates install from the app through the signed repository: stable releases by default, and beta prereleases only when you choose the Beta channel. Once installed, `sudo apt update && sudo apt install lemrinux` and `sudo apt upgrade lemrinux` work with standard APT.
@@ -99,8 +100,8 @@ The package installs a **Lemrinux** application-menu entry, icon, desktop integr
 ### Portable tarball
 
 ```sh
-tar -xzf Lemrinux-v2.6.1-Linux.tar.gz
-./lemrinux-v2.6.1/usr/bin/Lemrinux
+tar -xzf Lemrinux-v2.7.0-Linux.tar.gz
+./lemrinux-v2.7.0/usr/bin/Lemrinux
 ```
 
 The tarball is portable: it includes the application, phone viewer, `libplayfair.so`, official `adb`, blur helper, icon, desktop entry, documentation and license notices. Install the runtime packages below first.
@@ -132,7 +133,7 @@ lemrinux-setup-blur
 For the AppImage:
 
 ```sh
-./Lemrinux-v2.6.1-Linux.AppImage --setup-blur
+./Lemrinux-v2.7.0-Linux.AppImage --setup-blur
 ```
 
 The helper copies the picom configuration to `~/.config/Lemrinux-Next/picom.conf`, installs an XDG autostart entry, turns off xfwm4's built-in compositor on XFCE so picom can own the compositor selection, and starts picom. Log out and back in for autostart to take effect.
@@ -152,7 +153,7 @@ If the device is not listed, check `adb devices` using the bundled `adb` in the 
 ### iPhone and iPad
 
 - **AirPlay receiver**: connect the PC and device to the same network, open **Control Center → Screen Mirroring** on the device, and select the receiver shown in Lemrinux. If a firewall is active, allow UDP 5353 and TCP 7000.
-- **USB / Apple Driver**: install `usbmuxd` and `libimobiledevice-utils`, add a udev rule for Apple USB devices, and pair the device with `idevicepair pair`. Apple Driver mode on iOS 17+ requires Developer Mode.
+- **USB / Apple Driver**: install `usbmuxd` and `libimobiledevice-utils`, add a udev rule for Apple USB devices, and pair the device with `idevicepair pair`. Apple Driver mode on iOS 17+ requires Developer Mode. In that mode the **Files** drawer (and dropped files/folders) can access only apps that enable File Sharing (`UIFileSharingEnabled`, such as VLC or Documents) and only their shared `Documents` folder; other app containers stay private to iOS. This path is verified by simulated/fake-backend tests, not on physical Apple hardware.
 - **USB capture** uses `libusb-1.0` directly; this path is experimental on Linux and has only been verified with simulated hardware.
 
 Example udev rule for Apple USB access:

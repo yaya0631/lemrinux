@@ -2,9 +2,12 @@
 //! Android phone is mirrored, a top-level `.apk` is installed and anything
 //! else (files, whole folders recursively) goes to the phone's Download
 //! folder `Download/phonescreen`, streamed through
-//! `browse::push_items`. With the Files drawer open the drop goes into the
-//! folder the drawer shows (`filewin::dropped_many`). One job at a time, in
-//! a background thread; the window shows a progress pill and a result toast.
+//! `browse::push_items`. On iPhone/iPad a whole dropped batch goes to the
+//! app picked once in the app picker (recursive files and folders through
+//! `lemrinux_apple::files::push_items_to_app`). With the Files drawer open
+//! the drop goes into the folder the drawer shows (`filewin::dropped_many`).
+//! One job at a time, in a background thread; the window shows a progress
+//! pill and a result toast.
 
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
@@ -14,12 +17,12 @@ use std::sync::mpsc::{channel, Sender};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use slint::winit_030::winit::event::WindowEvent;
-use slint::winit_030::{EventResult, WinitWindowAccessor};
-use slint::ComponentHandle;
 use lemrinux_android::adb::{AdbClient, Target};
 use lemrinux_android::browse::{self, UploadProgress, UploadSummary};
 use lemrinux_android::files::{self, Installed, Kind};
+use slint::winit_030::winit::event::WindowEvent;
+use slint::winit_030::{EventResult, WinitWindowAccessor};
+use slint::ComponentHandle;
 
 use crate::{i18n, show_toast, AppWindow, APP};
 
@@ -97,6 +100,124 @@ fn copy_pill_text(name: &str, p: &UploadProgress) -> String {
     } else {
         trf!("Sending {name}…", name = name)
     }
+}
+
+/// Pill text while a dropped batch is sent to an iPhone/iPad app.
+fn ios_pill_text(app: &str, p: &UploadProgress) -> String {
+    let (done, total) = if p.files_total > 0 {
+        (p.files_done, p.files_total)
+    } else {
+        (p.dirs_done, p.dirs_total)
+    };
+    if total > 1 {
+        trf!(
+            "Sending to {app} ({done}/{total})…",
+            app = app,
+            done = done,
+            total = total
+        )
+    } else {
+        trf!("Sending to {app}…", app = app)
+    }
+}
+
+/// Toast after a closed-drawer iPhone/iPad drop: combined result with
+/// counts, skipped items, first failure, cancellation, or the iOS
+/// File Sharing/container/connection guidance.
+fn ios_result_text(app: &str, s: &UploadSummary) -> String {
+    let sent = s.files > 0 || s.dirs > 0;
+    let skipped = |m: String| {
+        if s.skipped > 0 {
+            format!("{} {}", m, trf!("{n} item(s) skipped.", n = s.skipped))
+        } else {
+            m
+        }
+    };
+    if let Some(fatal) = &s.fatal {
+        let why = crate::filewin::apple_upload_fatal_text("", fatal);
+        return if sent {
+            trf!(
+                "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {app}).",
+                why = why,
+                files = s.files,
+                dirs = s.dirs,
+                app = app
+            )
+        } else {
+            trf!("Could not send to {app}: {why}", app = app, why = why)
+        };
+    }
+    if s.cancelled {
+        return if sent {
+            trf!(
+                "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {app}.",
+                files = s.files,
+                dirs = s.dirs,
+                app = app
+            )
+        } else {
+            i18n::tr("Upload cancelled.")
+        };
+    }
+    if let Some(first) = s.failed.first() {
+        let mut detail = format!("{}: {}", first.name, first.error);
+        if s.failed.len() > 1 {
+            detail = format!("{detail}; +{} more", s.failed.len() - 1);
+        }
+        let msg = if sent {
+            trf!(
+                "Sent {files} file(s) and {dirs} folder(s) to {app}; {failed} failed: {detail}.",
+                files = s.files,
+                dirs = s.dirs,
+                app = app,
+                failed = s.failed.len(),
+                detail = detail
+            )
+        } else {
+            trf!(
+                "Could not send to {app}: {failed} item(s) failed ({detail}).",
+                app = app,
+                failed = s.failed.len(),
+                detail = detail
+            )
+        };
+        return skipped(msg);
+    }
+    if !sent {
+        return skipped(i18n::tr("Nothing to upload."));
+    }
+    let base = if s.files == 1 && s.dirs == 0 && s.top.len() == 1 {
+        let saved = s.top[0]
+            .rsplit('/')
+            .next()
+            .filter(|n| !n.is_empty())
+            .unwrap_or("1");
+        trf!(
+            "{saved} sent to {app}. Open {app} or Files › On My iPhone.",
+            saved = saved,
+            app = app
+        )
+    } else if s.files == 0 {
+        trf!(
+            "Sent {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone.",
+            dirs = s.dirs,
+            app = app
+        )
+    } else if s.dirs == 0 {
+        trf!(
+            "Sent {files} file(s) to {app}. Open {app} or Files › On My iPhone.",
+            files = s.files,
+            app = app
+        )
+    } else {
+        trf!(
+            "Sent {files} file(s) and {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone.",
+            files = s.files,
+            dirs = s.dirs,
+            app = app
+        )
+    };
+    skipped(base)
 }
 
 /// Toast after a closed-drawer Android drop: saved, partly saved, cancelled
@@ -246,14 +367,7 @@ fn run(weak: &slint::Weak<AppWindow>, job: Job) {
                     summary.failed.len()
                 );
             }
-            let text = push_result_text(
-                device,
-                copy_folder(),
-                target_dir,
-                is_dir,
-                &name,
-                &summary,
-            );
+            let text = push_result_text(device, copy_folder(), target_dir, is_dir, &name, &summary);
             finished(weak, text);
         }
         Kind::Install => {
@@ -392,9 +506,7 @@ fn drop_files(ui: &AppWindow, paths: Vec<PathBuf>) {
         return;
     }
     if ui.get_screen().as_str() != "android" {
-        for path in paths {
-            ios::dropped(ui, path);
-        }
+        ios::dropped(ui, paths);
         return;
     }
     let Some((serial, transport_id, device)) = phone() else {
@@ -443,15 +555,17 @@ fn install_ios(ui: &AppWindow) {
 mod ios {
     use std::cell::RefCell;
     use std::path::PathBuf;
-    use std::time::Duration;
+    use std::sync::atomic::AtomicBool;
+    use std::time::{Duration, Instant};
 
     use slint::ComponentHandle;
 
-    use super::pill;
+    use super::{finished, ios_pill_text, ios_result_text, pill};
     use crate::{app_letters, app_tint, i18n, show_toast, AppRow, AppWindow};
+    use lemrinux_core::files::UploadProgress;
 
     thread_local! {
-        /// Files waiting for the user to pick an app.
+        /// Files and folders waiting for the user to pick an app.
         static PENDING: RefCell<Vec<PathBuf>> = const { RefCell::new(Vec::new()) };
         /// (bundle id, name) of the apps shown.
         static APPS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
@@ -466,38 +580,9 @@ mod ios {
         })
     }
 
-    /// Sends one file; `progress` gets 0..1.
-    fn send(path: &std::path::Path, bundle: &str, progress: impl Fn(f32)) -> Result<(), String> {
-        let udid = crate::apple::file_device().ok_or("no device")?;
-        let t = std::time::Instant::now();
-        let mut last = t;
-        let saved = crate::apple::block_on(lemrinux_apple::files::send(
-            &udid,
-            bundle,
-            path,
-            |sent, total| {
-                if last.elapsed() >= Duration::from_millis(200) || sent == total {
-                    last = std::time::Instant::now();
-                    progress(if total > 0 {
-                        sent as f32 / total as f32
-                    } else {
-                        0.0
-                    });
-                }
-            },
-        ))
-        .inspect_err(|e| log::warn!("files: sending {} to {bundle} failed: {e}", path.display()))?;
-        log::info!(
-            "files: {} to {bundle}/Documents/{saved} in {:.1} s",
-            path.display(),
-            t.elapsed().as_secs_f32()
-        );
-        Ok(())
-    }
-
     fn set_title(ui: &AppWindow) {
         let n = PENDING.with_borrow(Vec::len);
-        let t = trf!("Send {n} file(s) to an app on the iPhone/iPad", n = n);
+        let t = trf!("Send {n} item(s) to an app on the iPhone/iPad", n = n);
         ui.set_files_title(t.into());
     }
 
@@ -508,21 +593,22 @@ mod ios {
         i18n::tr("Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted.")
     }
 
-    pub fn dropped(ui: &AppWindow, path: PathBuf) {
+    /// A whole dropped batch (files and folders) goes to the app picker once.
+    pub fn dropped(ui: &AppWindow, paths: Vec<PathBuf>) {
+        if paths.is_empty() {
+            return;
+        }
         if ui.get_mode_active().as_str() != "apple" {
             show_toast(
                 ui,
-                i18n::tr("Sending files to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."),
+                i18n::tr("Sending files and folders to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."),
             );
             return;
         }
-        if !path.is_file() {
-            show_toast(ui, i18n::tr("Folders cannot be sent yet: drop the files."));
-            return;
-        }
         let first = PENDING.with_borrow_mut(|p| {
-            p.push(path);
-            p.len() == 1
+            let was_empty = p.is_empty();
+            p.extend(paths);
+            was_empty
         });
         set_title(ui);
         if !first || ui.get_files_open() {
@@ -559,7 +645,7 @@ mod ios {
                     i18n::tr("No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store.")
                 } else {
                     i18n::tr(
-                        "Pick an app: the files go to its folder and show in Files › On My iPhone.",
+                        "Pick an app: the files and folders go to its Documents folder and show in Files › On My iPhone.",
                     )
                 };
                 ui.set_files_status(status.into());
@@ -580,52 +666,63 @@ mod ios {
             return;
         };
         let paths = PENDING.with_borrow_mut(std::mem::take);
+        if paths.is_empty() {
+            return;
+        }
         ui.set_files_open(false);
         let weak = ui.as_weak();
         std::thread::spawn(move || {
-            let total = paths.len();
-            let mut sent = 0;
-            let mut last_error = String::new();
-            for (i, path) in paths.iter().enumerate() {
-                let name = path
-                    .file_name()
-                    .map(|n| n.to_string_lossy().into_owned())
-                    .unwrap_or_default();
-                let k = i + 1;
-                let label = trf!(
-                    "Sending {name} to {app} ({k}/{total})…",
-                    name = name,
-                    app = app,
-                    k = k,
-                    total = total
+            let Some(udid) = crate::apple::file_device() else {
+                let msg = i18n::tr(
+                    "The iPhone/iPad is not connected. Connect it in Apple Driver mode, unlock it and tap Trust, then try again.",
                 );
-                pill(&weak, &label, 0.0);
-                match send(path, &bundle, |p| pill(&weak, &label, p)) {
-                    Ok(()) => sent += 1,
-                    Err(e) => last_error = e,
-                }
-            }
-            pill(&weak, "", -1.0);
-            let t = if sent == total {
-                trf!(
-                    "{sent} file(s) sent to {app}. Open {app} or Files › On My iPhone.",
-                    sent = sent,
-                    app = app
-                )
-            } else {
-                trf!(
-                    "{sent} of {total} file(s) sent to {app}. {last_error}",
-                    sent = sent,
-                    total = total,
-                    app = app,
-                    last_error = last_error
-                )
+                finished(&weak, msg);
+                return;
             };
-            let _ = slint::invoke_from_event_loop(move || {
-                if let Some(ui) = weak.upgrade() {
-                    show_toast(&ui, t);
+            let t = Instant::now();
+            let start = ios_pill_text(&app, &UploadProgress::default());
+            pill(&weak, &start, 0.0);
+            let app_for_progress = app.clone();
+            let pweak = weak.clone();
+            let mut last = Instant::now();
+            let mut first = true;
+            let mut progress = move |p: &UploadProgress| {
+                if !first && last.elapsed() < Duration::from_millis(100) {
+                    return;
                 }
-            });
+                first = false;
+                last = Instant::now();
+                let text = ios_pill_text(&app_for_progress, p);
+                pill(&pweak, &text, p.fraction().unwrap_or(0.0));
+            };
+            let cancel = AtomicBool::new(false);
+            let summary = crate::apple::block_on(lemrinux_apple::files::push_items_to_app(
+                &udid,
+                &bundle,
+                &app,
+                &paths,
+                &mut progress,
+                &cancel,
+            ));
+            if summary.ok() {
+                log::info!(
+                    "drop: {} item(s) to {bundle}/Documents on {udid}: {} file(s), {} folder(s), {} bytes in {:?}",
+                    paths.len(),
+                    summary.files,
+                    summary.dirs,
+                    summary.bytes,
+                    t.elapsed()
+                );
+            } else {
+                log::warn!(
+                    "drop: to {bundle}/Documents on {udid} ended: fatal={:?} cancelled={} failed={}",
+                    summary.fatal,
+                    summary.cancelled,
+                    summary.failed.len()
+                );
+            }
+            let text = ios_result_text(&app, &summary);
+            finished(&weak, text);
         });
     }
 }
@@ -678,10 +775,7 @@ mod tests {
         );
         // Several dropped items.
         let mut s = sum(2, 1);
-        s.top = vec![
-            "/sdcard/Download/One".into(),
-            "/sdcard/Download/Two".into(),
-        ];
+        s.top = vec!["/sdcard/Download/One".into(), "/sdcard/Download/Two".into()];
         let m = push_result_text("Pixel", "Download", "/sdcard/Download", true, "One", &s);
         assert!(m.contains("One (+1)"), "{m}");
         // Skipped links/files are mentioned.
@@ -752,5 +846,127 @@ mod tests {
             push_result_text("Pixel", "Download", "/sdcard/Download", false, "a", &s),
             "Upload cancelled."
         );
+    }
+
+    #[test]
+    fn ios_pill_counts_files_or_empty_folders() {
+        let mut p = UploadProgress::default();
+        assert_eq!(ios_pill_text("VLC", &p), "Sending to VLC…");
+        p.files_done = 2;
+        p.files_total = 5;
+        assert_eq!(ios_pill_text("VLC", &p), "Sending to VLC (2/5)…");
+        let p = UploadProgress {
+            dirs_done: 1,
+            dirs_total: 3,
+            ..Default::default()
+        };
+        assert_eq!(
+            ios_pill_text("Documents", &p),
+            "Sending to Documents (1/3)…"
+        );
+    }
+
+    #[test]
+    fn ios_drop_results_cover_success_failures_cancel_and_limits() {
+        // One file: its remote name after a " (1)" rename.
+        let mut s = sum(1, 0);
+        s.top = vec!["/VLC/a (1).jpg".into()];
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "a (1).jpg sent to VLC. Open VLC or Files › On My iPhone."
+        );
+        // Folders, files, both, plus skipped items.
+        let s = sum(0, 2);
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "Sent 2 folder(s) to VLC. Open VLC or Files › On My iPhone."
+        );
+        let s = sum(3, 0);
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "Sent 3 file(s) to VLC. Open VLC or Files › On My iPhone."
+        );
+        let mut s = sum(2, 1);
+        s.skipped = 2;
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "Sent 2 file(s) and 1 folder(s) to VLC. Open VLC or Files › On My iPhone. 2 item(s) skipped."
+        );
+        assert_eq!(
+            ios_result_text("VLC", &UploadSummary::default()),
+            "Nothing to upload."
+        );
+        // Per-item failure continues, shows first reason and the rest count.
+        let mut s = sum(2, 1);
+        s.skipped = 1;
+        s.failed.push(UploadFailure {
+            name: "Photos/b.bin".into(),
+            error: "I/O error".into(),
+        });
+        s.failed.push(UploadFailure {
+            name: "c.bin".into(),
+            error: "disk full".into(),
+        });
+        let m = ios_result_text("VLC", &s);
+        assert!(m.starts_with("Sent 2 file(s) and 1 folder(s) to VLC; 2 failed: Photos/b.bin: I/O error; +1 more."), "{m}");
+        assert!(m.ends_with("1 item(s) skipped."), "{m}");
+        let mut s = UploadSummary::default();
+        s.failed.push(UploadFailure {
+            name: "x.bin".into(),
+            error: "boom".into(),
+        });
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "Could not send to VLC: 1 item(s) failed (x.bin: boom)."
+        );
+        // Cancellation reports what already arrived.
+        let mut s = sum(1, 1);
+        s.cancelled = true;
+        assert_eq!(
+            ios_result_text("VLC", &s),
+            "Upload cancelled. 1 file(s) and 1 folder(s) were already sent to VLC."
+        );
+        let s = UploadSummary {
+            cancelled: true,
+            ..Default::default()
+        };
+        assert_eq!(ios_result_text("VLC", &s), "Upload cancelled.");
+        // Fatal: not sharing, disconnected, write denied, read-only app list.
+        let mut s = UploadSummary::default();
+        s.fatal = Some("Not found: app \"Gone\" is not installed or does not share files".into());
+        let m = ios_result_text("Gone", &s);
+        assert!(m.starts_with("Could not send to Gone:"), "{m}");
+        assert!(m.contains("does not share files"), "{m}");
+        assert!(!m.contains("Android"), "{m}");
+        let mut s = sum(1, 0);
+        s.fatal = Some("device not connected or not trusted".into());
+        let m = ios_result_text("VLC", &s);
+        assert!(m.starts_with("Upload stopped: "), "{m}");
+        assert!(
+            m.contains("(1 file(s) and 0 folder(s) were already sent to VLC)."),
+            "{m}"
+        );
+        assert!(m.contains("not connected"), "{m}");
+        assert!(m.contains("Trust"), "{m}");
+        let mut s = UploadSummary::default();
+        s.fatal = Some("cannot write to the app list: open an app folder first".into());
+        let m = ios_result_text("VLC", &s);
+        assert!(
+            m.contains("The app list is not a folder you can upload to"),
+            "{m}"
+        );
+        assert!(!m.contains("Android"), "{m}");
+        let mut s = UploadSummary::default();
+        s.fatal = Some("Permission denied".into());
+        let m = ios_result_text("VLC", &s);
+        assert!(m.contains("does not allow writing"), "{m}");
+        assert!(m.contains("Documents"), "{m}");
+        assert!(!m.contains("Android 11"), "{m}");
+        let mut s = UploadSummary::default();
+        s.fatal = Some("only an app's Documents folder can be accessed; other app containers stay private to iOS".into());
+        let m = ios_result_text("VLC", &s);
+        assert!(m.contains("private"), "{m}");
+        assert!(m.contains("Documents"), "{m}");
+        assert!(!m.contains("Android"), "{m}");
     }
 }

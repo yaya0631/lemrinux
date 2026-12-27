@@ -1314,16 +1314,16 @@ msgid "Drop to send files and folders"
 msgstr "Lepaskan untuk mengirim file dan folder"
 
 #: apps/desktop/ui/app.slint:3454
-msgid "Sending files needs Apple Driver mode"
-msgstr "Kirim file butuh mode Apple Driver"
+msgid "Sending files and folders needs Apple Driver mode"
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3454
 msgid "No Android phone is being mirrored"
 msgstr "Belum ada HP Android yang di-mirror"
 
 #: apps/desktop/ui/app.slint:3463
-msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The file also shows in Files › On My iPhone."
-msgstr "Lalu pilih app tujuan di iPhone/iPad (mis. VLC, Documents). File juga terlihat di app Files › Di iPhone Saya."
+msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The files and folders go to its folder and show in Files › On My iPhone."
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3464
 msgid "Lemrinux Studio replaces Apple's USB driver, so it cannot send files. Switch to Apple Driver in Settings."
@@ -1405,83 +1405,99 @@ msgstr "File · segera"
 msgid "Connect a device"
 msgstr "Sambung perangkat"
 
-#: apps/desktop/ui/filewin.slint:120
+#: apps/desktop/ui/filewin.slint:129
 msgid "Up one folder"
 msgstr "Folder atas"
 
-#: apps/desktop/ui/filewin.slint:121
+#: apps/desktop/ui/filewin.slint:130
 msgid "Refresh"
 msgstr "Muat ulang"
 
-#: apps/desktop/ui/filewin.slint:138
+#: apps/desktop/ui/filewin.slint:147
 msgid "Close files"
 msgstr "Tutup file"
 
-#: apps/desktop/ui/filewin.slint:151
+#: apps/desktop/ui/filewin.slint:160
 msgid "Upload"
 msgstr "Unggah"
 
-#: apps/desktop/ui/filewin.slint:154
+#: apps/desktop/ui/filewin.slint:164
 msgid "New folder"
 msgstr "Folder baru"
 
-#: apps/desktop/ui/filewin.slint:157
+#: apps/desktop/ui/filewin.slint:167
 msgid "Copy to PC"
 msgstr "Salin ke PC"
 
-#: apps/desktop/ui/filewin.slint:163
+#: apps/desktop/ui/filewin.slint:173
 msgid "Delete"
 msgstr "Hapus"
 
-#: apps/desktop/ui/filewin.slint:222
+#: apps/desktop/ui/filewin.slint:232
 msgid "Hidden files"
 msgstr "File tersembunyi"
 
-#: apps/desktop/ui/filewin.slint:225
+#: apps/desktop/ui/filewin.slint:235
 msgid "PC download folder"
 msgstr "Folder unduhan PC"
 
-#: apps/desktop/ui/filewin.slint:251
+#: apps/desktop/ui/filewin.slint:261
 msgid "Reading the folderâ€¦"
 msgstr "Membaca folderâ€¦"
 
-#: apps/desktop/ui/filewin.slint:253
+#: apps/desktop/ui/filewin.slint:264
+msgid "No app shares files yet. Install an app with File Sharing (like VLC or Documents), then Refresh."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:266
+msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:267
 msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the phone."
 msgstr "Folder ini kosong. Pakai Unggah, atau seret file dan folder ke sini, untuk mengirimnya ke folder ini di HP."
 
-#: apps/desktop/ui/filewin.slint:273
+#: apps/desktop/ui/filewin.slint:287
 msgid "Double-click a folder to open it, a file to copy it to the PC. Use Upload or drag files and folders here to send them into this folder."
 msgstr "Klik dua kali folder untuk membukanya, file untuk menyalinnya ke PC. Pakai Unggah atau seret file dan folder ke sini untuk mengirimnya ke folder ini."
 
-#: apps/desktop/ui/filewin.slint:335
+#: apps/desktop/ui/filewin.slint:349
 msgid "Delete \""
 msgstr "Hapus \""
 
-#: apps/desktop/ui/filewin.slint:336
+#: apps/desktop/ui/filewin.slint:350
+msgid "\" from the iPhone/iPad? This cannot be undone."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:351
 msgid "\" from the phone? This cannot be undone."
 msgstr "\" dari HP? Tidak bisa dibatalkan."
 
-#: apps/desktop/ui/filewin.slint:342
+#: apps/desktop/ui/filewin.slint:357
 msgid "New folder name"
 msgstr "Nama folder baru"
 
-#: apps/desktop/ui/filewin.slint:347
+#: apps/desktop/ui/filewin.slint:362
+msgid "Upload into this folder on the iPhone/iPad:"
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:363
 msgid "Upload into this folder on the phone:"
 msgstr "Unggah ke folder ini di HP:"
 
-#: apps/desktop/ui/filewin.slint:359
+#: apps/desktop/ui/filewin.slint:375
 msgid "Folders are sent with everything inside them. Existing folders are merged; existing files are kept and the new copy gets \" (1)\" in its name."
 msgstr "Folder dikirim beserta seluruh isinya. Folder yang sudah ada digabung; file yang sudah ada dipertahankan dan salinannya mendapat \" (1)\" di namanya."
 
-#: apps/desktop/ui/filewin.slint:386
+#: apps/desktop/ui/filewin.slint:402
 msgid "Files..."
 msgstr "File..."
 
-#: apps/desktop/ui/filewin.slint:392
+#: apps/desktop/ui/filewin.slint:408
 msgid "Folder..."
 msgstr "Folder..."
 
-#: apps/desktop/ui/filewin.slint:403
+#: apps/desktop/ui/filewin.slint:419
 msgid "Create"
 msgstr "Buat"
 
@@ -1513,201 +1529,273 @@ msgstr "Layar HP tidak bisa ditampilkan: {e}"
 msgid "The app could not open on a virtual display (Android 10+): {e}"
 msgstr "App tidak bisa dibuka di layar virtual (Android 10+): {e}"
 
-#: apps/desktop/src/filedrop.rs:91
+#: apps/desktop/src/filedrop.rs:94
 msgid "Sending {name} ({done}/{total})…"
 msgstr "Mengirim {name} ({done}/{total})…"
 
-#: apps/desktop/src/filedrop.rs:98
+#: apps/desktop/src/filedrop.rs:101
 msgid "Sending {name}…"
 msgstr "Mengirim {name}…"
 
-#: apps/desktop/src/filedrop.rs:115
-msgid "Could not send {name}: {why}"
-msgstr "Tidak bisa mengirim {name}: {why}"
+#: apps/desktop/src/filedrop.rs:113
+msgid "Sending to {app} ({done}/{total})…"
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:118
-msgid "Upload cancelled."
-msgstr "Unggahan dibatalkan."
+#: apps/desktop/src/filedrop.rs:120
+msgid "Sending to {app}…"
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:126
-msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
-msgstr "Tersimpan {files} file dan {dirs} folder di {device} › {folder}, tapi {failed} gagal: {detail}."
-
-#: apps/desktop/src/filedrop.rs:136
-msgid "Could not send {name}: {detail}."
-msgstr "Tidak bisa mengirim {name}: {detail}."
-
-#: apps/desktop/src/filedrop.rs:144
-msgid "Nothing to upload: {n} item(s) skipped."
-msgstr "Tidak ada yang diunggah: {n} item dilewati."
-
-#: apps/desktop/src/filedrop.rs:146
-msgid "Nothing to upload: the folder already exists on the phone."
-msgstr "Tidak ada yang diunggah: folder itu sudah ada di HP."
-
-#: apps/desktop/src/filedrop.rs:165
-msgid "Saved on {device} › {folder}: {saved}"
-msgstr "Tersimpan di {device} › {folder}: {saved}"
-
-#: apps/desktop/src/filedrop.rs:172
-msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
-msgstr "Tersimpan di {device} › {folder}: {saved} ({files} file, {dirs} folder)."
-
-#: apps/desktop/src/filedrop.rs:183
+#: apps/desktop/src/filedrop.rs:131
 msgid "{n} item(s) skipped."
 msgstr "{n} item dilewati."
 
-#: apps/desktop/src/filedrop.rs:261
-msgid "Installing {name}…"
-msgstr "Memasang {name}…"
+#: apps/desktop/src/filedrop.rs:139
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {app})."
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:282
-msgid "{name} is installed on {device}."
-msgstr "{name} terpasang di {device}."
+#: apps/desktop/src/filedrop.rs:147
+msgid "Could not send to {app}: {why}"
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:293
-msgid "{name} was not installed: {why}"
-msgstr "{name} tidak terpasang: {why}"
+#: apps/desktop/src/filedrop.rs:152
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {app}."
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:300
-msgid "{name} was not installed: {e}"
-msgstr "{name} tidak terpasang: {e}"
+#: apps/desktop/src/filedrop.rs:159
+msgid "Upload cancelled."
+msgstr "Unggahan dibatalkan."
 
-#: apps/desktop/src/filedrop.rs:403
-msgid "Start mirroring an Android phone first, then drop files and folders here."
-msgstr "Mulai mirroring HP Android dulu, lalu lepaskan file dan folder di sini."
+#: apps/desktop/src/filedrop.rs:168
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}; {failed} failed: {detail}."
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:500
-msgid "Send {n} file(s) to an app on the iPhone/iPad"
-msgstr "Kirim {n} file ke app di iPhone/iPad"
+#: apps/desktop/src/filedrop.rs:177
+msgid "Could not send to {app}: {failed} item(s) failed ({detail})."
+msgstr ""
 
-#: apps/desktop/src/filedrop.rs:508
-msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
-msgstr "Daftar app iPhone/iPad tidak terbaca. Pastikan perangkat tersambung di mode Apple Driver dan sudah dipercaya (Trust)."
-
-#: apps/desktop/src/filedrop.rs:515
-msgid "Sending files to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
-msgstr "Kirim file ke iPhone/iPad butuh mode Apple Driver (Lemrinux Studio tidak bisa)."
-
-#: apps/desktop/src/filedrop.rs:520
-msgid "Folders cannot be sent yet: drop the files."
-msgstr "Folder belum bisa dikirim: pilih file-nya."
-
-#: apps/desktop/src/filedrop.rs:534
-msgid "Reading the iPhone/iPad apps…"
-msgstr "Membaca app di iPhone/iPad…"
-
-#: apps/desktop/src/filedrop.rs:559
-msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
-msgstr "Tidak ada app yang menerima file (File Sharing). Pasang mis. VLC atau Documents dari App Store."
-
-#: apps/desktop/src/filedrop.rs:561
-msgid "Pick an app: the files go to its folder and show in Files › On My iPhone."
-msgstr "Pilih app: file masuk ke folder app itu dan terlihat di app Files › Di iPhone Saya."
-
-#: apps/desktop/src/filedrop.rs:595
-msgid "Sending {name} to {app} ({k}/{total})…"
-msgstr "Mengirim {name} ke {app} ({k}/{total})…"
-
-#: apps/desktop/src/filedrop.rs:610
-msgid "{sent} file(s) sent to {app}. Open {app} or Files › On My iPhone."
-msgstr "{sent} file terkirim ke {app}. Buka app {app} atau Files › Di iPhone Saya."
-
-#: apps/desktop/src/filedrop.rs:616
-msgid "{sent} of {total} file(s) sent to {app}. {last_error}"
-msgstr "{sent} dari {total} file terkirim ke {app}. {last_error}"
-
-#: apps/desktop/src/filewin.rs:364
-msgid "Android does not allow opening this folder."
-msgstr "Android tidak mengizinkan folder ini dibuka."
-
-#: apps/desktop/src/filewin.rs:366
-msgid "The phone is not connected. Connect it again, then Refresh."
-msgstr "HP tidak tersambung. Sambungkan lagi, lalu Muat ulang."
-
-#: apps/desktop/src/filewin.rs:368
-msgid "Failed"
-msgstr "Gagal"
-
-#: apps/desktop/src/filewin.rs:402
-msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
-msgstr "Android 11 dan lebih baru tidak mengizinkan alat USB menulis ke Android/data atau Android/obb, bahkan dengan akses penuh. Unggah ke sana bisa di Android 10 atau lebih lama, di HP yang di-root dengan adb root, atau di folder yang diizinkan HP untuk dibuka Lemrinux."
-
-#: apps/desktop/src/filewin.rs:427
-msgid "Android does not allow changing this folder."
-msgstr "Android tidak mengizinkan mengubah folder ini."
-
-#: apps/desktop/src/filewin.rs:441
-msgid "The phone does not allow writing to this folder."
-msgstr "HP tidak mengizinkan menulis ke folder ini."
-
-#: apps/desktop/src/filewin.rs:486
-msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
-msgstr "Unggahan berhenti: {why} ({files} file dan {dirs} folder sudah terkirim ke {dir})."
-
-#: apps/desktop/src/filewin.rs:491
-msgid "Could not upload to {dir}: {why}"
-msgstr "Tidak bisa mengunggah ke {dir}: {why}"
-
-#: apps/desktop/src/filewin.rs:496
-msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
-msgstr "Unggahan dibatalkan. {files} file dan {dirs} folder sudah terkirim ke {dir}."
-
-#: apps/desktop/src/filewin.rs:517
-msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
-msgstr "Terunggah {files} file dan {dirs} folder ke {dir}; {failed} gagal: {detail}."
-
-#: apps/desktop/src/filewin.rs:522
-msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
-msgstr "Tidak bisa mengunggah ke {dir}: {failed} item gagal ({detail})."
-
-#: apps/desktop/src/filewin.rs:531
+#: apps/desktop/src/filedrop.rs:187
 msgid "Nothing to upload."
 msgstr "Tidak ada yang diunggah."
 
-#: apps/desktop/src/filewin.rs:537
+#: apps/desktop/src/filedrop.rs:195
+msgid "{saved} sent to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:201
+msgid "Sent {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:207
+msgid "Sent {files} file(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:213
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:236
+msgid "Could not send {name}: {why}"
+msgstr "Tidak bisa mengirim {name}: {why}"
+
+#: apps/desktop/src/filedrop.rs:247
+msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
+msgstr "Tersimpan {files} file dan {dirs} folder di {device} › {folder}, tapi {failed} gagal: {detail}."
+
+#: apps/desktop/src/filedrop.rs:257
+msgid "Could not send {name}: {detail}."
+msgstr "Tidak bisa mengirim {name}: {detail}."
+
+#: apps/desktop/src/filedrop.rs:265
+msgid "Nothing to upload: {n} item(s) skipped."
+msgstr "Tidak ada yang diunggah: {n} item dilewati."
+
+#: apps/desktop/src/filedrop.rs:267
+msgid "Nothing to upload: the folder already exists on the phone."
+msgstr "Tidak ada yang diunggah: folder itu sudah ada di HP."
+
+#: apps/desktop/src/filedrop.rs:286
+msgid "Saved on {device} › {folder}: {saved}"
+msgstr "Tersimpan di {device} › {folder}: {saved}"
+
+#: apps/desktop/src/filedrop.rs:293
+msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
+msgstr "Tersimpan di {device} › {folder}: {saved} ({files} file, {dirs} folder)."
+
+#: apps/desktop/src/filedrop.rs:375
+msgid "Installing {name}…"
+msgstr "Memasang {name}…"
+
+#: apps/desktop/src/filedrop.rs:396
+msgid "{name} is installed on {device}."
+msgstr "{name} terpasang di {device}."
+
+#: apps/desktop/src/filedrop.rs:407
+msgid "{name} was not installed: {why}"
+msgstr "{name} tidak terpasang: {why}"
+
+#: apps/desktop/src/filedrop.rs:414
+msgid "{name} was not installed: {e}"
+msgstr "{name} tidak terpasang: {e}"
+
+#: apps/desktop/src/filedrop.rs:515
+msgid "Start mirroring an Android phone first, then drop files and folders here."
+msgstr "Mulai mirroring HP Android dulu, lalu lepaskan file dan folder di sini."
+
+#: apps/desktop/src/filedrop.rs:585
+msgid "Send {n} item(s) to an app on the iPhone/iPad"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:593
+msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
+msgstr "Daftar app iPhone/iPad tidak terbaca. Pastikan perangkat tersambung di mode Apple Driver dan sudah dipercaya (Trust)."
+
+#: apps/desktop/src/filedrop.rs:604
+msgid "Sending files and folders to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:620
+msgid "Reading the iPhone/iPad apps…"
+msgstr "Membaca app di iPhone/iPad…"
+
+#: apps/desktop/src/filedrop.rs:645
+msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
+msgstr "Tidak ada app yang menerima file (File Sharing). Pasang mis. VLC atau Documents dari App Store."
+
+#: apps/desktop/src/filedrop.rs:647
+msgid "Pick an app: the files and folders go to its Documents folder and show in Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:676
+msgid "The iPhone/iPad is not connected. Connect it in Apple Driver mode, unlock it and tap Trust, then try again."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:553
+msgid "Android does not allow opening this folder."
+msgstr "Android tidak mengizinkan folder ini dibuka."
+
+#: apps/desktop/src/filewin.rs:555
+msgid "The phone is not connected. Connect it again, then Refresh."
+msgstr "HP tidak tersambung. Sambungkan lagi, lalu Muat ulang."
+
+#: apps/desktop/src/filewin.rs:557
+msgid "Failed"
+msgstr "Gagal"
+
+#: apps/desktop/src/filewin.rs:591
+msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
+msgstr "Android 11 dan lebih baru tidak mengizinkan alat USB menulis ke Android/data atau Android/obb, bahkan dengan akses penuh. Unggah ke sana bisa di Android 10 atau lebih lama, di HP yang di-root dengan adb root, atau di folder yang diizinkan HP untuk dibuka Lemrinux."
+
+#: apps/desktop/src/filewin.rs:616
+msgid "Android does not allow changing this folder."
+msgstr "Android tidak mengizinkan mengubah folder ini."
+
+#: apps/desktop/src/filewin.rs:630
+msgid "The phone does not allow writing to this folder."
+msgstr "HP tidak mengizinkan menulis ke folder ini."
+
+#: apps/desktop/src/filewin.rs:654
+msgid "iPhone and iPad keep other app containers and system folders private. Lemrinux can only open an app's shared Documents folder (File Sharing) in Apple Driver mode. Open the app folder here, or use an app that shares files, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:661
+msgid "This app does not share files with the computer. Only apps with File Sharing (like VLC or Documents) share their Documents folder; install one or pick another app, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:668
+msgid "The iPhone/iPad is not connected, is locked, or this computer is not trusted. Unlock it, tap Trust, reconnect it in Apple Driver mode, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:675
+msgid "The iPhone/iPad does not allow writing to this folder. iOS only lets Lemrinux change files inside an app's shared Documents folder (File Sharing)."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:710
+msgid "The app list is not a folder you can change. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:731
+msgid "The app list is not a folder you can upload to. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:791
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
+msgstr "Unggahan berhenti: {why} ({files} file dan {dirs} folder sudah terkirim ke {dir})."
+
+#: apps/desktop/src/filewin.rs:796
+msgid "Could not upload to {dir}: {why}"
+msgstr "Tidak bisa mengunggah ke {dir}: {why}"
+
+#: apps/desktop/src/filewin.rs:801
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
+msgstr "Unggahan dibatalkan. {files} file dan {dirs} folder sudah terkirim ke {dir}."
+
+#: apps/desktop/src/filewin.rs:822
+msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
+msgstr "Terunggah {files} file dan {dirs} folder ke {dir}; {failed} gagal: {detail}."
+
+#: apps/desktop/src/filewin.rs:827
+msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
+msgstr "Tidak bisa mengunggah ke {dir}: {failed} item gagal ({detail})."
+
+#: apps/desktop/src/filewin.rs:840
+msgid "Nothing to upload: the folder already exists on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:846
 msgid "Uploaded {name} to {dir}."
 msgstr "{name} terunggah ke {dir}."
 
-#: apps/desktop/src/filewin.rs:544
+#: apps/desktop/src/filewin.rs:853
 msgid "Uploaded {dirs} folder(s) to {dir}."
 msgstr "{dirs} folder terunggah ke {dir}."
 
-#: apps/desktop/src/filewin.rs:546
+#: apps/desktop/src/filewin.rs:859
 msgid "Uploaded {files} file(s) to {dir}."
 msgstr "{files} file terunggah ke {dir}."
 
-#: apps/desktop/src/filewin.rs:548
+#: apps/desktop/src/filewin.rs:865
 msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}."
 msgstr "{files} file dan {dirs} folder terunggah ke {dir}."
 
-#: apps/desktop/src/filewin.rs:690
+#: apps/desktop/src/filewin.rs:997
 msgid "Copied to"
 msgstr "Tersalin ke"
 
-#: apps/desktop/src/filewin.rs:696
+#: apps/desktop/src/filewin.rs:1007
 msgid "Cancelled."
 msgstr "Dibatalkan."
 
-#: apps/desktop/src/filewin.rs:882
+#: apps/desktop/src/filewin.rs:1223
 msgid "Deleted."
 msgstr "Terhapus."
 
-#: apps/desktop/src/filewin.rs:890
+#: apps/desktop/src/filewin.rs:1240
 msgid "That folder name cannot be used."
 msgstr "Nama folder tidak bisa dipakai."
 
-#: apps/desktop/src/filewin.rs:921
+#: apps/desktop/src/filewin.rs:1247
+msgid "Open an app folder first. The app list is not a folder you can change."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1282
+msgid "Open an app folder first. The app list is not a folder you can upload to."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1287
 msgid "Open a folder on the phone first."
 msgstr "Buka folder di HP dulu."
 
-#: apps/desktop/src/filewin.rs:932
+#: apps/desktop/src/filewin.rs:1298
 msgid "No file picker found. Install zenity (sudo apt install zenity), or drag and drop files and folders on the window."
 msgstr "File picker tidak ditemukan. Pasang zenity (sudo apt install zenity), atau seret dan lepaskan file dan folder ke jendela."
 
-#: apps/desktop/src/filewin.rs:940
+#: apps/desktop/src/filewin.rs:1306
 msgid "Could not open the file picker: {e}"
 msgstr "Tidak bisa membuka file picker: {e}"
+
+#: apps/desktop/src/filewin.rs:1371
+msgid "Open a File Sharing app folder first, then drop files or folders."
+msgstr ""
 
 #: apps/desktop/src/main.rs:491
 msgid "Passcode saved (encrypted on this PC)"
@@ -2089,203 +2177,207 @@ msgstr "Pilih perangkat dulu. Colok HP dengan Debugging USB aktif, atau sambungk
 msgid "The scrcpy server file is missing ({e}). Reinstall Lemrinux."
 msgstr "File server scrcpy tidak ada ({e}). Pasang ulang Lemrinux."
 
-#: apps/desktop/src/main.rs:3063
+#: apps/desktop/src/main.rs:3069
+msgid "Pick a ready iPhone/iPad in Apple Driver mode first."
+msgstr ""
+
+#: apps/desktop/src/main.rs:3103
 msgid "Pick a ready Android phone first."
 msgstr "Pilih HP Android yang siap dulu."
 
-#: apps/desktop/src/main.rs:3103
+#: apps/desktop/src/main.rs:3143
 msgid "The window did not open: {e}"
 msgstr "Jendela gagal dibuka: {e}"
 
-#: apps/desktop/src/main.rs:3203
+#: apps/desktop/src/main.rs:3243
 msgid "Mirroring failed: {_0}. Reconnect the cable or tap Allow on the phone, then Start again."
 msgstr "Mirroring gagal: {_0}. Cabut-colok kabel atau ketuk Izinkan di HP, lalu Mulai lagi."
 
-#: apps/desktop/src/main.rs:3204
+#: apps/desktop/src/main.rs:3244
 msgid "Retrying… ({_0})"
 msgstr "Mencoba lagi… ({_0})"
 
-#: apps/desktop/src/main.rs:3231
+#: apps/desktop/src/main.rs:3271
 msgid "Turn on mouse control on this phone"
 msgstr "Aktifkan kontrol mouse di HP ini"
 
-#: apps/desktop/src/main.rs:3232
+#: apps/desktop/src/main.rs:3272
 msgid "Xiaomi, Redmi and POCO phones (MIUI / HyperOS) ignore the mouse and keyboard until you allow it: on the phone open Settings › Additional settings › Developer options and turn on \"USB debugging (Security settings)\" (it may ask for a Mi account and a SIM card). Then press Stop and Start again."
 msgstr "HP Xiaomi, Redmi dan POCO (MIUI / HyperOS) mengabaikan mouse dan keyboard sampai kamu izinkan: di HP buka Setelan › Setelan tambahan › Opsi pengembang lalu aktifkan \"USB debugging (Security settings)\" / \"Debug USB (Setelan keamanan)\" (bisa minta akun Mi dan kartu SIM). Lalu tekan Stop dan Start lagi."
 
-#: apps/desktop/src/main.rs:3233
+#: apps/desktop/src/main.rs:3273
 msgid "Open Developer options on the phone"
 msgstr "Buka Opsi pengembang di HP"
 
-#: apps/desktop/src/main.rs:3255
+#: apps/desktop/src/main.rs:3295
 msgid "Ghost mode off"
 msgstr "Mode Ghost mati"
 
-#: apps/desktop/src/main.rs:3268
+#: apps/desktop/src/main.rs:3308
 msgid "Ghost mode could not start."
 msgstr "Mode Ghost tidak bisa dimulai."
 
-#: apps/desktop/src/main.rs:3273
+#: apps/desktop/src/main.rs:3313
 msgid "Ghost mode: clicks go to the app behind. Press {key} again (or click the tray icon) to leave."
 msgstr "Mode Ghost: klik tembus ke aplikasi di belakang. Tekan {key} lagi (atau klik ikon tray) untuk keluar."
 
-#: apps/desktop/src/main.rs:3290
+#: apps/desktop/src/main.rs:3330
 msgid "This shortcut needs Apple Driver mode while mirroring."
 msgstr "Shortcut ini butuh mode Apple Driver saat mirroring."
 
-#: apps/desktop/src/main.rs:3297
+#: apps/desktop/src/main.rs:3337
 msgid "Sound on the PC: off (Alt+M)"
 msgstr "Suara di PC: mati (Alt+M)"
 
-#: apps/desktop/src/main.rs:3299
+#: apps/desktop/src/main.rs:3339
 msgid "Sound on the PC: on (Alt+M)"
 msgstr "Suara di PC: nyala (Alt+M)"
 
-#: apps/desktop/src/main.rs:3316
+#: apps/desktop/src/main.rs:3356
 msgid "Rotation: {label}"
 msgstr "Rotasi: {label}"
 
-#: apps/desktop/src/main.rs:3332
+#: apps/desktop/src/main.rs:3372
 msgid "Copy history cleared. The next Alt+C starts fresh."
 msgstr "Riwayat teks dihapus. Alt+C berikutnya mulai dari awal."
 
-#: apps/desktop/src/main.rs:3341
+#: apps/desktop/src/main.rs:3381
 msgid "Typing {n} characters on the device."
 msgstr "Mengetik {n} karakter di perangkat."
 
-#: apps/desktop/src/main.rs:3343
+#: apps/desktop/src/main.rs:3383
 msgid "The PC clipboard has no text."
 msgstr "Clipboard PC tidak berisi teks."
 
-#: apps/desktop/src/main.rs:3381
+#: apps/desktop/src/main.rs:3421
 msgid "The chosen encoder failed; now using {using}. Your choice is kept."
 msgstr "Encoder pilihan gagal, sekarang pakai {using}. Pilihanmu tetap disimpan."
 
-#: apps/desktop/src/main.rs:3392
+#: apps/desktop/src/main.rs:3432
 msgid "Open Lemrinux"
 msgstr "Buka Lemrinux"
 
-#: apps/desktop/src/main.rs:3486
+#: apps/desktop/src/main.rs:3526
 msgid "Checking for updates…"
 msgstr "Memeriksa pembaruan…"
 
-#: apps/desktop/src/main.rs:3496
+#: apps/desktop/src/main.rs:3536
 msgid "Lemrinux is up to date."
 msgstr "Lemrinux sudah versi terbaru."
 
-#: apps/desktop/src/main.rs:3507
+#: apps/desktop/src/main.rs:3547
 msgid "Channel switch: v{v}"
 msgstr "Ganti channel: v{v}"
 
-#: apps/desktop/src/main.rs:3509
+#: apps/desktop/src/main.rs:3549
 msgid "New version available: v{v}"
 msgstr "Versi baru tersedia: v{v}"
 
-#: apps/desktop/src/main.rs:3516
+#: apps/desktop/src/main.rs:3556
 msgid "Lemrinux v{v} is available. Open Settings › Updates."
 msgstr "Lemrinux v{v} tersedia. Buka Pengaturan › Pembaruan."
 
-#: apps/desktop/src/main.rs:3524
+#: apps/desktop/src/main.rs:3564
 msgid "Could not check: {e}"
 msgstr "Tidak bisa memeriksa: {e}"
 
-#: apps/desktop/src/main.rs:3558
+#: apps/desktop/src/main.rs:3598
 msgid "Installing v{v} with APT…"
 msgstr "Memasang v{v} dengan APT…"
 
-#: apps/desktop/src/main.rs:3577
+#: apps/desktop/src/main.rs:3617
 msgid "Update failed: {e}"
 msgstr "Pembaruan gagal: {e}"
 
-#: apps/desktop/src/main.rs:3605
+#: apps/desktop/src/main.rs:3645
 msgid "Failed: {e}"
 msgstr "Gagal: {e}"
 
-#: apps/desktop/src/main.rs:3611
+#: apps/desktop/src/main.rs:3651
 msgid "Downloading {_0}…"
 msgstr "Mengunduh {_0}…"
 
-#: apps/desktop/src/main.rs:3803
+#: apps/desktop/src/main.rs:3843
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr "Pilih iPhone atau iPad dulu. Colok pakai kabel dan buka kuncinya; perangkat muncul di daftar."
 
-#: apps/desktop/src/main.rs:3838
+#: apps/desktop/src/main.rs:3878
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr "{name} belum tersambung. Colokkan kabel (atau sambungkan ke Wi-Fi yang sama), buka kunci, lalu tekan Mulai."
 
-#: apps/desktop/src/main.rs:3910
+#: apps/desktop/src/main.rs:3950
 msgid "Restarting the Lemrinux service…"
 msgstr "Memulai ulang layanan Lemrinux…"
 
-#: apps/desktop/src/main.rs:3928
+#: apps/desktop/src/main.rs:3968
 msgid "Restarting the connection…"
 msgstr "Memulai ulang koneksi…"
 
-#: apps/desktop/src/main.rs:4007
+#: apps/desktop/src/main.rs:4047
 msgid "Applying the Android settings…"
 msgstr "Menerapkan pengaturan Android…"
 
-#: apps/desktop/src/main.rs:4200
+#: apps/desktop/src/main.rs:4240
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr "Gagal memasang adb. Cek internet lalu coba lagi."
 
-#: apps/desktop/src/main.rs:4500
+#: apps/desktop/src/main.rs:4540
 msgid "The mode was not saved, try again."
 msgstr "Mode belum tersimpan, coba lagi."
 
-#: apps/desktop/src/main.rs:4521
+#: apps/desktop/src/main.rs:4561
 msgid "Switching to Wi-Fi…"
 msgstr "Beralih ke Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4523
+#: apps/desktop/src/main.rs:4563
 msgid "Switching to the cable…"
 msgstr "Beralih ke kabel…"
 
-#: apps/desktop/src/main.rs:4537
+#: apps/desktop/src/main.rs:4577
 msgid "The connection could not be changed, try again."
 msgstr "Sambungan belum bisa diganti, coba lagi."
 
-#: apps/desktop/src/main.rs:4624
+#: apps/desktop/src/main.rs:4664
 msgid "Setting up Wi-Fi…"
 msgstr "Menyiapkan Wi-Fi…"
 
-#: apps/desktop/src/main.rs:4626
+#: apps/desktop/src/main.rs:4666
 msgid "Checking drivers…"
 msgstr "Memeriksa driver…"
 
-#: apps/desktop/src/main.rs:4641
+#: apps/desktop/src/main.rs:4681
 msgid "The backend did not answer."
 msgstr "Backend tidak menjawab."
 
-#: apps/desktop/src/main.rs:4652
+#: apps/desktop/src/main.rs:4692
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr "Wi-Fi siap. Sekarang bisa tanpa kabel."
 
-#: apps/desktop/src/main.rs:4654
+#: apps/desktop/src/main.rs:4694
 msgid "Wi-Fi could not be set up."
 msgstr "Wi-Fi belum bisa disiapkan."
 
-#: apps/desktop/src/main.rs:4661
+#: apps/desktop/src/main.rs:4701
 msgid "Drivers checked."
 msgstr "Driver sudah diperiksa."
 
-#: apps/desktop/src/main.rs:4793
+#: apps/desktop/src/main.rs:4833
 msgid "Nothing was copied on the phone."
 msgstr "Tidak ada yang tersalin di HP."
 
-#: apps/desktop/src/main.rs:4795
+#: apps/desktop/src/main.rs:4835
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr "Tersalin dari HP. Tempel di PC dengan Ctrl+V."
 
-#: apps/desktop/src/main.rs:4919
+#: apps/desktop/src/main.rs:4959
 msgid "Unlocking the device…"
 msgstr "Membuka kunci perangkat…"
 
-#: apps/desktop/src/main.rs:5257
+#: apps/desktop/src/main.rs:5297
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr "Belum ada gambar dari iPhone/iPad. Buka kunci perangkat lalu tekan Mulai ulang. Kalau tetap kosong, kirim log (Pengaturan › Tentang › Buka folder log)."
 
-#: apps/desktop/src/main.rs:5271
+#: apps/desktop/src/main.rs:5311
 msgid "sound"
 msgstr "suara"
 
@@ -2372,3 +2464,7 @@ msgstr "Kiri"
 #. added by hand
 msgid "Right"
 msgstr "Kanan"
+
+#. added by hand
+msgid "File Sharing apps"
+msgstr "Aplikasi berbagi file"

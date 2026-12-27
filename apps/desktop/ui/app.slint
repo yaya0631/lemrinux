@@ -3409,7 +3409,7 @@ export component AppWindow inherits Window {
             launch(i, where) => { root.android-app-launch(i, where); }
             close => { root.android-apps-close(); }
         }
-        // iPhone/iPad: pick the app that receives the dropped files.
+        // iPhone/iPad: pick the app that receives the dropped files and folders.
         AppLauncher {
             x: root.launcher-x;
             y: root.launcher-y;
@@ -3451,7 +3451,7 @@ export component AppWindow inherits Window {
                     horizontal-alignment: center;
                 }
                 Text {
-                    text: root.drop-ok ? I18n.t("Drop to send files and folders") : root.drop-apple ? I18n.t("Sending files needs Apple Driver mode") : I18n.t("No Android phone is being mirrored");
+                    text: root.drop-ok ? I18n.t("Drop to send files and folders") : root.drop-apple ? I18n.t("Sending files and folders needs Apple Driver mode") : I18n.t("No Android phone is being mirrored");
                     font-size: 16px;
                     font-weight: 700;
                     color: Theme.text;
@@ -3460,7 +3460,7 @@ export component AppWindow inherits Window {
                 }
                 Text {
                     text: root.drop-apple
-                        ? (root.drop-ok ? I18n.t("Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The file also shows in Files › On My iPhone.")
+                        ? (root.drop-ok ? I18n.t("Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The files and folders go to its folder and show in Files › On My iPhone.")
                                         : I18n.t("Lemrinux Studio replaces Apple's USB driver, so it cannot send files. Switch to Apple Driver in Settings."))
                         : root.drop-ok
                             ? (root.drawer-files

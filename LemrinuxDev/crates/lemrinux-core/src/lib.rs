@@ -4,6 +4,7 @@
 use std::path::{Path, PathBuf};
 
 pub mod api;
+pub mod files;
 pub mod nal;
 pub mod source;
 pub mod stream;

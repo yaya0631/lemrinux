@@ -20,6 +20,7 @@ receiver over Wi-Fi, using Linux's own stacks:
 | DDI download (`ddi.rs`) | Implemented | Unit tests with a fake `curl`; real download endpoints not contacted in CI |
 | AirPlay receiver (`lemrinux-airplay`) | Implemented; works end to end with the simulator | Verified on Linux Mint (X11, Intel i965): video, sound, rotation and restart with `airplay_sim.py`. CI replays a recorded H.264 clip through the receiver (`--replay`). No real iPhone/iPad tried |
 | Apple Driver mode over USB | Implemented, experimental, **untested on real iOS hardware** | Unit tests against a fake usbmuxd daemon |
+| iPhone/iPad Files drawer, uploads and drag-and-drop (`lemrinux-apple::files`) | Implemented, experimental, **untested on real iOS hardware** | Unit tests with a deterministic fake `FilesBackend`/AFC transport: virtual File Sharing app root, HouseArrest/AFC error classification, recursive folder upload, merge/collision naming, skipped special files, per-item failures, fatal stop, cancel cleanup; desktop tests cover iOS guidance, result messages and drop helpers. No physical iPhone/iPad was available |
 | Lemrinux Studio over USB (USB Direct) | Implemented, experimental, **untested on real iOS hardware** | Unit tests (`configs_of`, open/claim retries, diagnostic switches, serial/errno mapping) against fake devices; tester switches exist to collect data from a real device (see below) |
 | VAAPI hardware decode (`lemrinux-video`) | Implemented (H.264 always; H.265 only with a VAAPI HEVC Main profile) | **VAAPI H.264 confirmed on Linux Mint with an Intel i965 GPU** (`decoder H264 ... VAAPI hardware`, 720p60 AirPlay). That driver did not offer HEVC. CI has no `/dev/dri`, so it only checks the software fallback |
 | CPU frame-threaded decode | Implemented (`LEMRINUX_DECODE_THREADS=1` keeps the old single thread) | Measured on Mint (i5-3337U, 4 logical CPUs) with VAAPI disabled on the 1170x2532 60 fps `clip.ts`: default `frame-threaded x4` averaged 54.0 fps decoded / 53.5 fps presented vs 48.4 / 48.4 for `LEMRINUX_DECODE_THREADS=1` (sender paced 1200 frames in 22.5 s = ~53 fps, so not a 60 fps measurement); x2 51.9/51.5, auto x5 51.2/50.6. Latency was not instrumented (theoretical threads-1 frames ≈ 50 ms at x4/60 fps). See `docs/linux-mint-verification-report.md` |
@@ -28,6 +29,37 @@ There was no iPhone/iPad available while the Linux port was written. Treat USB A
 modes as experimental until verified on a real device. The Mint check above used the
 simulator for AirPlay, so it proves the receiver and the Linux decode/present path, not
 AirPlay against iOS or any USB path.
+
+## Files on iPhone / iPad
+
+The **Files** drawer and drag-and-drop work on iPhone/iPad in **Apple Driver mode** over
+the same `usbmuxd` connection as mirroring (see [docs/linux-files.md](linux-files.md) for
+the full workflow shared with Android). iOS has no general shared storage for USB tools;
+this port uses **File Sharing** (`house_arrest`'s vend-documents service plus AFC):
+
+- `/` is a virtual list of installed apps that share their `Documents` folder
+  (`UIFileSharingEnabled`); `/AppName` is that app's `Documents` folder and `/AppName/...`
+  is nested inside it. App display names resolve to bundle ids; path separators,
+  control characters and outer dots are sanitized, and duplicate names get ` (2)`, ...
+  deterministically.
+- Inside an app folder, the drawer and dropped batches support recursive folder upload
+  with a local pre-scan for file/folder/byte totals, streaming chunks, progress, cancel
+  (removes the half-sent remote file), merge-existing-folders, collision-safe naming
+  (`name (1)`, `Folder (1)`), skipping symlinks/special files/cycles, continuing past
+  per-item failures, stopping on fatal errors, and combined result messages. **Copy to
+  PC** saves to `~/Downloads/phonescreen`.
+- The app-list root `/` is read-only: Upload, New folder and Delete are disabled there
+  and guarded with a message to open an app folder first.
+- iOS restrictions have their own explanations (the equivalent of Android's
+  `Android/data` note): other app containers and system folders are private to iOS and
+  only an app's shared Documents folder can be opened/changed; an app that does not
+  share files (`UIFileSharingEnabled` absent, or removed/uninstalled) is named as such;
+  a locked/untrusted/disconnected device explains Trust and Apple Driver mode; a write
+  denial inside an app folder explains the File Sharing boundary. Dropping at the root or
+  picking an app without File Sharing never shows a generic "permission denied".
+- **Verification caveat:** there was no physical iPhone/iPad for this work. Everything is
+  verified through unit tests and deterministic fake-backend/fixture tests (plus Slint/CI
+  compilation); real HouseArrest/AFC behavior on iOS hardware remains to be confirmed.
 
 ## Packages
 
@@ -353,6 +385,10 @@ cargo test -p lemrinux-core -p lemrinux-video -p lemrinux-airplay -p lemrinux-ap
 cargo test -p lemrinux-app
 python3 -m py_compile LemrinuxDev/tooling/dev/airplay_sim.py
 ```
+
+The iPhone/iPad Files backend tests in `lemrinux-apple` use a fake `FilesBackend` and do
+not touch real iOS hardware; desktop `lemrinux-app` tests cover the iOS error/guidance
+and drop result text. No physical iPhone/iPad verification exists for these paths.
 
 On CI, `.github/workflows/linux-app.yml` installs the packages above, builds
 `libplayfair.so` and runs those tests on Ubuntu 24.04.

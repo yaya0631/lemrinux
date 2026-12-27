@@ -9,4 +9,5 @@ description = "Lemrinux Android: ADB host protocol client, device discovery and 
 # Portable core: std plus `log`, no platform code except the
 # small adb server launcher in adb.rs.
 [dependencies]
+lemrinux-core = { path = "../lemrinux-core" }
 log = { workspace = true }

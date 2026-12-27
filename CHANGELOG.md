@@ -4,6 +4,64 @@ Release notes for Lemrinux on Linux are published on the
 [Releases](https://github.com/yaya0631/lemrinux/releases) page. Every release
 follows the [update and release checklist](docs/updates.md).
 
+## 2.7.0 (Linux release — 27 December 2026)
+
+Lemrinux 2.7.0 brings the Android Files workflow to iPhone and iPad in
+Apple Driver mode: browse each File Sharing app's shared `Documents` folder,
+copy files to the PC, upload files or whole folder trees, and drop batches
+from the desktop with the same collision-safe naming, progress, cancellation
+and result reporting as Android. This Apple path is experimental and has been
+verified with unit tests and fake backends only, because no physical
+iPhone/iPad was available.
+
+### Added
+
+- **iPhone/iPad Files drawer and uploads (experimental)**: the Files drawer
+  serves ready iPhone/iPad devices in Apple Driver mode. `/` lists installed
+  File Sharing apps (`house_arrest`/AFC; `UIFileSharingEnabled`), each app
+  folder is its shared `Documents` folder, and uploads, new folders, delete and
+  copy-to-PC work inside an app folder. Recursive folder uploads use a local
+  pre-scan for file/folder/byte totals, streaming progress, merge-existing
+  folders, collision-safe `name (1)` / `Folder (1)` naming, skipped
+  symlinks/special files/cycles, per-item failure continuation, fatal-stop
+  handling, cancellation that removes the partial remote file, and combined
+  result messages. The app-list root is read-only.
+- **iPhone/iPad drag-and-drop batches (experimental)**: dropping files and
+  folders with the drawer closed opens the File Sharing app picker once and
+  uploads the whole batch recursively into the chosen app, with one progress
+  pill and combined result toast. Lemrinux Studio (USB Direct) remains unable
+  to send files.
+- **iOS restriction guidance**: private app containers, apps without File
+  Sharing, locked/untrusted/disconnected devices, read-only app-list root and
+  write denials get dedicated explanations instead of generic permission
+  errors or Android-specific wording.
+- **Shared file/upload model**: common `Entry`, `UploadProgress`,
+  `UploadFailure`, `UploadSummary` and `TransferError` types live in
+  `lemrinux-core::files`; the Android and Apple backends share them.
+
+### Changed
+
+- The Files drawer is target-aware: Apple devices open at the virtual app-list
+  root while Android devices keep `/sdcard`; Apple root actions are disabled
+  and guarded, and the Apple rail Files action is enabled only for ready/live
+  devices.
+- README, `docs/linux-files.md` and `docs/linux-apple.md` document the
+  iPhone/iPad workflow, restrictions and the manual hardware test checklist;
+  `docs/updates.md` records that older AppImages without embedded update
+  information require a one-time manual install.
+
+### Verification
+
+- `cargo test --workspace` and `bash scripts/check-release-metadata.sh v2.7.0`
+  pass, and the AppImage, Debian package and portable tarball build with the
+  embedded `gh-releases-zsync` update information and matching `.zsync` asset.
+- Unit tests and deterministic fake-backend/fixture tests cover the Apple Files
+  backend (virtual app root, restriction/error classification, recursion,
+  merge/collision naming, skipped items, partial/fatal/cancel) and desktop iOS
+  guidance, drop and result messages. **No physical iPhone/iPad verification
+  was available**; real HouseArrest/AFC behavior on iOS hardware remains to be
+  tested using the manual checklist.
+
 ## 2.6.1 (Linux release — 27 December 2026)
 
 Lemrinux 2.6.1 makes the signed APT repository available through an official

@@ -2958,7 +2958,7 @@ fn rail_refresh(ui: &AppWindow) {
             },
             state: state.into(),
             selected: false,
-            files: false,
+            files: matches!(state, "ready" | "live"),
             pop: false,
         });
         keys.push(key);
@@ -3010,10 +3010,13 @@ fn rail_pick(ui: &AppWindow, i: i32) {
     };
     APP.with_borrow_mut(|a| a.rail_sel = Some(key.clone()));
     let remember = ui.get_prefs().remember_platform;
+    let keep_files = ui.get_drawer_files();
     if let Some(id) = key.strip_prefix("i:") {
-        ui.set_drawer_files(false);
         ui.set_drawer_screen(false);
-        ui.invoke_panel_toggled(false);
+        if !keep_files {
+            ui.set_drawer_files(false);
+            ui.invoke_panel_toggled(false);
+        }
         if ui.get_screen().as_str() != "apple" {
             if !android_park(true) {
                 android_stop(ui);
@@ -3023,6 +3026,9 @@ fn rail_pick(ui: &AppWindow, i: i32) {
         // Straight to the device: its session (if any) shows at once.
         apple::engine().show(Some(id.to_string()));
         ui.invoke_apple_pick(id.into());
+        if keep_files {
+            files_show_selected(ui);
+        }
     } else {
         if ui.get_screen().as_str() != "android" {
             if apple::in_use() {
@@ -3043,17 +3049,51 @@ fn rail_pick(ui: &AppWindow, i: i32) {
     rail_refresh(ui);
 }
 
-/// Shows the selected Android phone in the Files drawer; false (and a
-/// toast) when no ready phone is selected.
+/// Shows the selected device in the Files drawer; false (and a toast) when
+/// no ready phone is selected.
 fn files_show_selected(ui: &AppWindow) -> bool {
     use lemrinux_android::discovery::Readiness;
+    let selected = APP.with_borrow(|a| a.rail_sel.clone());
+    if let Some(id) = selected.as_deref().and_then(|k| k.strip_prefix("i:")) {
+        let row = ui
+            .get_apple_devices()
+            .iter()
+            .find(|r| r.id.as_str() == id)
+            .map(|r| (r.state.to_string(), r.title.to_string()));
+        let ready = row
+            .as_ref()
+            .is_some_and(|(state, _)| matches!(state.as_str(), "ready" | "live"));
+        if !ready {
+            show_toast(
+                ui,
+                i18n::tr("Pick a ready iPhone/iPad in Apple Driver mode first."),
+            );
+            return false;
+        }
+        let name = row
+            .map(|(_, title)| title)
+            .filter(|n| !n.is_empty())
+            .unwrap_or_else(|| id.to_string());
+        filewin::show(
+            ui,
+            filewin::FileArgs {
+                target: filewin::FileTarget::Apple {
+                    udid: id.to_string(),
+                },
+                device: name,
+            },
+        );
+        return true;
+    }
     match rail_android().filter(|d| d.readiness == Readiness::Ready) {
         Some(d) => {
             filewin::show(
                 ui,
                 filewin::FileArgs {
-                    serial: d.primary.serial.clone(),
-                    transport_id: d.primary.transport_id,
+                    target: filewin::FileTarget::Android {
+                        serial: d.primary.serial.clone(),
+                        transport_id: d.primary.transport_id,
+                    },
                     device: d.name.display.clone(),
                 },
             );

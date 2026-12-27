@@ -6,8 +6,8 @@ the bottom is mandatory for every future change.
 
 ## Channels and release feed
 
-- **Stable** follows final GitHub releases (`v2.6.1` and later tags).
-- **Beta** follows prereleases (`v2.6.1-beta.1`). Prereleases are marked as
+- **Stable** follows final GitHub releases (`v2.7.0` and later tags).
+- **Beta** follows prereleases (`v2.7.0-beta.1`). Prereleases are marked as
   GitHub pre-releases and tagged with a SemVer prerelease suffix.
 - The app reads `https://api.github.com/repos/yaya0631/lemrinux/releases`
   only when the user checks or at startup when "Check at start" is enabled.
@@ -46,6 +46,14 @@ and the `.zsync` asset enables delta updates.
 update information and `.zsync` metadata, and fails if either is missing.
 The release workflow installs `zsync`, fetches the pinned tool, runs the build
 and verifies the embedded update information before uploading assets.
+
+AppImages from the final v2.6.1 build onward embed this update information;
+the v2.6.0 AppImage and the initial v2.6.1 build published before `ce0090f`
+did not, so Gear Lever/AppImageUpdate installations of those builds require a
+one-time manual install of a newer AppImage before automatic updates work.
+Never move or reuse a published release tag or replace its assets after
+publication: publish any post-release fix as a new version and tag so update
+clients see a new release consistently.
 
 ## Debian package and signed APT repository
 

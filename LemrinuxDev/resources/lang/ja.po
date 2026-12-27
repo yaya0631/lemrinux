@@ -1314,16 +1314,16 @@ msgid "Drop to send files and folders"
 msgstr ""
 
 #: apps/desktop/ui/app.slint:3454
-msgid "Sending files needs Apple Driver mode"
-msgstr "ファイル送信には Apple Driver モードが必要です"
+msgid "Sending files and folders needs Apple Driver mode"
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3454
 msgid "No Android phone is being mirrored"
 msgstr "ミラーリング中の Android スマホがありません"
 
 #: apps/desktop/ui/app.slint:3463
-msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The file also shows in Files › On My iPhone."
-msgstr "次に iPhone/iPad でアプリ（例: VLC、Documents）を選んでください。ファイルは「ファイル」›「この iPhone 内」にも表示されます。"
+msgid "Then pick the app on the iPhone/iPad (e.g. VLC, Documents). The files and folders go to its folder and show in Files › On My iPhone."
+msgstr ""
 
 #: apps/desktop/ui/app.slint:3464
 msgid "Lemrinux Studio replaces Apple's USB driver, so it cannot send files. Switch to Apple Driver in Settings."
@@ -1405,83 +1405,99 @@ msgstr "ファイル · 近日公開"
 msgid "Connect a device"
 msgstr "デバイスを接続"
 
-#: apps/desktop/ui/filewin.slint:120
+#: apps/desktop/ui/filewin.slint:129
 msgid "Up one folder"
 msgstr "上のフォルダへ"
 
-#: apps/desktop/ui/filewin.slint:121
+#: apps/desktop/ui/filewin.slint:130
 msgid "Refresh"
 msgstr "更新"
 
-#: apps/desktop/ui/filewin.slint:138
+#: apps/desktop/ui/filewin.slint:147
 msgid "Close files"
 msgstr "ファイルを閉じる"
 
-#: apps/desktop/ui/filewin.slint:151
+#: apps/desktop/ui/filewin.slint:160
 msgid "Upload"
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:154
+#: apps/desktop/ui/filewin.slint:164
 msgid "New folder"
 msgstr "新しいフォルダ"
 
-#: apps/desktop/ui/filewin.slint:157
+#: apps/desktop/ui/filewin.slint:167
 msgid "Copy to PC"
 msgstr "PC にコピー"
 
-#: apps/desktop/ui/filewin.slint:163
+#: apps/desktop/ui/filewin.slint:173
 msgid "Delete"
 msgstr "削除"
 
-#: apps/desktop/ui/filewin.slint:222
+#: apps/desktop/ui/filewin.slint:232
 msgid "Hidden files"
 msgstr "隠しファイル"
 
-#: apps/desktop/ui/filewin.slint:225
+#: apps/desktop/ui/filewin.slint:235
 msgid "PC download folder"
 msgstr "PC のダウンロードフォルダ"
 
-#: apps/desktop/ui/filewin.slint:251
+#: apps/desktop/ui/filewin.slint:261
 msgid "Reading the folderâ€¦"
 msgstr "フォルダを読み取り中…"
 
-#: apps/desktop/ui/filewin.slint:253
+#: apps/desktop/ui/filewin.slint:264
+msgid "No app shares files yet. Install an app with File Sharing (like VLC or Documents), then Refresh."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:266
+msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:267
 msgid "This folder is empty. Use Upload, or drag files and folders here, to send them into this folder on the phone."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:273
+#: apps/desktop/ui/filewin.slint:287
 msgid "Double-click a folder to open it, a file to copy it to the PC. Use Upload or drag files and folders here to send them into this folder."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:335
+#: apps/desktop/ui/filewin.slint:349
 msgid "Delete \""
 msgstr "「"
 
-#: apps/desktop/ui/filewin.slint:336
+#: apps/desktop/ui/filewin.slint:350
+msgid "\" from the iPhone/iPad? This cannot be undone."
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:351
 msgid "\" from the phone? This cannot be undone."
 msgstr "」をスマホから削除しますか？この操作は取り消せません。"
 
-#: apps/desktop/ui/filewin.slint:342
+#: apps/desktop/ui/filewin.slint:357
 msgid "New folder name"
 msgstr "新しいフォルダ名"
 
-#: apps/desktop/ui/filewin.slint:347
+#: apps/desktop/ui/filewin.slint:362
+msgid "Upload into this folder on the iPhone/iPad:"
+msgstr ""
+
+#: apps/desktop/ui/filewin.slint:363
 msgid "Upload into this folder on the phone:"
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:359
+#: apps/desktop/ui/filewin.slint:375
 msgid "Folders are sent with everything inside them. Existing folders are merged; existing files are kept and the new copy gets \" (1)\" in its name."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:386
+#: apps/desktop/ui/filewin.slint:402
 msgid "Files..."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:392
+#: apps/desktop/ui/filewin.slint:408
 msgid "Folder..."
 msgstr ""
 
-#: apps/desktop/ui/filewin.slint:403
+#: apps/desktop/ui/filewin.slint:419
 msgid "Create"
 msgstr "作成"
 
@@ -1513,200 +1529,272 @@ msgstr "スマホの画面を表示できませんでした: {e}"
 msgid "The app could not open on a virtual display (Android 10+): {e}"
 msgstr "仮想ディスプレイでアプリを開けませんでした (Android 10+): {e}"
 
-#: apps/desktop/src/filedrop.rs:91
+#: apps/desktop/src/filedrop.rs:94
 msgid "Sending {name} ({done}/{total})…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:98
+#: apps/desktop/src/filedrop.rs:101
 msgid "Sending {name}…"
 msgstr "{name} を送信中…"
 
-#: apps/desktop/src/filedrop.rs:115
-msgid "Could not send {name}: {why}"
+#: apps/desktop/src/filedrop.rs:113
+msgid "Sending to {app} ({done}/{total})…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:118
-msgid "Upload cancelled."
+#: apps/desktop/src/filedrop.rs:120
+msgid "Sending to {app}…"
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:126
-msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:136
-msgid "Could not send {name}: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:144
-msgid "Nothing to upload: {n} item(s) skipped."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:146
-msgid "Nothing to upload: the folder already exists on the phone."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:165
-msgid "Saved on {device} › {folder}: {saved}"
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:172
-msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
-msgstr ""
-
-#: apps/desktop/src/filedrop.rs:183
+#: apps/desktop/src/filedrop.rs:131
 msgid "{n} item(s) skipped."
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:261
-msgid "Installing {name}…"
-msgstr "{name} をインストール中…"
-
-#: apps/desktop/src/filedrop.rs:282
-msgid "{name} is installed on {device}."
-msgstr "{name} は {device} にインストールされました。"
-
-#: apps/desktop/src/filedrop.rs:293
-msgid "{name} was not installed: {why}"
-msgstr "{name} はインストールされませんでした: {why}"
-
-#: apps/desktop/src/filedrop.rs:300
-msgid "{name} was not installed: {e}"
-msgstr "{name} はインストールされませんでした: {e}"
-
-#: apps/desktop/src/filedrop.rs:403
-msgid "Start mirroring an Android phone first, then drop files and folders here."
+#: apps/desktop/src/filedrop.rs:139
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {app})."
 msgstr ""
 
-#: apps/desktop/src/filedrop.rs:500
-msgid "Send {n} file(s) to an app on the iPhone/iPad"
-msgstr "{n} 個のファイルを iPhone/iPad のアプリに送信"
-
-#: apps/desktop/src/filedrop.rs:508
-msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
-msgstr "iPhone/iPad のアプリを読み取れませんでした。デバイスが Apple Driver モードで接続され、「信頼」されているか確認してください。"
-
-#: apps/desktop/src/filedrop.rs:515
-msgid "Sending files to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
-msgstr "iPhone/iPad へのファイル送信には Apple Driver モードが必要です（Lemrinux Studio ではできません）。"
-
-#: apps/desktop/src/filedrop.rs:520
-msgid "Folders cannot be sent yet: drop the files."
-msgstr "フォルダはまだ送れません: ファイルをドロップしてください。"
-
-#: apps/desktop/src/filedrop.rs:534
-msgid "Reading the iPhone/iPad apps…"
-msgstr "iPhone/iPad のアプリを読み取り中…"
-
-#: apps/desktop/src/filedrop.rs:559
-msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
-msgstr "ファイルを受け取れるアプリがありません（ファイル共有）。App Store から VLC や Documents などをインストールしてください。"
-
-#: apps/desktop/src/filedrop.rs:561
-msgid "Pick an app: the files go to its folder and show in Files › On My iPhone."
-msgstr "アプリを選んでください: ファイルはそのアプリのフォルダに入り、「ファイル」›「この iPhone 内」にも表示されます。"
-
-#: apps/desktop/src/filedrop.rs:595
-msgid "Sending {name} to {app} ({k}/{total})…"
-msgstr "{name} を {app} に送信中 ({k}/{total})…"
-
-#: apps/desktop/src/filedrop.rs:610
-msgid "{sent} file(s) sent to {app}. Open {app} or Files › On My iPhone."
-msgstr "{sent} 個のファイルを {app} に送りました。{app} か「ファイル」›「この iPhone 内」で開いてください。"
-
-#: apps/desktop/src/filedrop.rs:616
-msgid "{sent} of {total} file(s) sent to {app}. {last_error}"
-msgstr "{total} 個中 {sent} 個を {app} に送りました。{last_error}"
-
-#: apps/desktop/src/filewin.rs:364
-msgid "Android does not allow opening this folder."
-msgstr "Android ではこのフォルダを開けません。"
-
-#: apps/desktop/src/filewin.rs:366
-msgid "The phone is not connected. Connect it again, then Refresh."
-msgstr "スマホが接続されていません。再度接続してから「更新」を押してください。"
-
-#: apps/desktop/src/filewin.rs:368
-msgid "Failed"
-msgstr "失敗"
-
-#: apps/desktop/src/filewin.rs:402
-msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
+#: apps/desktop/src/filedrop.rs:147
+msgid "Could not send to {app}: {why}"
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:427
-msgid "Android does not allow changing this folder."
+#: apps/desktop/src/filedrop.rs:152
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {app}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:441
-msgid "The phone does not allow writing to this folder."
+#: apps/desktop/src/filedrop.rs:159
+msgid "Upload cancelled."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:486
-msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
+#: apps/desktop/src/filedrop.rs:168
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}; {failed} failed: {detail}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:491
-msgid "Could not upload to {dir}: {why}"
+#: apps/desktop/src/filedrop.rs:177
+msgid "Could not send to {app}: {failed} item(s) failed ({detail})."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:496
-msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:517
-msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:522
-msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
-msgstr ""
-
-#: apps/desktop/src/filewin.rs:531
+#: apps/desktop/src/filedrop.rs:187
 msgid "Nothing to upload."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:537
+#: apps/desktop/src/filedrop.rs:195
+msgid "{saved} sent to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:201
+msgid "Sent {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:207
+msgid "Sent {files} file(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:213
+msgid "Sent {files} file(s) and {dirs} folder(s) to {app}. Open {app} or Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:236
+msgid "Could not send {name}: {why}"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:247
+msgid "Saved {files} file(s) and {dirs} folder(s) on {device} › {folder}, but {failed} failed: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:257
+msgid "Could not send {name}: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:265
+msgid "Nothing to upload: {n} item(s) skipped."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:267
+msgid "Nothing to upload: the folder already exists on the phone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:286
+msgid "Saved on {device} › {folder}: {saved}"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:293
+msgid "Saved on {device} › {folder}: {saved} ({files} file(s), {dirs} folder(s))."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:375
+msgid "Installing {name}…"
+msgstr "{name} をインストール中…"
+
+#: apps/desktop/src/filedrop.rs:396
+msgid "{name} is installed on {device}."
+msgstr "{name} は {device} にインストールされました。"
+
+#: apps/desktop/src/filedrop.rs:407
+msgid "{name} was not installed: {why}"
+msgstr "{name} はインストールされませんでした: {why}"
+
+#: apps/desktop/src/filedrop.rs:414
+msgid "{name} was not installed: {e}"
+msgstr "{name} はインストールされませんでした: {e}"
+
+#: apps/desktop/src/filedrop.rs:515
+msgid "Start mirroring an Android phone first, then drop files and folders here."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:585
+msgid "Send {n} item(s) to an app on the iPhone/iPad"
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:593
+msgid "Could not read the iPhone/iPad apps. Check that the device is connected in Apple Driver mode and trusted."
+msgstr "iPhone/iPad のアプリを読み取れませんでした。デバイスが Apple Driver モードで接続され、「信頼」されているか確認してください。"
+
+#: apps/desktop/src/filedrop.rs:604
+msgid "Sending files and folders to an iPhone/iPad needs Apple Driver mode (Lemrinux Studio cannot)."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:620
+msgid "Reading the iPhone/iPad apps…"
+msgstr "iPhone/iPad のアプリを読み取り中…"
+
+#: apps/desktop/src/filedrop.rs:645
+msgid "No app accepts files (File Sharing). Install e.g. VLC or Documents from the App Store."
+msgstr "ファイルを受け取れるアプリがありません（ファイル共有）。App Store から VLC や Documents などをインストールしてください。"
+
+#: apps/desktop/src/filedrop.rs:647
+msgid "Pick an app: the files and folders go to its Documents folder and show in Files › On My iPhone."
+msgstr ""
+
+#: apps/desktop/src/filedrop.rs:676
+msgid "The iPhone/iPad is not connected. Connect it in Apple Driver mode, unlock it and tap Trust, then try again."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:553
+msgid "Android does not allow opening this folder."
+msgstr "Android ではこのフォルダを開けません。"
+
+#: apps/desktop/src/filewin.rs:555
+msgid "The phone is not connected. Connect it again, then Refresh."
+msgstr "スマホが接続されていません。再度接続してから「更新」を押してください。"
+
+#: apps/desktop/src/filewin.rs:557
+msgid "Failed"
+msgstr "失敗"
+
+#: apps/desktop/src/filewin.rs:591
+msgid "Android 11 and newer do not let USB tools write to Android/data or Android/obb, even with full access. Upload there works on Android 10 or older, on a rooted phone with adb root, or in folders the phone lets Lemrinux open."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:616
+msgid "Android does not allow changing this folder."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:630
+msgid "The phone does not allow writing to this folder."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:654
+msgid "iPhone and iPad keep other app containers and system folders private. Lemrinux can only open an app's shared Documents folder (File Sharing) in Apple Driver mode. Open the app folder here, or use an app that shares files, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:661
+msgid "This app does not share files with the computer. Only apps with File Sharing (like VLC or Documents) share their Documents folder; install one or pick another app, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:668
+msgid "The iPhone/iPad is not connected, is locked, or this computer is not trusted. Unlock it, tap Trust, reconnect it in Apple Driver mode, then Refresh."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:675
+msgid "The iPhone/iPad does not allow writing to this folder. iOS only lets Lemrinux change files inside an app's shared Documents folder (File Sharing)."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:710
+msgid "The app list is not a folder you can change. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:731
+msgid "The app list is not a folder you can upload to. Open an app folder first."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:791
+msgid "Upload stopped: {why} ({files} file(s) and {dirs} folder(s) were already sent to {dir})."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:796
+msgid "Could not upload to {dir}: {why}"
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:801
+msgid "Upload cancelled. {files} file(s) and {dirs} folder(s) were already sent to {dir}."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:822
+msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}; {failed} failed: {detail}."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:827
+msgid "Could not upload to {dir}: {failed} item(s) failed ({detail})."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:840
+msgid "Nothing to upload: the folder already exists on the iPhone/iPad."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:846
 msgid "Uploaded {name} to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:544
+#: apps/desktop/src/filewin.rs:853
 msgid "Uploaded {dirs} folder(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:546
+#: apps/desktop/src/filewin.rs:859
 msgid "Uploaded {files} file(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:548
+#: apps/desktop/src/filewin.rs:865
 msgid "Uploaded {files} file(s) and {dirs} folder(s) to {dir}."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:690
+#: apps/desktop/src/filewin.rs:997
 msgid "Copied to"
 msgstr "コピー先:"
 
-#: apps/desktop/src/filewin.rs:696
+#: apps/desktop/src/filewin.rs:1007
 msgid "Cancelled."
 msgstr "キャンセルされました。"
 
-#: apps/desktop/src/filewin.rs:882
+#: apps/desktop/src/filewin.rs:1223
 msgid "Deleted."
 msgstr "削除しました。"
 
-#: apps/desktop/src/filewin.rs:890
+#: apps/desktop/src/filewin.rs:1240
 msgid "That folder name cannot be used."
 msgstr "そのフォルダ名は使えません。"
 
-#: apps/desktop/src/filewin.rs:921
+#: apps/desktop/src/filewin.rs:1247
+msgid "Open an app folder first. The app list is not a folder you can change."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1282
+msgid "Open an app folder first. The app list is not a folder you can upload to."
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1287
 msgid "Open a folder on the phone first."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:932
+#: apps/desktop/src/filewin.rs:1298
 msgid "No file picker found. Install zenity (sudo apt install zenity), or drag and drop files and folders on the window."
 msgstr ""
 
-#: apps/desktop/src/filewin.rs:940
+#: apps/desktop/src/filewin.rs:1306
 msgid "Could not open the file picker: {e}"
+msgstr ""
+
+#: apps/desktop/src/filewin.rs:1371
+msgid "Open a File Sharing app folder first, then drop files or folders."
 msgstr ""
 
 #: apps/desktop/src/main.rs:491
@@ -2089,202 +2177,206 @@ msgstr "先にデバイスを選んでください。USB デバッグをオン�
 msgid "The scrcpy server file is missing ({e}). Reinstall Lemrinux."
 msgstr "scrcpy のサーバーファイルがありません ({e})。Lemrinux を再インストールしてください。"
 
-#: apps/desktop/src/main.rs:3063
+#: apps/desktop/src/main.rs:3069
+msgid "Pick a ready iPhone/iPad in Apple Driver mode first."
+msgstr ""
+
+#: apps/desktop/src/main.rs:3103
 msgid "Pick a ready Android phone first."
 msgstr "先に準備のできた Android スマホを選んでください。"
 
-#: apps/desktop/src/main.rs:3103
+#: apps/desktop/src/main.rs:3143
 msgid "The window did not open: {e}"
 msgstr "ウィンドウが開きませんでした: {e}"
 
-#: apps/desktop/src/main.rs:3203
+#: apps/desktop/src/main.rs:3243
 msgid "Mirroring failed: {_0}. Reconnect the cable or tap Allow on the phone, then Start again."
 msgstr "ミラーリングに失敗しました: {_0}。ケーブルをつなぎ直すか、スマホで「許可」をタップしてから、もう一度「開始」を押してください。"
 
-#: apps/desktop/src/main.rs:3204
+#: apps/desktop/src/main.rs:3244
 msgid "Retrying… ({_0})"
 msgstr "再試行中… ({_0})"
 
-#: apps/desktop/src/main.rs:3231
+#: apps/desktop/src/main.rs:3271
 msgid "Turn on mouse control on this phone"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3232
+#: apps/desktop/src/main.rs:3272
 msgid "Xiaomi, Redmi and POCO phones (MIUI / HyperOS) ignore the mouse and keyboard until you allow it: on the phone open Settings › Additional settings › Developer options and turn on \"USB debugging (Security settings)\" (it may ask for a Mi account and a SIM card). Then press Stop and Start again."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3233
+#: apps/desktop/src/main.rs:3273
 msgid "Open Developer options on the phone"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3255
+#: apps/desktop/src/main.rs:3295
 msgid "Ghost mode off"
 msgstr ""
 
-#: apps/desktop/src/main.rs:3268
+#: apps/desktop/src/main.rs:3308
 msgid "Ghost mode could not start."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3273
+#: apps/desktop/src/main.rs:3313
 msgid "Ghost mode: clicks go to the app behind. Press {key} again (or click the tray icon) to leave."
 msgstr ""
 
-#: apps/desktop/src/main.rs:3290
+#: apps/desktop/src/main.rs:3330
 msgid "This shortcut needs Apple Driver mode while mirroring."
 msgstr "このショートカットはミラーリング中の Apple Driver モードが必要です。"
 
-#: apps/desktop/src/main.rs:3297
+#: apps/desktop/src/main.rs:3337
 msgid "Sound on the PC: off (Alt+M)"
 msgstr "PC のサウンド: オフ (Alt+M)"
 
-#: apps/desktop/src/main.rs:3299
+#: apps/desktop/src/main.rs:3339
 msgid "Sound on the PC: on (Alt+M)"
 msgstr "PC のサウンド: オン (Alt+M)"
 
-#: apps/desktop/src/main.rs:3316
+#: apps/desktop/src/main.rs:3356
 msgid "Rotation: {label}"
 msgstr "回転: {label}"
 
-#: apps/desktop/src/main.rs:3332
+#: apps/desktop/src/main.rs:3372
 msgid "Copy history cleared. The next Alt+C starts fresh."
 msgstr "コピー履歴を消去しました。次の Alt+C から新しく始まります。"
 
-#: apps/desktop/src/main.rs:3341
+#: apps/desktop/src/main.rs:3381
 msgid "Typing {n} characters on the device."
 msgstr "デバイスに {n} 文字を入力中。"
 
-#: apps/desktop/src/main.rs:3343
+#: apps/desktop/src/main.rs:3383
 msgid "The PC clipboard has no text."
 msgstr "PC のクリップボードにテキストがありません。"
 
-#: apps/desktop/src/main.rs:3381
+#: apps/desktop/src/main.rs:3421
 msgid "The chosen encoder failed; now using {using}. Your choice is kept."
 msgstr "選んだエンコーダが失敗しました。今は {using} を使用しています。あなたの選択は保持されています。"
 
-#: apps/desktop/src/main.rs:3392
+#: apps/desktop/src/main.rs:3432
 msgid "Open Lemrinux"
 msgstr "Lemrinux を開く"
 
-#: apps/desktop/src/main.rs:3486
+#: apps/desktop/src/main.rs:3526
 msgid "Checking for updates…"
 msgstr "アップデートを確認中…"
 
-#: apps/desktop/src/main.rs:3496
+#: apps/desktop/src/main.rs:3536
 msgid "Lemrinux is up to date."
 msgstr "Lemrinux は最新です。"
 
-#: apps/desktop/src/main.rs:3507
+#: apps/desktop/src/main.rs:3547
 msgid "Channel switch: v{v}"
 msgstr "チャンネル切替: v{v}"
 
-#: apps/desktop/src/main.rs:3509
+#: apps/desktop/src/main.rs:3549
 msgid "New version available: v{v}"
 msgstr "新しいバージョンがあります: v{v}"
 
-#: apps/desktop/src/main.rs:3516
+#: apps/desktop/src/main.rs:3556
 msgid "Lemrinux v{v} is available. Open Settings › Updates."
 msgstr "Lemrinux v{v} があります。設定 › アップデート を開いてください。"
 
-#: apps/desktop/src/main.rs:3524
+#: apps/desktop/src/main.rs:3564
 msgid "Could not check: {e}"
 msgstr "確認できませんでした: {e}"
 
-#: apps/desktop/src/main.rs:3558
+#: apps/desktop/src/main.rs:3598
 msgid "Installing v{v} with APT…"
 msgstr "APT で v{v} をインストール中…"
 
-#: apps/desktop/src/main.rs:3577
+#: apps/desktop/src/main.rs:3617
 msgid "Update failed: {e}"
 msgstr "アップデートに失敗しました: {e}"
 
-#: apps/desktop/src/main.rs:3605
+#: apps/desktop/src/main.rs:3645
 msgid "Failed: {e}"
 msgstr "失敗: {e}"
 
-#: apps/desktop/src/main.rs:3611
+#: apps/desktop/src/main.rs:3651
 msgid "Downloading {_0}…"
 msgstr "{_0} をダウンロード中…"
 
-#: apps/desktop/src/main.rs:3803
+#: apps/desktop/src/main.rs:3843
 msgid "Pick an iPhone or iPad first. Plug it in with the cable and unlock it; it shows up in the list."
 msgstr "先に iPhone または iPad を選んでください。ケーブルで接続してロックを解除すると、一覧に表示されます。"
 
-#: apps/desktop/src/main.rs:3838
+#: apps/desktop/src/main.rs:3878
 msgid "{name} is not connected. Plug in the cable (or join the same Wi-Fi), unlock it, then press Start."
 msgstr "{name} が接続されていません。ケーブルを接続するか（または同じ Wi-Fi に参加し）、ロックを解除してから「開始」を押してください。"
 
-#: apps/desktop/src/main.rs:3910
+#: apps/desktop/src/main.rs:3950
 msgid "Restarting the Lemrinux service…"
 msgstr "Lemrinux サービスを再起動中…"
 
-#: apps/desktop/src/main.rs:3928
+#: apps/desktop/src/main.rs:3968
 msgid "Restarting the connection…"
 msgstr "接続を再起動中…"
 
-#: apps/desktop/src/main.rs:4007
+#: apps/desktop/src/main.rs:4047
 msgid "Applying the Android settings…"
 msgstr "Android の設定を適用中…"
 
-#: apps/desktop/src/main.rs:4200
+#: apps/desktop/src/main.rs:4240
 msgid "Could not install adb. Check the internet connection and try again."
 msgstr "adb をインストールできませんでした。インターネット接続を確認して、もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4500
+#: apps/desktop/src/main.rs:4540
 msgid "The mode was not saved, try again."
 msgstr "モードが保存されませんでした。もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4521
+#: apps/desktop/src/main.rs:4561
 msgid "Switching to Wi-Fi…"
 msgstr "Wi-Fi に切り替え中…"
 
-#: apps/desktop/src/main.rs:4523
+#: apps/desktop/src/main.rs:4563
 msgid "Switching to the cable…"
 msgstr "ケーブル接続に切り替え中…"
 
-#: apps/desktop/src/main.rs:4537
+#: apps/desktop/src/main.rs:4577
 msgid "The connection could not be changed, try again."
 msgstr "接続を変更できませんでした。もう一度お試しください。"
 
-#: apps/desktop/src/main.rs:4624
+#: apps/desktop/src/main.rs:4664
 msgid "Setting up Wi-Fi…"
 msgstr "Wi-Fi をセットアップ中…"
 
-#: apps/desktop/src/main.rs:4626
+#: apps/desktop/src/main.rs:4666
 msgid "Checking drivers…"
 msgstr "ドライバを確認中…"
 
-#: apps/desktop/src/main.rs:4641
+#: apps/desktop/src/main.rs:4681
 msgid "The backend did not answer."
 msgstr "バックエンドが応答しませんでした。"
 
-#: apps/desktop/src/main.rs:4652
+#: apps/desktop/src/main.rs:4692
 msgid "Wi-Fi is ready. You can unplug the cable."
 msgstr "Wi-Fi の準備ができました。ケーブルを抜けます。"
 
-#: apps/desktop/src/main.rs:4654
+#: apps/desktop/src/main.rs:4694
 msgid "Wi-Fi could not be set up."
 msgstr "Wi-Fi をセットアップできませんでした。"
 
-#: apps/desktop/src/main.rs:4661
+#: apps/desktop/src/main.rs:4701
 msgid "Drivers checked."
 msgstr "ドライバを確認しました。"
 
-#: apps/desktop/src/main.rs:4793
+#: apps/desktop/src/main.rs:4833
 msgid "Nothing was copied on the phone."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4795
+#: apps/desktop/src/main.rs:4835
 msgid "Copied from the phone. Paste it on the PC with Ctrl+V."
 msgstr ""
 
-#: apps/desktop/src/main.rs:4919
+#: apps/desktop/src/main.rs:4959
 msgid "Unlocking the device…"
 msgstr "デバイスのロックを解除中…"
 
-#: apps/desktop/src/main.rs:5257
+#: apps/desktop/src/main.rs:5297
 msgid "No picture from the iPhone/iPad yet. Unlock the device and press Restart. If it stays empty, send the logs (Settings › About › Open log folder)."
 msgstr "iPhone/iPad からまだ映像が来ていません。デバイスのロックを解除して「再起動」を押してください。それでも空のままなら、ログを送ってください（設定 › Lemrinux について › ログフォルダを開く）。"
 
-#: apps/desktop/src/main.rs:5271
+#: apps/desktop/src/main.rs:5311
 msgid "sound"
 msgstr "サウンド"

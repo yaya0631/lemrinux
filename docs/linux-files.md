@@ -1,10 +1,11 @@
 # Files and uploads on Linux
 
-The **Files** drawer (Android) browses the phone's shared storage over the ADB sync
-protocol and copies files both ways. It supports recursive uploads, a file/folder
+The **Files** drawer browses an Android phone's shared storage over the ADB sync
+protocol and an iPhone/iPad's File Sharing app folders over HouseArrest/AFC. On both
+platforms it copies files to the PC and supports recursive uploads, a file/folder
 picker and clear result messages.
 
-## What the drawer does
+## What the drawer does (Android)
 
 - **Browse** `/sdcard` (Internal storage, Camera, Download, Pictures, Movies, Documents,
   Music, hidden files switch).
@@ -31,10 +32,37 @@ picker and clear result messages.
     reason, or the fatal reason. The folder listing refreshes afterwards. One media-scan
     broadcast is sent per top-level item that got something new.
 
+## iPhone / iPad (Apple Driver mode)
+
+iOS has no shared storage a USB tool can write to freely. Finder's **File Sharing**
+uses `house_arrest`: an app that enables `UIFileSharingEnabled` exposes its own
+`Documents` folder, and what is written there shows in that app and in **Files › On My
+iPhone/iPad**. The drawer mirrors the Android workflow on top of that:
+
+- The iPhone/iPad root `/` is a virtual list of File Sharing apps (`AppCatalog`); each
+  `/AppName` is that app's shared Documents folder, and `/AppName/...` is inside it.
+  Display names are made unique, and the bundle id is used when the name is missing.
+- **Upload** (Files... / Folder...) works inside an app folder with the same recursive
+  scan (`UploadProgress` with files/folders/bytes), streaming, merge-existing-folders,
+  never-overwrite collision naming (`name (1)`, `Folder (1)`), symlink/special-file/cycle
+  skipping, per-item failure continuation, fatal-stop reporting, cancel that removes the
+  half-sent file, and combined result message as Android. **Copy to PC** downloads any
+  file under `~/Downloads/phonescreen`.
+- The app-list root `/` is read-only: Upload, New folder and Delete are disabled there
+  (and guarded in `filewin.rs` / `dropped_many`) with a message to open an app folder
+  first. **New folder** and **Delete** work inside an app folder.
+- iOS limits are explained explicitly instead of as generic permission failures: private
+  app containers/system folders outside shared Documents, an app that does not share
+  files (not installed, no `UIFileSharingEnabled`), an untrusted/locked/disconnected
+  device, and a write refusal inside an app folder. Only `Documents` of apps with File
+  Sharing is reachable; other app containers stay private to iOS.
+
 ## Drag and drop
 
 - **Files drawer open**: dropped files and folders (one or many) go into the folder the
-  drawer shows, through the same recursive upload.
+  drawer shows, through the same recursive upload, on Android and inside an iPhone/iPad
+  app folder. Dropping at the iPhone/iPad app-list root explains to open an app folder
+  first.
 - **Drawer closed, Android phone mirrored**:
   - A top-level `.apk` is installed (as before).
   - Everything else — files and whole folders — goes to `/sdcard/Download/phonescreen`
@@ -42,8 +70,12 @@ picker and clear result messages.
     not installed.
   - winit delivers one `DroppedFile` per item and no "done" event; the app batches them
     for ~160 ms (or until the drag ends) and then sends the batch.
-- **iPhone / iPad (Apple Driver mode)**: unchanged — single files go to an app with File
-  Sharing (VLC, Documents, ...); folders are not supported by that path.
+- **Drawer closed, iPhone/iPad in Apple Driver mode**: the whole dropped batch (files and
+  folders) opens the app picker once; after picking a File Sharing app, every item is
+  uploaded recursively into that app's Documents folder with a progress pill and one
+  combined result toast (sent counts, skipped items, first failure or fatal reason,
+  cancellation with what already arrived, and the iOS File Sharing/container guidance).
+  Sending requires Apple Driver mode; Lemrinux Studio (USB Direct) cannot send files.
 
 ## Pickers
 
@@ -76,7 +108,7 @@ Lemrinux does not pretend otherwise:
 | Recursive streaming upload (`browse::push_items`) | Implemented | Unit tests against a stateful fake adb+sync phone: folder trees, merging, name collisions, no overwrite inside a batch, restricted destination, one failed file among good ones, cancel mid-file removes the partial file, empty folders/zero-byte files, missing local item |
 | Upload UI, picker, drop batching, messages | Implemented | Unit tests for message/restriction helpers and picker output parsing; Slint UI and Linux picker compile in CI |
 | Real Android phone upload (folders, multi-GB, restricted folders) | Automated fake-phone tests pass | Quick live check with a connected Android phone and USB debugging is the final hardware verification |
-| Real iPhone / iPad file sending | Implemented, experimental, simulated/unit-tested | Fake-usbmuxd/unit tests only; no Apple device available |
+| iPhone / iPad Files drawer, recursive upload, app picker and drop (`lemrinux-apple::files`) | Implemented, experimental, simulated/unit-tested only | Fake-AFC/FilesBackend unit tests cover virtual app root mapping, restricted paths/errors, recursion, merge/collision naming, skips, per-item failure, fatal stop, cancel cleanup and result messages; desktop helper tests cover iOS guidance and drop/result text. **No physical iPhone/iPad was available**, so real HouseArrest/AFC behavior on iOS hardware is unverified |
 
 ## Manual test checklist (Android)
 
@@ -90,3 +122,22 @@ Lemrinux does not pretend otherwise:
 4. Cancel in the middle of a large file: the half-sent file is gone from the phone.
 5. Try to open or upload into `Android/data`: on Android 11+ the drawer shows the
    Android 11+ explanation.
+
+## Manual test checklist (iPhone / iPad, requires hardware)
+
+No physical iPhone/iPad was available for the automated work; the checks below must be
+done on a real device in Apple Driver mode after pairing and Trust:
+
+1. Open **Files** for a ready iPhone/iPad: `/` lists installed apps with File Sharing
+   (`UIFileSharingEnabled`, e.g. VLC or Documents). Upload/New folder/Delete are disabled
+   at `/`.
+2. Open an app folder, press **Upload** → **Folder...**, pick a nested folder: progress
+   counts files/folders/bytes, the tree appears under that app's Documents folder in
+   Lemrinux and in Files › On My iPhone, and uploading the same folder again merges
+   folders while renaming conflicting files `name (1)`.
+3. Drag several files and folders onto the window with the drawer closed: pick the app
+   once, watch the combined progress/result, and confirm the files show in the app.
+4. Cancel mid-file and confirm the partial remote file is removed; lock/unplug the device
+   and confirm the guidance says to unlock/trust/reconnect instead of a generic error.
+5. Try an app without File Sharing or a path outside Documents and confirm the explicit
+   File Sharing/private-container explanation appears.
