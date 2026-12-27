@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Build a self-contained Lemrinux AppImage (type 2) for Gear Lever and other
-# AppImage launchers. Produces dist/Lemrinux-v<version>-Linux.AppImage.
+# Build a self-contained Lemrinux AppImage (type 2) for Gear Lever,
+# AppImageUpdate and other AppImage launchers. Produces
+# dist/Lemrinux-v<version>-Linux.AppImage and its updateable .zsync metadata.
 #
 # The AppImage bundles the release application binary, the phone viewer,
 # libplayfair.so, Google's official adb (platform-tools), icons, desktop entry,
 # the X11 blur setup helper/configuration, and license notices. System runtime
 # libraries (FFmpeg/VAAPI, PulseAudio, X11, Slint dependencies) remain normal
 # distribution packages as documented in README.md.
+#
+# The AppImage embeds GitHub release update information via appimagetool -u so
+# Gear Lever and AppImageUpdate can detect new releases. Generating the .zsync
+# file requires zsyncmake from the distribution `zsync` package.
 #
 # Run: bash scripts/build-appimage.sh
 # Environment overrides:
@@ -22,7 +27,17 @@ cd "$ROOT"
 VERSION=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -n 1)
 [ -n "$VERSION" ] || { echo "could not read version from Cargo.toml" >&2; exit 1; }
 
+for cmd in zsyncmake desktop-file-validate sha1sum; do
+  command -v "$cmd" >/dev/null 2>&1 || {
+    echo "build-appimage: required command not found: $cmd (install the 'zsync' package for zsyncmake)" >&2
+    exit 1
+  }
+done
+
 bash "$ROOT/scripts/fetch-platform-tools.sh"
+bash "$ROOT/scripts/fetch-appimagetool.sh"
+APPIMAGETOOL="$ROOT/.cache/appimagetool-x86_64.AppImage"
+UPDATE_INFO="gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync"
 
 OUT_DIR="${OUT_DIR:-$ROOT/dist}"
 mkdir -p "$OUT_DIR"
@@ -142,17 +157,40 @@ install -m 0644 LICENSE "$APPDIR/usr/share/doc/lemrinux/LICENSE"
 [ -f docs/privacy.html ] && install -m 0644 docs/privacy.html "$APPDIR/usr/share/doc/lemrinux/privacy.html"
 install -m 0644 platform-tools/NOTICE.txt "$APPDIR/usr/share/doc/lemrinux/adb-NOTICE.txt"
 
-SQUASH="$WORK/lemrinux.squashfs"
-mksquashfs "$APPDIR" "$SQUASH" -root-owned -noappend -comp gzip -no-xattrs -quiet
+OUT_NAME="Lemrinux-v${VERSION}-Linux.AppImage"
+OUT="$OUT_DIR/$OUT_NAME"
+ZSYNC_OUT="$OUT.zsync"
+STAGE="$WORK/output"
+mkdir -p "$STAGE"
+(
+  cd "$STAGE"
+  ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGETOOL" \
+    --no-appstream \
+    --runtime-file "$RUNTIME" \
+    -u "$UPDATE_INFO" \
+    "$APPDIR" "$STAGE/$OUT_NAME"
+)
+[ -x "$STAGE/$OUT_NAME" ] || { echo "appimagetool did not create $OUT_NAME" >&2; exit 1; }
+[ -s "$STAGE/$OUT_NAME.zsync" ] ||
+  { echo "appimagetool did not create $OUT_NAME.zsync; is zsyncmake installed?" >&2; exit 1; }
+mv -f "$STAGE/$OUT_NAME" "$OUT"
+mv -f "$STAGE/$OUT_NAME.zsync" "$ZSYNC_OUT"
 
-OUT="$OUT_DIR/Lemrinux-v${VERSION}-Linux.AppImage"
-TMP_OUT="$WORK/out.AppImage"
-cat "$RUNTIME" "$SQUASH" > "$TMP_OUT"
-chmod 0755 "$TMP_OUT"
-mv -f "$TMP_OUT" "$OUT"
-
-# Verify the appended filesystem can be read back from the final AppImage.
+# Verify embedded update information, the generated zsync metadata, and the
+# appended filesystem from the final AppImage.
 "$OUT" --appimage-offset >/dev/null
+EMBEDDED_UPDATE_INFO=$("$OUT" --appimage-updateinformation)
+[ "$EMBEDDED_UPDATE_INFO" = "$UPDATE_INFO" ] ||
+  { echo "AppImage update information mismatch: '$EMBEDDED_UPDATE_INFO'" >&2; exit 1; }
+grep -aFx "Filename: $OUT_NAME" "$ZSYNC_OUT" >/dev/null ||
+  { echo "zsync Filename mismatch" >&2; exit 1; }
+ACTUAL_SIZE=$(stat -c %s "$OUT")
+grep -aFx "Length: $ACTUAL_SIZE" "$ZSYNC_OUT" >/dev/null ||
+  { echo "zsync Length mismatch" >&2; exit 1; }
+ACTUAL_SHA1=$(sha1sum "$OUT" | awk '{print $1}')
+grep -aFx "SHA-1: $ACTUAL_SHA1" "$ZSYNC_OUT" >/dev/null ||
+  { echo "zsync SHA-1 mismatch" >&2; exit 1; }
+
 mkdir -p "$WORK/extract"
 (
   cd "$WORK/extract"
@@ -170,7 +208,9 @@ mkdir -p "$WORK/extract"
 
 echo
 echo "Built $OUT"
-ls -lh "$OUT"
-sha256sum "$OUT"
+echo "Built $ZSYNC_OUT"
+echo "Update information: $EMBEDDED_UPDATE_INFO"
+ls -lh "$OUT" "$ZSYNC_OUT"
+sha256sum "$OUT" "$ZSYNC_OUT"
 echo "Install it with Gear Lever (Open/Add AppImage), or run:"
 echo "  chmod +x '$OUT' && '$OUT'"

@@ -84,7 +84,7 @@ chmod +x Lemrinux-v2.6.1-Linux.AppImage
 ./Lemrinux-v2.6.1-Linux.AppImage
 ```
 
-The AppImage is compatible with Gear Lever and other AppImage launchers. It bundles the application, `libplayfair.so`, the phone viewer, the official `adb` platform-tools, icons, desktop entry and license notices. Install the runtime libraries listed below first.
+The AppImage embeds GitHub release update information (`gh-releases-zsync`) so Gear Lever, AppImageUpdate and similar update clients can discover new releases. Every release also publishes a matching `.AppImage.zsync` asset that Gear Lever and AppImageUpdate use to detect updates and perform delta downloads. The AppImage bundles the application, `libplayfair.so`, the phone viewer, the official `adb` platform-tools, icons, desktop entry and license notices. Install the runtime libraries listed below first.
 
 ### Debian package
 
@@ -181,12 +181,12 @@ cd lemrinux
 Release packages can be built with:
 
 ```sh
-bash scripts/build-appimage.sh    # dist/Lemrinux-vX.Y.Z-Linux.AppImage
+bash scripts/build-appimage.sh    # dist/Lemrinux-vX.Y.Z-Linux.AppImage and .AppImage.zsync
 bash scripts/build-deb.sh         # dist/Lemrinux-vX.Y.Z-Linux.deb
 bash scripts/build-tarball.sh     # dist/Lemrinux-vX.Y.Z-Linux.tar.gz
 ```
 
-All three scripts compile release binaries and build `libplayfair.so` from the bundled C sources. None requires root; the Debian package is assembled with `dpkg-deb --root-owner-group`.
+All three scripts compile release binaries and build `libplayfair.so` from the bundled C sources. None requires root; the Debian package is assembled with `dpkg-deb --root-owner-group`. AppImage packaging requires `zsyncmake` from the `zsync` package; `scripts/build-appimage.sh` fetches the pinned official `appimagetool` automatically.
 
 Release metadata, changelog notes and APT repository signing/keyring invariants are checked with:
 

@@ -4,11 +4,12 @@ Release notes for Lemrinux on Linux are published on the
 [Releases](https://github.com/yaya0631/lemrinux/releases) page. Every release
 follows the [update and release checklist](docs/updates.md).
 
-## 2.6.1 (Linux release — 26 December 2026)
+## 2.6.1 (Linux release — 27 December 2026)
 
 Lemrinux 2.6.1 makes the signed APT repository available through an official
 one-command installer and public landing page, while keeping the 2.6.0 update
-pipeline intact.
+pipeline intact and making AppImages discoverable by Gear Lever and
+AppImageUpdate.
 
 ### Added
 
@@ -22,6 +23,12 @@ pipeline intact.
 - **Public landing page**: `https://yaya0631.github.io/lemrinux/` documents the
   one-line install, the standard `sudo apt update && sudo apt install lemrinux`
   workflow, portable release alternatives and repository links.
+- **Gear Lever / AppImageUpdate metadata**: AppImages are built with pinned
+  official `appimagetool -u` and embed
+  `gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync`.
+  Each release publishes `Lemrinux-v<version>-Linux.AppImage.zsync` and includes
+  it in `SHA256SUMS`, so Gear Lever and AppImageUpdate detect new releases and
+  can perform delta updates.
 - **Site publication script**: `scripts/build-site.sh` publishes the landing
   page, installer and signed APT repository together into `gh-pages` during
   tagged releases.
@@ -42,6 +49,9 @@ pipeline intact.
 - A fresh public `apt-get update` against the signed repository resolves
   `lemrinux` `2.6.1-1`, and `install.sh --dry-run` verifies the live keyring
   fingerprint.
+- AppImage verification confirms the embedded
+  `gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync`
+  update information and matching `.zsync` hash/size metadata.
 
 ## 2.6.0 (Linux release — 26 December 2026)
 

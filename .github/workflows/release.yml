@@ -44,11 +44,14 @@ jobs:
             libfontconfig1-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev \
             libgl1-mesa-dev libgl1-mesa-dri libx11-dev libx11-xcb-dev libxcb1-dev \
             libxcomposite-dev libxext-dev libxcursor-dev libxrandr-dev libxi-dev \
-            desktop-file-utils squashfs-tools dpkg-dev apt-utils gnupg gpgv \
+            desktop-file-utils squashfs-tools zsync file dpkg-dev apt-utils gnupg gpgv \
             libsecret-tools usbmuxd libimobiledevice-utils libusb-1.0-0-dev
 
       - name: Fetch pinned Android platform-tools
         run: bash scripts/fetch-platform-tools.sh
+
+      - name: Fetch pinned AppImage tooling
+        run: bash scripts/fetch-appimagetool.sh
 
       - name: Validate release metadata and tag
         run: bash scripts/check-release-metadata.sh "$RELEASE_TAG"
@@ -72,12 +75,23 @@ jobs:
           bash scripts/build-deb.sh
           bash scripts/build-tarball.sh
 
+      - name: Verify AppImage update metadata
+        run: |
+          set -euo pipefail
+          appimage="dist/Lemrinux-v${VERSION}-Linux.AppImage"
+          zsync="${appimage}.zsync"
+          test -s "$zsync"
+          update_info=$("$appimage" --appimage-updateinformation)
+          test "$update_info" = "gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync"
+          echo "Embedded AppImage update info: $update_info"
+
       - name: Checksums
         run: |
           set -euo pipefail
           cd dist
           sha256sum \
             "Lemrinux-v${VERSION}-Linux.AppImage" \
+            "Lemrinux-v${VERSION}-Linux.AppImage.zsync" \
             "Lemrinux-v${VERSION}-Linux.deb" \
             "Lemrinux-v${VERSION}-Linux.tar.gz" \
             > "Lemrinux-v${VERSION}-SHA256SUMS"
@@ -91,6 +105,7 @@ jobs:
           bash scripts/changelog-notes.sh "$VERSION" > release-notes.md
           assets=(
             "dist/Lemrinux-v${VERSION}-Linux.AppImage"
+            "dist/Lemrinux-v${VERSION}-Linux.AppImage.zsync"
             "dist/Lemrinux-v${VERSION}-Linux.deb"
             "dist/Lemrinux-v${VERSION}-Linux.tar.gz"
             "dist/Lemrinux-v${VERSION}-SHA256SUMS"

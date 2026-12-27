@@ -73,15 +73,27 @@ SOURCES_FILE=$(< packaging/apt/lemrinux.sources)
   grep -Fq '@FINGERPRINT@' packaging/pages/index.html ||
   { echo "packaging/pages/index.html: missing install command or fingerprint placeholder" >&2; exit 1; }
 
+APPIMAGE_UPDATE_INFO='gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync'
+grep -Fq "UPDATE_INFO=\"$APPIMAGE_UPDATE_INFO\"" scripts/build-appimage.sh &&
+  grep -Fq -- '-u "$UPDATE_INFO"' scripts/build-appimage.sh &&
+  grep -Fq 'fetch-appimagetool.sh' scripts/build-appimage.sh &&
+  grep -Fq 'zsyncmake' scripts/build-appimage.sh &&
+  grep -Fq 'bash scripts/fetch-appimagetool.sh' .github/workflows/release.yml &&
+  grep -Fq "gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync" .github/workflows/release.yml &&
+  grep -Fq -- '--appimage-updateinformation' .github/workflows/release.yml &&
+  grep -Fq '"Lemrinux-v${VERSION}-Linux.AppImage.zsync"' .github/workflows/release.yml &&
+  grep -Fq '"dist/Lemrinux-v${VERSION}-Linux.AppImage.zsync"' .github/workflows/release.yml ||
+  { echo "AppImage update metadata (.zsync) is not wired consistently across build and release workflow" >&2; exit 1; }
+
 sh -n packaging/debian/lemrinux-apt-update
 sh -n packaging/debian/postinst
 sh -n packaging/debian/postrm
 for script in scripts/build-deb.sh scripts/build-appimage.sh scripts/build-tarball.sh \
-  scripts/fetch-platform-tools.sh scripts/build-apt-repo.sh scripts/build-site.sh \
+  scripts/fetch-platform-tools.sh scripts/fetch-appimagetool.sh scripts/build-apt-repo.sh scripts/build-site.sh \
   scripts/install.sh scripts/changelog-notes.sh scripts/check-release-metadata.sh; do
   bash -n "$script"
 done
-for script in scripts/fetch-platform-tools.sh scripts/build-site.sh scripts/install.sh; do
+for script in scripts/fetch-platform-tools.sh scripts/fetch-appimagetool.sh scripts/build-site.sh scripts/install.sh; do
   [ -x "$script" ] || { echo "$script: not executable" >&2; exit 1; }
 done
 

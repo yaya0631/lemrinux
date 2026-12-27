@@ -21,19 +21,31 @@ the bottom is mandatory for every future change.
 | Edition | Detection | Install path |
 | --- | --- | --- |
 | Source checkout | Executable under `target/debug` or `target/release` | Opens the verified GitHub release page. |
-| AppImage | `$APPIMAGE` points to a file | Downloads the release `.AppImage` over HTTPS, verifies exact size and SHA-256, atomically replaces the current AppImage and restarts. |
+| AppImage | `$APPIMAGE` points to a file | Downloads the release `.AppImage` over HTTPS, verifies exact size and SHA-256, atomically replaces the current AppImage and restarts. The release also embeds Gear Lever/AppImageUpdate update information (`gh-releases-zsync`) and publishes `Lemrinux-v<version>-Linux.AppImage.zsync`. |
 | Portable tarball | Any other executable, including an extracted release tarball | Downloads the release `.tar.gz`, verifies size and SHA-256, rejects unsafe archive members, extracts under `$XDG_DATA_HOME/Lemrinux-Next/updates/installed-…` and starts the new binary after exit. |
 | Debian package | Executable is `/usr/lib/lemrinux/Lemrinux` | Confirms the release has a `.deb` asset, then runs `pkexec /usr/lib/lemrinux/lemrinux-apt-update <Debian package version>`. The helper updates APT from the signed Lemrinux repository, installs the exact package version for the channel, verifies `dpkg-query` reports that version, and Lemrinux restarts after exit. |
 
 The release asset names are:
 
 - `Lemrinux-v<version>-Linux.AppImage`
+- `Lemrinux-v<version>-Linux.AppImage.zsync`
 - `Lemrinux-v<version>-Linux.deb`
 - `Lemrinux-v<version>-Linux.tar.gz`
 - `Lemrinux-v<version>-SHA256SUMS`
 
-Every GitHub Release must attach all three packages. The `.deb` asset is what
-tells Debian builds that the release is complete and installable through APT.
+Every GitHub Release must attach all three packages, the AppImage's `.zsync`
+metadata and the checksum file. The `.deb` asset is what tells Debian builds
+that the release is complete and installable through APT. The AppImage embeds
+`gh-releases-zsync|yaya0631|lemrinux|latest|Lemrinux-*-Linux.AppImage.zsync`
+using `appimagetool -u`, so Gear Lever and AppImageUpdate discover new releases
+and the `.zsync` asset enables delta updates.
+
+`scripts/fetch-appimagetool.sh` downloads and verifies the pinned official
+`appimagetool` 1.9.1 asset. `scripts/build-appimage.sh` requires `zsyncmake`
+(Ubuntu package `zsync`) to generate the `.zsync` file, validates the embedded
+update information and `.zsync` metadata, and fails if either is missing.
+The release workflow installs `zsync`, fetches the pinned tool, runs the build
+and verifies the embedded update information before uploading assets.
 
 ## Debian package and signed APT repository
 
@@ -163,11 +175,13 @@ The current archive signing key is an RSA-4096 signing key valid until
    git push origin main v<version>
    ```
 8. The `Release packages and APT repository` workflow fetches the pinned
-   official Android platform-tools, builds and verifies all assets, creates
-   the GitHub Release, and publishes the landing page, installer and signed
-   APT repository to `gh-pages` through `scripts/build-site.sh`. Check the
-   workflow log and the public release/Pages URLs, including
-   `https://yaya0631.github.io/lemrinux/install.sh`.
+   official Android platform-tools and `appimagetool`, builds and verifies all
+   assets (including the signed/updateable AppImage, `.AppImage.zsync`,
+   `.deb` and `.tar.gz`), creates the GitHub Release with every asset, and
+   publishes the landing page, installer and signed APT repository to
+   `gh-pages` through `scripts/build-site.sh`. Check the workflow log and the
+   public release/Pages URLs, including the `.AppImage.zsync` release asset
+   and `https://yaya0631.github.io/lemrinux/install.sh`.
 9. Install the new `.deb` or AppImage on a clean XDG home and exercise the
    update card (source/AppImage/tarball/Debian as applicable) before
    announcing the release.
@@ -181,8 +195,9 @@ Any change that ships to users must keep the update pipeline professional:
       mapping if applicable).
 - [ ] Matching `CHANGELOG.md` release notes; user-facing update notes are part
       of the release, not an afterthought.
-- [ ] Release asset compatibility preserved: AppImage `.AppImage`, Debian
-      `.deb`, tarball `.tar.gz`; asset names/URLs trusted only from this repo.
+- [ ] Release asset compatibility preserved: AppImage `.AppImage` with embedded
+      update information and matching `.AppImage.zsync` asset, Debian `.deb`,
+      tarball `.tar.gz`; asset names/URLs trusted only from this repo.
 - [ ] SHA-256/size verification still required for downloads; `InRelease`
       signing and package keyring kept in sync; APT helper still pins the
       exact package version and keeps stable/beta channel semantics.
